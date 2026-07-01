@@ -1039,6 +1039,7 @@ INSERT INTO `themes` VALUES ('IDI Theme', '2.2.2', 'idi', 'Desktop', NOW(), 'The
 INSERT INTO `themes` VALUES ('Mobile', '2.2.2', 'mobile', 'Mobile', NOW(), 'This is the default theme for mobile devices.', 3, 0);
 INSERT INTO `themes` VALUES('Simple', '2.2.2', 'simplified_desktop', 'Desktop', NOW(), 'An adapted version of the iPad theme, designed to make a desktop look like an iPad.', 1, 0);
 INSERT INTO `themes` VALUES('ATutorSpaces', '2.2.2', 'atspaces', 'Desktop', NOW(), 'This is the default theme for the ATutorSpaces.com hosting service.', 1, 0);
+INSERT INTO `themes` VALUES ('Modern (Bootstrap 5)', '2.2.2', 'modern', 'Desktop', NOW(), 'A modern, responsive theme built on top of Bootstrap 5 (bundled locally under themes/modern/lib). Layered over the default theme markup so legacy tools keep working.', 1, 0);
 
 # --------------------------------------------------------
 # Table structure for table `users_online`

@@ -1,12 +1,12 @@
 <?php if (!defined('AT_INCLUDE_PATH')) { exit; } ?>
 
 		<?php if (isset($_SESSION['course_id']) && $_SESSION['course_id'] > 0): ?>
-			<div style="clear: left; text-align:right;" id="gototop">		
+			<div style="clear: left; text-align:right;" id="gototop">
 				<br />
-				<a href="<?php echo htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES); ?>#content" title="<?php echo _AT('goto_content'); ?> Alt-c" >
+				<a href="<?php echo htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES); ?>#content" title="<?php echo _AT('goto_content'); ?> Alt+c" >
 				<img src="<?php echo $this->img; ?>goup.png" alt="<?php echo _AT('goto_top'); ?>" title="<?php echo _AT('goto_top'); ?>"/></a>
-			</div>  
-		<?php endif; ?> 
+			</div>
+		<?php endif; ?>
 			<div class="sequence-links">
 		<?php if (isset($_SESSION["prefs"]["PREF_SHOW_NEXT_PREVIOUS_BUTTONS"])) { ?>
 			<?php if (isset($this->sequence_links['resume'])): ?>
@@ -26,14 +26,16 @@
 
 </div>
 <p><br /><br />&nbsp;</p>
-</div> <!-- end page wrapper --> 
-<div id="footer" role="contentinfo">
-    <div class="logo">
-          <a href="<?php echo $this->custom_logo_url; ?>"><img src="<?php echo get_custom_logo(); ?>"  alt="<?php echo $this->custom_logo_alt_text; ?>" style="border:none;" /></a>
-    </div>
-    <div id="footer-right">
-	<?php require(AT_INCLUDE_PATH.'html/languages.inc.php'); ?>
-	<?php require(AT_INCLUDE_PATH.'html/copyright.inc.php'); ?>
+</div> <!-- end page wrapper -->
+<div id="footer" class="at-footer" role="contentinfo">
+	<div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+	    <div class="logo">
+	          <a href="<?php echo $this->custom_logo_url; ?>"><img src="<?php echo get_custom_logo(); ?>"  alt="<?php echo $this->custom_logo_alt_text; ?>" style="border:none;" /></a>
+	    </div>
+	    <div id="footer-right" class="d-flex flex-wrap align-items-center gap-3">
+		<?php require(AT_INCLUDE_PATH.'html/languages.inc.php'); ?>
+		<?php require(AT_INCLUDE_PATH.'html/copyright.inc.php'); ?>
+		</div>
 	</div>
     <script type="text/javascript">
     //<!--
