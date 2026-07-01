@@ -131,16 +131,24 @@ class ContentManager
 		}
 
 		// generate array of all the content ids in the same order that they appear in "content navigation"
-		$this->_menu_in_order[] = $next_content_id = $this->getNextContentID(0);
-		while ($next_content_id > 0)
-		{
-			$next_content_id = $this->getNextContentID($next_content_id);
-			
-			if (in_array($next_content_id, $this->_menu_in_order)) break;
-			else $this->_menu_in_order[] = $next_content_id;
+		// A brand-new (or otherwise empty) course has no content rows, so $_menu is
+		// empty and $_menu[0] is undefined. Skip the ordering walk in that case —
+		// count(null) is a fatal TypeError on PHP 8 (was only a notice on PHP 7).
+		if ($num_sections > 0) {
+			$this->_menu_in_order[] = $next_content_id = $this->getNextContentID(0);
+			while ($next_content_id > 0)
+			{
+				$next_content_id = $this->getNextContentID($next_content_id);
+
+				if (in_array($next_content_id, $this->_menu_in_order)) break;
+				else $this->_menu_in_order[] = $next_content_id;
+			}
+
+			$this->content_length = count($_menu[0]);
+		} else {
+			$this->_menu_in_order = array();
+			$this->content_length = 0;
 		}
-		
-		$this->content_length = count($_menu[0]);
 	}
 
 	// This function is called by initContent to construct $this->_menu_in_order, an array to 
