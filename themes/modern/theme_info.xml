@@ -3,10 +3,10 @@
 <!--Created from the ATutor Themes Export Generator-->
 
 <theme>
-	<title>Modern</title>
-	<version>1.0</version>
+	<title>Modern (Bootstrap 5)</title>
+	<version>1.1</version>
 	<type>Desktop</type>
 	<last_updated>2026-07-01</last_updated>
-	<extra_info>A modern, clean theme for ATutor 2.2 with responsive design elements.</extra_info>
+	<extra_info>A modern, responsive theme for ATutor 2.2 built on Bootstrap 5 (bundled locally under themes/modern/lib). Layered over the default theme markup so legacy tools keep working.</extra_info>
 </theme>
 
