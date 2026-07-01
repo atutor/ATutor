@@ -136,12 +136,11 @@ function queryDButf8($query, $params=array(), $oneRow = true, $sanitize = true, 
 
     if ($sanitize) {
         foreach($params as $i=>$value) {
-         if(defined('MYSQLI_ENABLED')){  
-             $value = $addslashes(htmlspecialchars_decode($value, ENT_QUOTES));  
-             $params[$i] = $db->real_escape_string($value);
-             //$array_type = MYSQLI_ASSOC;
+         if(defined('MYSQLI_ENABLED')){
+             // Use the passed \$db directly; avoid \$addslashes which relies on global \$db
+             $params[$i] = $db->real_escape_string(htmlspecialchars_decode($value, ENT_QUOTES));
             }else {
-             $params[$i] = $addslashes($value);           
+             $params[$i] = $addslashes($value);
             }
         }
     }
