@@ -403,6 +403,15 @@ function create_and_switch_db($db_host, $db_port, $db_login, $db_pwd, $tb_prefix
 	global $addslashes;
 	global $errors, $progress, $msg;
 
+	if (trim($db_name) === '') {
+		if ($in_plain_msg) {
+			$errors[] = 'Database name cannot be empty. Please enter a database name.';
+		} else {
+			$msg->addError('DB_NAME_EMPTY');
+		}
+		return false;
+	}
+
 	//$db = at_db_connect($db_host, $db_port, $db_login, $db_pwd);
     if(defined('MYSQLI_ENABLED')){
  	    $db = at_db_connect($db_host, $db_port, $db_login, $db_pwd, '');

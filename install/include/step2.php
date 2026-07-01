@@ -13,7 +13,7 @@
 if (!defined('AT_INSTALLER_INCLUDE_PATH') || !defined('AT_INCLUDE_PATH')) { exit; }
 
 include(AT_INCLUDE_PATH . 'install/install.inc.php');
-if(isset($_POST['submit'])) {
+if(isset($_POST['submit']) && isset($_POST['db_name'])) {
 	//check DB & table connection
 
 	if (empty($_POST['db_host']) || empty($_POST['db_port']) || empty($_POST['db_login']) || empty($_POST['db_name'])) {
