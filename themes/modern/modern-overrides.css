@@ -582,3 +582,114 @@ div.paginator, .paginator { margin: 1rem 0; }
    Register stays a sky outline (Bootstrap .btn-outline-primary) and
    the forgot-password link is sky (section 8 .at-forgot-link).
    ===================================================================== */
+
+/* =====================================================================
+   8c. REGISTRATION PAGE
+   A single wide card with an orange "new user" header (reuses the login
+   card chrome via .at-login-card / --secondary), grouped form sections,
+   and a 2-column field grid that stacks on small screens. Bootstrap's
+   .row/.col are neutralised in this theme, so the grid is a custom CSS
+   grid. All colors come from the tokens above — no new palette values.
+   ===================================================================== */
+.at-register-wrap { margin: 1.5rem auto 2.5rem; max-width: 760px; }
+
+/* Two-column field grid (stacks to one column under 640px). */
+.at-register-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+@media (min-width: 640px) {
+  .at-register-grid { grid-template-columns: 1fr 1fr; }
+}
+.at-register-grid > .at-register-span-2 { grid-column: 1 / -1; }
+.at-register-grid > div { margin-bottom: .75rem; }
+
+/* Inside the registration card the group_form fieldsets ARE visible
+   grouped sections (unlike the login card, which hides them). These
+   selectors carry one extra class so they outrank the login-card rule. */
+.at-register-card.at-login-card fieldset.group_form {
+  border: 1px solid var(--at-border) !important;
+  border-radius: var(--at-radius) !important;
+  padding: 1rem 1.1rem 1.1rem !important;
+  margin: 0 0 1.1rem !important;
+  background: #fff !important;
+}
+.at-register-card.at-login-card legend.group_form {
+  display: inline-block !important;
+  font-size: .95rem; font-weight: 600; color: var(--at-text-head);
+  background: var(--at-accent-light) !important;
+  border: 0 !important; border-radius: var(--at-radius);
+  padding: .2rem .7rem; margin: 0 0 .75rem;
+}
+.at-register-card .card-body { padding: 1.25rem 1.35rem; }
+
+/* Required-field hint line. */
+.at-register-required-hint {
+  font-size: .8rem; color: var(--at-text-muted);
+  margin: 0 0 .9rem;
+}
+
+/* Helper/hint text under a field (login name / password rules). */
+.at-register-help {
+  font-size: .78rem; color: var(--at-text-muted);
+  line-height: 1.4; margin: .25rem 0 0;
+}
+
+/* CAPTCHA block. */
+.at-register-captcha {
+  background: #f8fafc;
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius);
+  padding: .85rem .9rem;
+}
+.at-register-captcha img#simage {
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-border);
+  background: #fff;
+}
+.at-register-captcha-tools { margin-top: .4rem; }
+.at-register-captcha-tools a {
+  display: inline-flex; align-items: center; gap: .25rem;
+  color: var(--at-text-muted); font-size: .8rem; margin-right: .85rem;
+}
+.at-register-captcha-tools a:hover {
+  color: var(--at-primary); text-decoration: none;
+}
+
+/* Inline checkbox row (keep email private). */
+.at-register-check {
+  display: flex; align-items: center; gap: .4rem; margin-top: .45rem;
+}
+.at-register-check input[type="checkbox"] { width: 1rem; height: 1rem; margin: 0; }
+.at-register-check label { font-size: .85rem; color: var(--at-text-muted); margin: 0; }
+
+/* Date-of-birth inline fields. */
+.at-register-dob {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+}
+.at-register-dob label { font-size: .8rem; color: var(--at-text-muted); margin: 0; }
+.at-register-dob input { width: auto; }
+
+/* Radio group (gender / account status). */
+.at-register-radios {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.at-register-radios label { font-size: .85rem; color: var(--at-text); margin: 0; }
+
+/* Action buttons row. */
+.at-register-actions {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end;
+  margin-top: .35rem;
+}
+.at-register-actions input[type="submit"] { min-width: 7rem; }
+
+/* "Already registered?" returning-user toggle link. */
+.at-register-returning {
+  display: flex; justify-content: flex-end; margin-bottom .75rem;
+}
+.at-register-returning a {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-weight: 600; color: var(--at-primary);
+}
+.at-register-returning a:hover { color: var(--at-primary-hover); text-decoration: none; }
