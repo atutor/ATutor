@@ -21,6 +21,7 @@ if(!isset($msg) || !is_object($msg)){
 $_defaults['admin_username'] = ((isset($_POST['old_path']) && $_POST['old_path']) ? 'admin' : '');
 $_defaults['admin_password'] = '';
 $_defaults['admin_email'] = '';
+$_defaults['email'] = '';
 
 $_defaults['site_name'] = 'Course Server';
 $_defaults['header_img'] = '';
@@ -169,7 +170,7 @@ function store_steps($step) {
 
 function print_hidden($current_step) {
 	for ($i=1; $i<$current_step; $i++) {
-		if (is_array($_POST['step'.$i])) {
+		if (isset($_POST['step'.$i]) && is_array($_POST['step'.$i])) {
 			foreach($_POST['step'.$i] as $key => $value) {
 				echo '<input type="hidden" name="step'.$i.'['.$key.']" value="'.$value.'" />'."\n";
 			}

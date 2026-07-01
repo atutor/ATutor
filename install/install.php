@@ -27,13 +27,13 @@ if (isset($_POST['new_version']) && $_POST['new_version']) {
 	$new_version = '';
 }
 
-$step = intval($_POST['step']);
+$step = isset($_POST['step']) ? intval($_POST['step']) : 0;
 
 if ($step == 0) {
 	$step = 1;
 }
 
-if ($_POST['submit'] == 'I Disagree'){
+if (isset($_POST['submit']) && $_POST['submit'] == 'I Disagree'){
 	Header ("Location: index.php");
 }
 
