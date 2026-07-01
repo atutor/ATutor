@@ -217,8 +217,8 @@ CREATE TABLE `courses` (
   `home_links` TEXT ,
   `main_links` TEXT ,
   `side_menu` VARCHAR( 255 ) NOT NULL default '',
-  `release_date` datetime NOT NULL ,
-  `end_date` datetime NOT NULL,
+  `release_date` datetime NULL DEFAULT NULL,
+  `end_date` datetime NULL DEFAULT NULL,
    `banner` TEXT,
    `home_view` tinyint NOT NULL DEFAULT 1,
   PRIMARY KEY  (`course_id`)
