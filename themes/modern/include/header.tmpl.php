@@ -54,6 +54,7 @@ global $system_courses, $_custom_css, $db;
 $_theme_url   = $this->theme_path.'themes/'.$this->theme;
 $_bootstrap_url = $_theme_url.'/lib/bootstrap';
 $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
+$_inter_url    = $_theme_url.'/lib/inter';
 ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="<?php echo $this->lang_code; ?>">
@@ -79,10 +80,8 @@ $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
 	<link rel="stylesheet" href="<?php echo $_bootstrap_url; ?>/css/bootstrap.min.css" type="text/css" />
 	<!-- Bootstrap Icons (local) -->
 	<link rel="stylesheet" href="<?php echo $_icons_url; ?>/bootstrap-icons.css" type="text/css" />
-	<!-- Inter font (used by the modern theme design tokens; degrades to system-ui offline) -->
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" type="text/css" />
+	<!-- Inter font (bundled locally; no external request) -->
+	<link rel="stylesheet" href="<?php echo $_inter_url; ?>/inter.css" type="text/css" />
 
 	<link rel="stylesheet" href="<?php echo $_theme_url; ?>/print.css" type="text/css" media="print" />
   	<link rel="stylesheet" href="<?php echo $this->theme_path.'jscripts/infusion/framework/fss/css/fss-layout.css'; ?>" type="text/css" />
