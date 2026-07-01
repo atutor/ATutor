@@ -529,7 +529,7 @@ if (!defined('CACHE_DIR')) {
 		}
 	}
 
-	mt_srand(time(NULL));
+	mt_srand(time());
 	cache_reset();
 
 ?>
