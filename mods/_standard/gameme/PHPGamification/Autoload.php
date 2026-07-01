@@ -28,20 +28,8 @@ function PHPGamificationAutoload($className)
     }
 }
 
-if (version_compare(PHP_VERSION, '5.1.2', '>=')) {
-    //SPL autoloading was introduced in PHP 5.1.2
-    if (version_compare(PHP_VERSION, '5.3.0', '>=')) {
-        spl_autoload_register('PHPGamificationAutoload', true, true);
-    } else {
-        spl_autoload_register('PHPGamificationAutoload');
-    }
-} else {
-    /**
-     * Fall back to traditional autoload for old PHP versions
-     * @param string $classname The name of the class to load
-     */
-    function __autoload($classname)
-    {
-        PHPGamificationAutoload($classname);
-    }
-}
+// SPL autoloading is available in all supported PHP versions (5.1.2+). The old
+// __autoload() magic function was removed in PHP 8, so the version-check fallback
+// that defined it is obsolete and triggers a fatal "no longer supported" error
+// at compile time. Register unconditionally instead.
+spl_autoload_register('PHPGamificationAutoload');
