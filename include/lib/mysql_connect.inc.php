@@ -131,7 +131,7 @@ function queryDB($query, $params=array(), $oneRow = false, $sanitize = true, $ca
     return execute_sql($sql, $oneRow, $callback_func, $array_type);
 
 }
-function queryDButf8($query, $params=array(), $oneRow = true, $sanitize, $db, $array_type = MYSQL_ASSOC) {
+function queryDButf8($query, $params=array(), $oneRow = true, $sanitize = true, $db = null, $array_type = MYSQL_ASSOC) {
     global $msg, $addslashes;
 
     if ($sanitize) {

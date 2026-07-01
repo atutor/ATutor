@@ -338,7 +338,7 @@ $not_as_good = FALSE;
 			<td><?php 
 			//if (defined('MYSQL_NUM')) { 
 			if($mysql_enabled === TRUE){
-                        if(function_exists('mysqli_connect')){
+                        if(function_exists('mysqli_connect') && !defined('MYSQLI_ENABLED')){
                             define('MYSQLI_ENABLED',	1);
                         } 
                         if(defined('MYSQLI_ENABLED')){

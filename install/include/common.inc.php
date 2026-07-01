@@ -11,13 +11,14 @@ if(function_exists('mysqli_connect')){
 } 
 
 require_once(AT_INCLUDE_PATH.'lib/mysql_connect.inc.php');
-if(!is_object($msg)){
+if(!isset($msg) || !is_object($msg)){
     require_once(AT_INCLUDE_PATH.'classes/Message/Message.class.php');
+    if (!isset($savant)) { $savant = null; }
     $msg = new Message($savant);
 }
 /* atutor default configuration options */
 /* used on: ustep1.php, step3.php, step5.php */
-$_defaults['admin_username'] = ($_POST['old_path'] ? 'admin' : '');
+$_defaults['admin_username'] = ((isset($_POST['old_path']) && $_POST['old_path']) ? 'admin' : '');
 $_defaults['admin_password'] = '';
 $_defaults['admin_email'] = '';
 
