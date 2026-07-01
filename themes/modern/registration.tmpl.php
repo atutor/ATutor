@@ -58,7 +58,7 @@ function show_login_form()
             </div>
             <br />
             <div class="row">
-                <input type="submit" name="submit1" value="<?php echo _AT('login'); ?>" class="button" onclick="return encrypt_password_login();" /> 
+                <input type="submit" name="submit1" value="<?php echo _AT('login'); ?>" class="button at-cta" onclick="return encrypt_password_login();" />
             </div>
         </fieldset>			
     </form>
@@ -282,7 +282,7 @@ function show_login_form()
 	</div>
 </fieldset>
 	<div class="row buttons">
-		<input type="submit" name="submit" value=" <?php echo _AT('save'); ?> " accesskey="s" onclick="encrypt_password()" class="button"/>
+		<input type="submit" name="submit" value=" <?php echo _AT('save'); ?> " accesskey="s" onclick="encrypt_password()" class="button at-cta"/>
 		<input type="submit" name="cancel" value=" <?php echo _AT('cancel'); ?> "  class="button" />
 	</div>
 </div>

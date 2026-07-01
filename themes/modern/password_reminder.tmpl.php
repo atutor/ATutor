@@ -19,7 +19,7 @@ require(AT_INCLUDE_PATH.'header.inc.php');
 		</div>
 
 		<div class="row buttons">
-			<input type="submit" name="submit" value="<?php echo _AT('submit'); ?>" /> <input type="submit" name="cancel" value=" <?php echo _AT('cancel'); ?> " />
+			<input type="submit" name="submit" value="<?php echo _AT('submit'); ?>" class="at-cta" /> <input type="submit" name="cancel" value=" <?php echo _AT('cancel'); ?> " />
 		</div>
 	</fieldset>
 	</div>

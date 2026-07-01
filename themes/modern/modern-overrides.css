@@ -16,27 +16,37 @@
    ===================================================================== */
 
 :root {
-  --at-primary:        #2563eb;
-  --at-primary-hover:  #1d4ed8;
-  --at-primary-rgb:    37, 99, 235;
-  --at-accent:         #0ea5e9;
-  --at-dark:           #0f172a;
-  --at-dark-2:         #1e293b;
+  /* Brand: sky blue (primary) + warm orange (accent CTA).
+     Palette adapted from the freelearnerchoice.org design system. */
+  --at-primary:        #0EA5E9;   /* sky-500 */
+  --at-primary-hover:  #0284C7;   /* sky-600 */
+  --at-primary-rgb:    14, 165, 233;
+  --at-primary-light:  #E0F2FE;   /* sky-100 */
+  --at-accent:         #f97316;   /* orange-500 (CTA) */
+  --at-accent-hover:   #ea580c;   /* orange-600 */
+  --at-accent-rgb:     249, 115, 22;
+  --at-accent-light:   #fff7ed;   /* orange-50 */
+  /* Neutrals */
+  --at-dark:           #0C4A6E;   /* sky-900 — deep navy, softer than near-black */
+  --at-dark-2:         #075985;   /* sky-800 */
   --at-surface:        #ffffff;
-  --at-bg:             #f4f6fb;
-  --at-text:           #1e293b;
-  --at-text-muted:     #64748b;
-  --at-border:         #e2e8f0;
-  --at-radius:         .5rem;
-  --at-radius-lg:      .75rem;
-  --at-shadow-sm:      0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.04);
-  --at-shadow:         0 4px 12px rgba(15,23,42,.08);
-  --at-shadow-md:      0 8px 24px rgba(15,23,42,.10);
+  --at-bg:             #F0F9FF;   /* sky-50 — light, airy */
+  --at-text:           #075985;   /* sky-800 body text */
+  --at-text-head:      #0C4A6E;   /* sky-900 headings */
+  --at-text-muted:     #64748b;   /* slate-500 */
+  --at-border:         #e2e8f0;   /* slate-200 */
+  --at-radius:         .5rem;     /* 8px */
+  --at-radius-lg:      .875rem;   /* 14px */
+  --at-shadow-sm:      0 1px 2px rgba(30,41,59,.06), 0 1px 3px rgba(30,41,59,.04);
+  --at-shadow:         0 4px 12px rgba(30,41,59,.08);
+  --at-shadow-md:      0 8px 24px rgba(30,41,59,.10);
+  --at-font:           'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+                       "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --bs-primary:        var(--at-primary);
   --bs-primary-rgb:    var(--at-primary-rgb);
   --bs-link-color-rgb: var(--at-primary-rgb);
-  --bs-link-hover-color-rgb: 29, 78, 216;
+  --bs-link-hover-color-rgb: 2, 132, 199;
   --bs-body-bg:        var(--at-bg);
   --bs-body-color:     var(--at-text);
   --bs-border-color:   var(--at-border);
@@ -48,13 +58,13 @@
 body.at-body {
   background-color: var(--at-bg);
   color: var(--at-text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  font-size: .9rem; line-height: 1.6;
+  font-family: var(--at-font);
+  font-size: .9rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
-a:link, a:visited { color: var(--at-primary); text-decoration: none; }
+a:link, a:visited { color: var(--at-primary); text-decoration: none; transition: color .2s; }
 a:hover, a:focus  { color: var(--at-primary-hover); text-decoration: underline; }
-h1, h2, h3, h4, h5, h6 { color: var(--at-text); font-weight: 600; }
+h1, h2, h3, h4, h5, h6 { color: var(--at-text-head); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 h1 { font-size: 1.6rem; } h2 { font-size: 1.35rem; }
 h2.page-title, .at-page-title {
   border-bottom: 2px solid var(--at-border);
@@ -129,14 +139,14 @@ blockquote { border-left: 3px solid var(--at-primary); margin: .5rem 0; padding:
 #top-bar .badge { font-size: .65rem; vertical-align: middle; }
 #top-bar #jumpmenu.form-select {
   width: auto; max-width: 14rem; padding: .2rem 2rem .2rem .5rem;
-  background-color: #0f172a; color: #e2e8f0; border-color: #334155;
+  background-color: var(--at-dark-2); color: #e2e8f0; border-color: var(--at-dark);
 }
 #top-bar #jumpmenu.form-select option { color: #1e293b; background: #fff; }
 
 /* ---- Page wrapper / header band ---- */
 .page_wrapper { background: transparent; box-shadow: none; border-radius: 0; padding: 0; margin: 0 auto 1rem; max-width: 1400px; }
 #header.at-header {
-  background: linear-gradient(135deg, var(--at-primary) 0%, var(--at-accent) 100%);
+  background: linear-gradient(135deg, var(--at-dark) 0%, var(--at-dark-2) 60%, var(--at-primary) 100%);
   color: #fff; padding: 1rem 1.25rem; margin-bottom: 0; border-radius: 0;
 }
 #header h1, #header h2, #section-title, #site-name-lrg { color: #fff; font-weight: 600; text-shadow: 0 1px 1px rgba(0,0,0,.15); }
@@ -295,6 +305,33 @@ input[type="checkbox"], input[type="radio"] { width: 1rem; height: 1rem; vertica
   border: 1px solid var(--at-border) !important; box-shadow: none;
 }
 .button.cancel:hover, .button.secondary:hover { background-color: var(--at-bg) !important; }
+
+/* Warm-orange CTA — used on key primary actions (login, create account,
+   password reset) to match the reference site's primary action colour.
+   Add the `at-cta` class to any submit/button that should be the orange CTA. */
+.at-cta,
+input[type="submit"].at-cta,
+input[type="button"].at-cta,
+button.at-cta,
+.button.at-cta {
+  background-color: var(--at-accent) !important;
+  border-color: var(--at-accent) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(var(--at-accent-rgb), .35) !important;
+}
+.at-cta:hover,
+input[type="submit"].at-cta:hover,
+input[type="button"].at-cta:hover,
+button.at-cta:hover,
+.button.at-cta:hover {
+  background-color: var(--at-accent-hover) !important;
+  border-color: var(--at-accent-hover) !important;
+  box-shadow: 0 8px 22px rgba(var(--at-accent-rgb), .4) !important;
+  transform: translateY(-2px);
+}
+.at-cta:active,
+input[type="submit"].at-cta:active,
+.button.at-cta:active { transform: translateY(0) scale(.98); }
 
 /* Button groups */
 div.buttons, .buttons { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 0; margin: 0; }
@@ -465,8 +502,8 @@ div.paginator, .paginator { margin: 1rem 0; }
   color: #fff;
 }
 .at-login-card-header--secondary {
-  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
-  color: var(--at-text);
+  background: linear-gradient(135deg, var(--at-accent-light) 0%, #ffedd5 100%);
+  color: var(--at-text-head);
   border-bottom: 1px solid var(--at-border);
 }
 .at-login-card-header--primary .card-title,
@@ -479,8 +516,8 @@ div.paginator, .paginator { margin: 1rem 0; }
   font-size: 1.05rem;
 }
 .at-login-card-header--secondary .at-login-card-icon {
-  background: rgba(37,99,235,.12);
-  color: var(--at-primary);
+  background: rgba(var(--at-accent-rgb), .14);
+  color: var(--at-accent-hover);
 }
 
 .at-login-card .card-body { padding: 1.25rem 1.35rem; }
@@ -538,88 +575,10 @@ div.paginator, .paginator { margin: 1rem 0; }
 .at-login-card legend.group_form { display: none; }
 
 /* =====================================================================
-   8b. LOGIN PAGE — soothing palette override (warm + sage)
-   Scoped to .at-login-page (the login page body class added in
-   header.tmpl.php). Replaces the default dark-blue site chrome with
-   a calmer, lower-contrast warm-and-sage scheme so the entry page is
-   easy on the eyes. The rest of the site keeps its default colours.
+   8b. LOGIN PAGE
+   The login page uses the global sky/orange palette. The Login button
+   is promoted to the warm orange CTA via the `at-cta` class (see the
+   buttons section above) — no page-scoped overrides needed here.
+   Register stays a sky outline (Bootstrap .btn-outline-primary) and
+   the forgot-password link is sky (section 8 .at-forgot-link).
    ===================================================================== */
-.at-login-page {
-  --at-login-accent:        #2f7a6a;   /* muted sage-teal */
-  --at-login-accent-hover:  #276658;
-  --at-login-accent-rgb:    47, 122, 106;
-  --at-login-accent-soft:   rgba(47, 122, 106, .12);
-  --at-login-chrome:        #3d4f47;   /* muted dark sage-slate (softer than near-black) */
-  --at-login-border:        #e7e2d6;
-  --at-login-muted:         #6b7368;
-  --at-login-ink:           #293530;
-
-  background: linear-gradient(135deg, #fbf9f4 0%, #eef4ef 100%);
-  color: var(--at-login-ink);
-}
-
-/* Soften the dark top bar and the blue header bar on the login page only */
-.at-login-page #top-bar.at-topbar { background: var(--at-login-chrome); color: #d8deda; }
-.at-login-page #top-bar a.at-toplink { color: #d8deda; }
-.at-login-page #top-bar a.at-toplink:hover { color: #fff; }
-.at-login-page #header.at-header {
-  background: linear-gradient(135deg, var(--at-login-accent) 0%, #3a8a7a 100%);
-  border-bottom-color: var(--at-login-accent-hover);
-}
-.at-login-page .at-mainnav-list .nav-link.active,
-.at-login-page .at-mainnav-list .nav-link[aria-current="page"] {
-  color: var(--at-login-accent) !important;
-  border-bottom-color: var(--at-login-accent) !important;
-}
-.at-login-page .at-mainnav-list .nav-link:hover,
-.at-login-page .at-mainnav-list .nav-link:focus {
-  color: var(--at-login-accent) !important;
-  background-color: var(--at-login-accent-soft) !important;
-  border-bottom-color: rgba(var(--at-login-accent-rgb), .4) !important;
-}
-.at-login-page .logoutbar a:hover { color: var(--at-login-accent); }
-
-/* Login cards recoloured to the warm + sage palette */
-.at-login-page .at-login-card { border-color: var(--at-login-border); }
-.at-login-page .at-login-card-header--primary {
-  background: linear-gradient(135deg, var(--at-login-accent) 0%, var(--at-login-accent-hover) 100%);
-}
-.at-login-page .at-login-card-header--secondary {
-  background: linear-gradient(135deg, #f5efe2 0%, #ece4d2 100%);
-  border-bottom: 1px solid var(--at-login-border);
-  color: var(--at-login-ink);
-}
-.at-login-page .at-login-card-header--secondary .at-login-card-icon {
-  background: var(--at-login-accent-soft);
-  color: var(--at-login-accent);
-}
-
-.at-login-page .at-login-intro,
-.at-login-page .at-login-footnote { color: var(--at-login-muted); }
-.at-login-page .at-input-icon { background: #f6f3ea; color: var(--at-login-muted); }
-.at-login-page .at-login-card .input-group .form-control:focus,
-.at-login-page .at-login-card .input-group .formfield:focus {
-  border-color: var(--at-login-accent);
-  box-shadow: 0 0 0 .2rem rgba(var(--at-login-accent-rgb), .15);
-}
-.at-login-page .at-pass-toggle:hover { background: #f1ede2; }
-
-.at-login-page .at-btn-login {
-  background: var(--at-login-accent);
-  border-color: var(--at-login-accent);
-}
-.at-login-page .at-btn-login:hover {
-  background: var(--at-login-accent-hover);
-  border-color: var(--at-login-accent-hover);
-}
-.at-login-page .at-btn-register {
-  color: var(--at-login-accent);
-  border-color: var(--at-login-accent);
-}
-.at-login-page .at-btn-register:hover {
-  background: var(--at-login-accent);
-  border-color: var(--at-login-accent);
-  color: #fff;
-}
-.at-login-page .at-forgot-link { color: var(--at-login-accent); }
-.at-login-page .at-forgot-link:hover { color: var(--at-login-accent-hover); }

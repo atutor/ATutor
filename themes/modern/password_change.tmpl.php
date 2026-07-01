@@ -53,7 +53,7 @@ function encrypt_password()
 		</div>
 
 		<div class="row buttons">
-			<input type="submit" name="submit" value="<?php echo _AT('submit'); ?>" onClick="encrypt_password()" />
+			<input type="submit" name="submit" value="<?php echo _AT('submit'); ?>" onClick="encrypt_password()" class="at-cta" />
 			<input type="submit" name="cancel" value=" <?php echo _AT('cancel'); ?> " />
 		</div>
 	</div>

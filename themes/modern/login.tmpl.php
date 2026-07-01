@@ -87,7 +87,7 @@ function toggle_password() {
 					</div>
 
 					<div class="d-grid">
-						<input type="submit" name="submit" value="<?php echo _AT('login'); ?>" class="btn btn-primary at-btn-login" onclick="return encrypt_password();" />
+						<input type="submit" name="submit" value="<?php echo _AT('login'); ?>" class="btn btn-primary at-btn-login at-cta" onclick="return encrypt_password();" />
 					</div>
 					</fieldset>
 				</form>
