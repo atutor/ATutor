@@ -119,7 +119,7 @@ if($_SESSION['valid_user'] && gamemeEnabled()){
     //}
 }
 // Check course gameme options, and warn if not set
-if($_SESSION['is_admin'] == true){
+if(isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true){
     //check if gameme is enabled
     if($_SESSION['course_id']>0 && gamemeEnabled() === true){
         $sql = "SELECT * from %sgm_options WHERE course_id=%d";

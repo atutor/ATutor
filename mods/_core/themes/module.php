@@ -15,7 +15,7 @@ if (admin_authenticate(AT_ADMIN_PRIV_THEMES, TRUE) || admin_authenticate(AT_ADMI
 
 
 	//admin
-    if(!defined(IS_SUBSITE)){
+    if(!defined('IS_SUBSITE') || !IS_SUBSITE){
         $this->_pages['mods/_core/themes/index.php']['title_var'] = 'themes';
         $this->_pages['mods/_core/themes/index.php']['guide']     = 'admin/?p=themes.php';
         $this->_pages['mods/_core/themes/index.php']['children']  = array('mods/_core/themes/install_themes.php', 'mods/_core/themes/custom_logo.php');
