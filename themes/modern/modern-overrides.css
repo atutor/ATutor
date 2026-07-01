@@ -536,3 +536,90 @@ div.paginator, .paginator { margin: 1rem 0; }
   background: transparent !important; border-radius: 0 !important;
 }
 .at-login-card legend.group_form { display: none; }
+
+/* =====================================================================
+   8b. LOGIN PAGE — soothing palette override (warm + sage)
+   Scoped to .at-login-page (the login page body class added in
+   header.tmpl.php). Replaces the default dark-blue site chrome with
+   a calmer, lower-contrast warm-and-sage scheme so the entry page is
+   easy on the eyes. The rest of the site keeps its default colours.
+   ===================================================================== */
+.at-login-page {
+  --at-login-accent:        #2f7a6a;   /* muted sage-teal */
+  --at-login-accent-hover:  #276658;
+  --at-login-accent-rgb:    47, 122, 106;
+  --at-login-accent-soft:   rgba(47, 122, 106, .12);
+  --at-login-chrome:        #3d4f47;   /* muted dark sage-slate (softer than near-black) */
+  --at-login-border:        #e7e2d6;
+  --at-login-muted:         #6b7368;
+  --at-login-ink:           #293530;
+
+  background: linear-gradient(135deg, #fbf9f4 0%, #eef4ef 100%);
+  color: var(--at-login-ink);
+}
+
+/* Soften the dark top bar and the blue header bar on the login page only */
+.at-login-page #top-bar.at-topbar { background: var(--at-login-chrome); color: #d8deda; }
+.at-login-page #top-bar a.at-toplink { color: #d8deda; }
+.at-login-page #top-bar a.at-toplink:hover { color: #fff; }
+.at-login-page #header.at-header {
+  background: linear-gradient(135deg, var(--at-login-accent) 0%, #3a8a7a 100%);
+  border-bottom-color: var(--at-login-accent-hover);
+}
+.at-login-page .at-mainnav-list .nav-link.active,
+.at-login-page .at-mainnav-list .nav-link[aria-current="page"] {
+  color: var(--at-login-accent) !important;
+  border-bottom-color: var(--at-login-accent) !important;
+}
+.at-login-page .at-mainnav-list .nav-link:hover,
+.at-login-page .at-mainnav-list .nav-link:focus {
+  color: var(--at-login-accent) !important;
+  background-color: var(--at-login-accent-soft) !important;
+  border-bottom-color: rgba(var(--at-login-accent-rgb), .4) !important;
+}
+.at-login-page .logoutbar a:hover { color: var(--at-login-accent); }
+
+/* Login cards recoloured to the warm + sage palette */
+.at-login-page .at-login-card { border-color: var(--at-login-border); }
+.at-login-page .at-login-card-header--primary {
+  background: linear-gradient(135deg, var(--at-login-accent) 0%, var(--at-login-accent-hover) 100%);
+}
+.at-login-page .at-login-card-header--secondary {
+  background: linear-gradient(135deg, #f5efe2 0%, #ece4d2 100%);
+  border-bottom: 1px solid var(--at-login-border);
+  color: var(--at-login-ink);
+}
+.at-login-page .at-login-card-header--secondary .at-login-card-icon {
+  background: var(--at-login-accent-soft);
+  color: var(--at-login-accent);
+}
+
+.at-login-page .at-login-intro,
+.at-login-page .at-login-footnote { color: var(--at-login-muted); }
+.at-login-page .at-input-icon { background: #f6f3ea; color: var(--at-login-muted); }
+.at-login-page .at-login-card .input-group .form-control:focus,
+.at-login-page .at-login-card .input-group .formfield:focus {
+  border-color: var(--at-login-accent);
+  box-shadow: 0 0 0 .2rem rgba(var(--at-login-accent-rgb), .15);
+}
+.at-login-page .at-pass-toggle:hover { background: #f1ede2; }
+
+.at-login-page .at-btn-login {
+  background: var(--at-login-accent);
+  border-color: var(--at-login-accent);
+}
+.at-login-page .at-btn-login:hover {
+  background: var(--at-login-accent-hover);
+  border-color: var(--at-login-accent-hover);
+}
+.at-login-page .at-btn-register {
+  color: var(--at-login-accent);
+  border-color: var(--at-login-accent);
+}
+.at-login-page .at-btn-register:hover {
+  background: var(--at-login-accent);
+  border-color: var(--at-login-accent);
+  color: #fff;
+}
+.at-login-page .at-forgot-link { color: var(--at-login-accent); }
+.at-login-page .at-forgot-link:hover { color: var(--at-login-accent-hover); }

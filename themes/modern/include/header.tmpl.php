@@ -123,7 +123,7 @@ $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
 
     <style id="pref_style" type="text/css"></style>
 </head>
-<body class="at-body" onload="<?php if(isset($this->onload)){echo $this->onload;} ?>">
+<body class="at-body<?php if (basename($_SERVER['PHP_SELF'] ?? '') === 'login.php') echo ' at-login-page'; ?>" onload="<?php if(isset($this->onload)){echo $this->onload;} ?>">
 
 <!-- Accessibility skip / bypass links -->
 <div class="at-bypass-links">
