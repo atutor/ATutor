@@ -49,13 +49,13 @@ define('AT_TILE_EXPORT_CP_URL', $_config['transformable_uri'].'home/ims/ims_expo
 define('AT_TILE_EXPORT_CC_URL', $_config['transformable_uri'].'home/imscc/ims_export.php?to_a4a=1&course_id=');
 
 // The URL to import common cartridge into transformable
-define('AT_TILE_IMPORT_URL', $_config['transformable_uri'].'home/ims/ims_import.php');
+define('AT_TILE_IMPORT_URL', ($_config['transformable_uri'] ?? '').'home/ims/ims_import.php');
 
 // The URLs to perform oauth authentication
-define('AT_TILE_OAUTH_REGISTER_CONSUMER_URL', $_config['transformable_uri'].'oauth/register_consumer.php');
-define('AT_TILE_OAUTH_REQUEST_TOKEN_URL', $_config['transformable_uri'].'oauth/request_token.php');
-define('AT_TILE_OAUTH_AUTHORIZATION_URL', $_config['transformable_uri'].'oauth/authorization.php');
-define('AT_TILE_OAUTH_ACCESS_TOKEN_URL', $_config['transformable_uri'].'oauth/access_token.php');
+define('AT_TILE_OAUTH_REGISTER_CONSUMER_URL', ($_config['transformable_uri'] ?? '').'oauth/register_consumer.php');
+define('AT_TILE_OAUTH_REQUEST_TOKEN_URL', ($_config['transformable_uri'] ?? '').'oauth/request_token.php');
+define('AT_TILE_OAUTH_AUTHORIZATION_URL', ($_config['transformable_uri'] ?? '').'oauth/authorization.php');
+define('AT_TILE_OAUTH_ACCESS_TOKEN_URL', ($_config['transformable_uri'] ?? '').'oauth/access_token.php');
 
 /* END - Constants for Transformable web service */
 
