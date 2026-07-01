@@ -380,6 +380,7 @@ $not_as_good = FALSE;
 		<td class="row1"><strong>ATutor has indicated that the 'mbstring' library is missing from the PHP.  <br />
 						We strongly encourage you to install the 'mbstring' library before continuing, however, if you choose not to install the library from PHP, a third party library within ATutor will be used.  <br/><br/>
 						For production systems, we strongly encourage you to install the PHP with <a href="http://ca.php.net/manual/en/ref.mbstring.php" target="php_site">mbstring</a> support.  <br/><br/>
+						<b>On Debian/Ubuntu:</b> <code>sudo apt-get install php-mbstring</code> then restart your web server.<br/><br/>
 						You may choose to by pass the mbstring check for the installation at your own risk by clicking <a href="javascript:void(0);" onclick="javascript:document.form.next.disabled=false;">continue</a>.</strong></td>
 		<td class="row1"></td>
 	</tr>

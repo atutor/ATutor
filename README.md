@@ -10,6 +10,24 @@ Two accessibility features in the system are text alternatives for all visual el
 
 ## Installation
 
+### System Requirements
+
+- PHP 7.0+ (PHP 8.x supported) with the following extensions:
+  - `mysqli` or `mysql`
+  - `mbstring` **(strongly recommended; required for upgrades)**
+  - `zlib`
+  - `gd` (for image processing)
+  - `openssl` (for HTTPS and mail)
+- MySQL 4.1.10+ or MariaDB
+- A web server such as Apache or Nginx
+
+To install missing PHP extensions on Debian/Ubuntu:
+```bash
+sudo apt-get install php-mbstring php-mysqli php-zlib php-gd php-openssl
+```
+
+### Installing ATutor
+
 To install ATutor, point your web browser to the installation directory where ATutor was extracted, and follow the Installer's instructions.
 e.g. http://localhost/ATutor
 
