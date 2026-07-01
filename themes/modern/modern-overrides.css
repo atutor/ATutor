@@ -435,10 +435,99 @@ div.paginator, .paginator { margin: 1rem 0; }
 /* =====================================================================
    8. LOGIN PAGE (login.tmpl.php)
    ===================================================================== */
-.at-login-wrap { margin: 1rem auto 2rem; }
-.at-login-card { border: 1px solid var(--at-border); border-radius: var(--at-radius-lg); overflow: hidden; }
-.at-login-card .card-header { padding: .65rem .9rem; border-bottom: 0; }
-.at-login-card .card-body { padding: 1.1rem 1.25rem; }
+.at-login-wrap { margin: 1.5rem auto 2.5rem; }
+
+/* Two-card layout: side-by-side on md+, stacked on small screens. */
+.at-login-grid {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .at-login-grid { grid-template-columns: 1.15fr .85fr; align-items: stretch; }
+}
+
+.at-login-card {
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius-lg);
+  overflow: hidden;
+  background: var(--at-surface);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.at-login-card:hover { box-shadow: var(--at-shadow-md); transform: translateY(-1px); }
+
+/* Card headers with a soft gradient + icon chip. */
+.at-login-card-header {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .9rem 1.1rem;
+  border-bottom: 0;
+}
+.at-login-card-header--primary {
+  background: linear-gradient(135deg, var(--at-primary) 0%, var(--at-primary-hover) 100%);
+  color: #fff;
+}
+.at-login-card-header--secondary {
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  color: var(--at-text);
+  border-bottom: 1px solid var(--at-border);
+}
+.at-login-card-header--primary .card-title,
+.at-login-card-header--primary h2 { color: #fff; }
+
+.at-login-card-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  font-size: 1.05rem;
+}
+.at-login-card-header--secondary .at-login-card-icon {
+  background: rgba(37,99,235,.12);
+  color: var(--at-primary);
+}
+
+.at-login-card .card-body { padding: 1.25rem 1.35rem; }
+
+/* The intro paragraph under each header. */
+.at-login-intro { line-height: 1.45; }
+
+/* Input group icon chips. */
+.at-input-icon {
+  background: #f8fafc;
+  color: var(--at-text-muted);
+  border-right: 0;
+}
+.at-login-card .input-group .form-control:focus,
+.at-login-card .input-group .formfield:focus {
+  border-color: var(--at-primary);
+  box-shadow: 0 0 0 .2rem rgba(var(--at-primary-rgb), .15);
+  z-index: 2;
+}
+.at-login-card .input-group .form-control:focus + .at-pass-toggle,
+.at-login-card .input-group .form-control:focus ~ .at-pass-toggle {
+  border-color: var(--at-primary);
+}
+.at-pass-toggle { border-left: 0; }
+.at-pass-toggle:hover { background: #f1f5f9; }
+
+/* Primary action buttons. */
+.at-btn-login {
+  padding: .55rem 1rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow: var(--at-shadow-sm);
+}
+.at-btn-login:hover { box-shadow: var(--at-shadow); transform: translateY(-1px); }
+.at-btn-register {
+  padding: .55rem 1rem;
+  font-weight: 600;
+  border-width: 2px;
+}
+.at-btn-register:hover { background: var(--at-primary); color: #fff; }
+
+/* Forgot-password link sits inline with the password label. */
+.at-forgot-link { color: var(--at-primary); }
+.at-forgot-link:hover { color: var(--at-primary-hover); text-decoration: none; }
+
+.at-login-footnote { opacity: .85; }
+
 /* Inside a login card the group_form fieldset is just a logical group,
    not a collapsible section — drop its inner border/padding so it
    doesn't render as a nested box. */
