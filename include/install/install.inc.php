@@ -164,13 +164,17 @@ function install_step_accounts($admin_username, $admin_pwd_hidden, $admin_email,
 
 	$sql = "INSERT INTO %sadmins (login, password, real_name, email, language, privileges, last_login)
 	        VALUES ('%s', '%s', '', '%s', 'en', 1, NOW())";
+	error_log('[ATUTOR-DIAG] install_step_accounts: about to INSERT admins');
 	$result= queryDB($sql, array($tb_prefix, $admin_username, $admin_pwd_hidden, $admin_email));
+	error_log('[ATUTOR-DIAG] install_step_accounts: INSERT admins done');
 
 	$sql = "INSERT INTO %smembers (member_id, login, password, email, website, first_name, ".
 	       "second_name, last_name, dob, gender, address, postal, city, province, country, phone, status,".
 	       "preferences, creation_date, language, inbox_notify, private_email, last_login) ".
 	       "VALUES (NULL,'%s','%s','%s','','%s','','%s','1900-01-01','n', '','','','','', '',%d,'', NOW(),'en', 0, 1, NOW())";
+	error_log('[ATUTOR-DIAG] install_step_accounts: about to INSERT members');
 	$result = queryDB($sql , array($tb_prefix, $account_username, $account_pwd_hidden, $account_email, $account_fname, $account_lname, $status));
+	error_log('[ATUTOR-DIAG] install_step_accounts: INSERT members done');
 
 	$sql = "INSERT INTO %sconfig (name, value) VALUES ('site_name', '%s')";
 	$result = queryDB($sql, array($tb_prefix, $site_name));
@@ -198,6 +202,7 @@ function install_step_accounts($admin_username, $admin_pwd_hidden, $admin_email,
 	// session associated path @ include/vitals.inc.php
 	$sql = "INSERT INTO %sconfig (name, value) VALUES ('session_path', '%s')";
 	$result = queryDB($sql, array($tb_prefix, $session_path));
+	error_log('[ATUTOR-DIAG] install_step_accounts: all INSERTs done');
 }
 
 /**

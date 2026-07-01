@@ -79,12 +79,12 @@ if (isset($errors)) {
 	<tr>
 		<td class="row1"><span class="required" title="Required Field">*</span><b><label for="username">Database Username:</label></b><br />
 			The username to the database server.</td>
-		<td class="row1"><input type="text" name="db_login" id="username" value="<?php if (isset(\$_POST['db_login'])) { echo stripslashes(htmlspecialchars(\$_POST['db_login'])); } ?>" class="formfield" /></td>
+		<td class="row1"><input type="text" name="db_login" id="username" value="<?php if (isset($_POST['db_login'])) { echo stripslashes(htmlspecialchars($_POST['db_login'])); } ?>" class="formfield" /></td>
 	</tr>
 	<tr>
 		<td class="row1"><span class="required" title="Required Field">*</span><b><label for="pass">Database Password:</label></b><br />
 			The password to the database server.</td>
-		<td class="row1"><input type="text" name="db_password" id="pass" value="<?php if (isset(\$_POST['db_password'])) { echo stripslashes(htmlspecialchars(\$_POST['db_password'])); } ?>" class="formfield" /></td>
+		<td class="row1"><input type="text" name="db_password" id="pass" value="<?php if (isset($_POST['db_password'])) { echo stripslashes(htmlspecialchars($_POST['db_password'])); } ?>" class="formfield" /></td>
 	</tr>
 	<tr>
 		<td class="row1"><span class="required" title="Required Field">*</span><b><label for="name">Database Name:</label></b><br />

@@ -12,24 +12,32 @@
 
 if (!defined('AT_INCLUDE_PATH')) { exit; }
 
-require('../svn.php');
+$svn_data = '';
+if (file_exists('../svn.php')) {
+	require('../svn.php');
+}
 
-if ($svn_data <> '') $svn_data = explode("\n", $svn_data);
+if (!empty($svn_data) && is_string($svn_data)) {
+	$svn_data = explode("\n", $svn_data);
+}
 
-if (substr($svn_data[1], 0, 1) == 'r') {
+if (is_array($svn_data) && isset($svn_data[1]) && substr($svn_data[1], 0, 1) == 'r') {
 	$svn_data = $svn_data[1];
-} else if (substr($svn_data[2], 0, 1) == 'r') {
+} else if (is_array($svn_data) && isset($svn_data[2]) && substr($svn_data[2], 0, 1) == 'r') {
 	$svn_data = $svn_data[2];
 }
 
-if (count($svn_data) > 1) {
+if (is_array($svn_data) && count($svn_data) > 1) {
 	$build = 'unknown';
 	$build_date = date('Y-m-d H:i:s');
-} else {
+} else if (is_string($svn_data) && !empty($svn_data)) {
 	$svn_data   = explode(' ', $svn_data);
 
 	$build      = $svn_data[0];
 	$build_date = $svn_data[4] .' '. $svn_data[5];
+} else {
+	$build = 'unknown';
+	$build_date = date('Y-m-d H:i:s');
 }
 
 if (!$build) {

@@ -13,26 +13,32 @@
 if (AT_INCLUDE_PATH !== 'NULL') {
 
     function at_db_connect($db_host, $db_port, $db_login, $db_password, $db_name){
+         error_log('[ATUTOR-DIAG] at_db_connect: host='.$db_host.' port='.$db_port.' db='.$db_name);
          if(defined('MYSQLI_ENABLED')){
             if($db_name == ''){
                 $db = new mysqli($db_host, $db_login, $db_password);
-                //$db->query("SET NAMES 'utf8'"); 
+                //$db->query("SET NAMES 'utf8'");
                 $db->set_charset("utf8");
             }else{
                 $db = new mysqli($db_host, $db_login,$db_password, $db_name, $db_port);
-                //$db->query("SET NAMES 'utf8'"); 
+                //$db->query("SET NAMES 'utf8'");
                 $db->set_charset("utf8");
             }
          } else{
             $db = @mysql_connect($db_host . ':' . $db_port, $db_login, $db_password);
-            
-         }   
+
+         }
         if (!$db) {
-            // AT_ERROR_NO_DB_CONNECT 
+            // AT_ERROR_NO_DB_CONNECT
             require_once(AT_INCLUDE_PATH . 'classes/ErrorHandler/ErrorHandler.class.php');
             $err = new ErrorHandler();
             trigger_error('VITAL#Unable to connect to db.', E_USER_ERROR);
             exit;
+        }
+        if(defined('MYSQLI_ENABLED') && $db->connect_error){
+            error_log('[ATUTOR-DIAG] at_db_connect: mysqli connect_error: '.$db->connect_error);
+        } else {
+            error_log('[ATUTOR-DIAG] at_db_connect: connection OK');
         }
 
         return $db;
@@ -211,12 +217,13 @@ function create_sql($query, $params=array(), $sanitize = true){
 }
 function execute_sql($sql, $oneRow, $callback_func, $array_type){
     global $db, $msg;
-    
+
     $oneRowErrorMessage = 'Query "%s" which should returned only 1 row has returned more rows.';
     $displayErrorMessage = array('DB_QUERY', date('m/d/Y h:i:s a', time()));
-    
+
     try {
         sqlout($sql);
+        error_log('[ATUTOR-DIAG] execute_sql: '.$sql);
         $oneRowErrorMessage = sprintf($oneRowErrorMessage, $sql);
         // NOTE ! Uncomment the error_log() line below to start logging database queries to your php_error.log. 
         // BUT  ! Use for debugging purposes ONLY. Creates very large logs if left running.
@@ -225,11 +232,13 @@ function execute_sql($sql, $oneRow, $callback_func, $array_type){
     
         // Query DB and if something goes wrong then log the problem
         if(defined('MYSQLI_ENABLED')){
-                //$result = $db->query($sql) or (error_log(print_r($db->error . "\nSQL: " . $sql, true), 0) and $msg->addError($displayErrorMessage));                
+                //$result = $db->query($sql) or (error_log(print_r($db->error . "\nSQL: " . $sql, true), 0) and $msg->addError($displayErrorMessage));
 
                if($result = $db->query($sql)){
+                    error_log('[ATUTOR-DIAG] execute_sql: query OK');
                     //all good
                 } else{
+                    error_log('[ATUTOR-DIAG] execute_sql: query FAILED: '.$db->error);
                     if(AT_DEVEL == 1){
                         array_push($displayErrorMessage,$db->error);
                         array_push($displayErrorMessage,$sql);

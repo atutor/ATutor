@@ -12,26 +12,34 @@
 
 if (!defined('AT_INCLUDE_PATH')) { exit; }
 
+error_log('[ATUTOR-DIAG] step4: start');
 if (isset($_POST['submit'])) {
+	error_log('[ATUTOR-DIAG] step4: POST submit detected');
 	$_POST['content_dir'] = $stripslashes($_POST['content_dir']);
 
 	unset($errors);
 
 	if (!file_exists($_POST['content_dir']) || !realpath($_POST['content_dir'])) {
+		error_log('[ATUTOR-DIAG] step4: content_dir not exist');
 		$errors[] = '<strong>Content Directory</strong> entered does not exist.';
 	} else if (!is_dir($_POST['content_dir'])) {
+		error_log('[ATUTOR-DIAG] step4: content_dir not directory');
 		$errors[] = '<strong>Content Directory</strong> is not a directory.';
 	} else if (!is_writable($_POST['content_dir'])){
+		error_log('[ATUTOR-DIAG] step4: content_dir not writable');
 		$errors[] = 'The Content Directory is not writable. To make it writable, at the command prompt from within the ATutor directory enter the command <strong>chmod 2777 content</strong>';
 	} else {
+		error_log('[ATUTOR-DIAG] step4: about to include install.inc.php and create_content_subdir');
 		include(AT_INCLUDE_PATH . 'install/install.inc.php');
 
 		$_POST['content_dir'] = realpath(urldecode($_POST['content_dir']));
 
 		create_content_subdir($_POST['content_dir'], '../images/index.html', true);
+		error_log('[ATUTOR-DIAG] step4: create_content_subdir done');
 	}
 
 	if (!isset($errors)) {
+		error_log('[ATUTOR-DIAG] step4: no errors, advancing');
 		unset($errors);
 		unset($_POST['submit']);
 		unset($action);
@@ -50,6 +58,7 @@ if (isset($_POST['submit'])) {
 		$step++;
 		return;
 	} else {
+		error_log('[ATUTOR-DIAG] step4: errors found');
 		// kludge to fix the missing slashes when magic_quotes_gpc is On
 		if ($addslashes != $my_add_null_slashes) {
 			$_POST['content_dir'] = addslashes($_POST['content_dir']);
@@ -118,15 +127,25 @@ if (isset($_POST['step1']['old_version'])) {
 			$headers[] = '';
 		}
 	} else {
-		$fp   = @fsockopen($host, $port, $errno, $errstr, 15);
+		// PHP built-in server is single-threaded; fsockopen to self deadlocks.
+		// Skip the test and assume get.php works if this is the built-in server.
+		if (isset($_SERVER['SERVER_SOFTWARE']) && stripos($_SERVER['SERVER_SOFTWARE'], 'PHP') !== false) {
+			$headers[] = 'ATutor-Get: OK';
+		} else {
+			$fp   = @fsockopen($host, $port, $errno, $errstr, 15);
 
-		if($fp) {
-			$head = 'HEAD '.@$path. " HTTP/1.0\r\nHost: ".@$host."\r\n\r\n";
-			fputs($fp, $head);
-			while(!feof($fp)) {
-				if ($header = trim(fgets($fp, 1024))) {
-					$headers[] = $header;
+			if($fp) {
+				$head = 'HEAD '.@$path. " HTTP/1.0\r\nHost: ".@$host."\r\n\r\n";
+				fputs($fp, $head);
+				$loop_count = 0;
+				while(!feof($fp)) {
+					$loop_count++;
+					if ($loop_count > 100) { break; }
+					if ($header = trim(fgets($fp, 1024))) {
+						$headers[] = $header;
+					}
 				}
+				@fclose($fp);
 			}
 		}
 	}
