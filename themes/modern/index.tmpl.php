@@ -34,14 +34,14 @@ if(count($this->home_links) > 0){
 <div id="details_view" class="fluid-horizontal-order at-details-view" style="width: 98%; margin-top: -5px; float: left; ">
 <span id="icon_to_detailed" title="<?php echo _AT('detailed_on'); ?>" aria-live="polite"></span>
 
-<div class="row g-3">
+<div class="at-card-grid">
 <?php
     // create table container divided into two columns for the placement of modules
 	if(authenticate(AT_PRIV_ADMIN,AT_PRIV_RETURN) && is_array($this->home_links)){
 	    // display enabled course tool
 		foreach ($this->home_links as $link){
 ?>
-		<div class="home_box col-12 col-md-6 col-xl-4" id="<?php echo str_replace('/', '-', substr($link['url'], strlen($_base_path))); ?>">
+		<div class="home_box at-card-item" id="<?php echo str_replace('/', '-', substr($link['url'], strlen($_base_path))); ?>">
         <?php
             // display each module
             print_sublinks($link);
@@ -52,7 +52,7 @@ if(count($this->home_links) > 0){
 	} else {
 		if (is_array($this->home_links)) {
 			foreach ($this->home_links as $link){?>
-		        <div class="home_box col-12 col-md-6 col-xl-4">
+		        <div class="home_box at-card-item">
                 <?php print_sublinks($link); ?>
 		        </div>
 <?php		}

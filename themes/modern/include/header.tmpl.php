@@ -83,8 +83,8 @@ $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
 	<link rel="stylesheet" href="<?php echo $_theme_url; ?>/print.css" type="text/css" media="print" />
   	<link rel="stylesheet" href="<?php echo $this->theme_path.'jscripts/infusion/framework/fss/css/fss-layout.css'; ?>" type="text/css" />
 	<link rel="stylesheet" href="<?php echo $_theme_url; ?>/styles.css" type="text/css" />
-	<link rel="stylesheet" href="<?php echo $_theme_url; ?>/modern-overrides.css" type="text/css" />
 	<link rel="stylesheet" href="<?php echo $_theme_url; ?>/forms.css" type="text/css" />
+	<link rel="stylesheet" href="<?php echo $_theme_url; ?>/modern-overrides.css" type="text/css" />
 	<!--[if IE]>
 	  <link rel="stylesheet" href="<?php echo $_theme_url; ?>/ie_styles.css" type="text/css" />
 	<![endif]-->
@@ -315,7 +315,7 @@ $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
 
       </div>
 
-<div id="contentwrapper" class="at-contentwrapper row g-0"
+<div id="contentwrapper" class="at-contentwrapper at-content-grid"
 		<?php if (isset($_SESSION["prefs"]["PREF_SHOW_BREAD_CRUMBS"]) && $_SESSION["prefs"]["PREF_SHOW_BREAD_CRUMBS"] == 0):
 			$style.='margin-top:-2em;';
 			echo 'style="'.$style.'"';
@@ -332,7 +332,7 @@ $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
 		<a class="content_link_tablet content_link"  href="javascript:void(0);"><img src="<?php echo $this->img; ?>showmenu.gif" alt="<?php echo  _AT("content"); ?>" title="<?php echo  _AT("content"); ?>"/></a>
 		</div>
     </div>
-    <div id="lrg_content" class="at-lrg-content col-lg-3 col-xl-2">
+    <div id="lrg_content" class="at-lrg-content at-side-col">
 		<div id="leftcolumn" class="at-leftcolumn" role="navigation" aria-label="<?php echo _AT('left_side'); ?>">
 		  <a id="menu"></a>
 		     <div id="side-menu" class="at-side-menu card card-body shadow-sm">
@@ -340,11 +340,11 @@ $_icons_url    = $_theme_url.'/lib/bootstrap-icons/font';
 		    </div>
 		</div>
     </div>
-    <div id="contentcolumn" class="at-contentcolumn col-lg-9 col-xl-10" role="main" aria-label="<?php echo _AT('content'); ?>">
+    <div id="contentcolumn" class="at-contentcolumn at-main-col" role="main" aria-label="<?php echo _AT('content'); ?>">
 
 	<?php else: ?>
 
-	<div id="contentcolumn" class="at-contentcolumn col-12" role="main" aria-label="<?php echo _AT('content'); ?>">
+	<div id="contentcolumn" class="at-contentcolumn at-main-col-full" role="main" aria-label="<?php echo _AT('content'); ?>">
 	<?php endif; ?>
 
 	      <?php if (isset($this->shortcuts)): ?>
