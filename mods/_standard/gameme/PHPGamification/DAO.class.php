@@ -135,7 +135,12 @@ class DAO implements DAOInterface
         $return = array();
         foreach ($dataArray as $data) {
             $reflection = new ReflectionClass("gameme\\PHPGamification\\Model\\" . $targetClass);
-            $objInstance = $reflection->newInstanceArgs(array('StdClass' => $data));
+            // Pass positionally: on PHP 8, ReflectionClass::newInstanceArgs()
+            // treats associative-array string keys as named constructor parameters,
+            // and 'StdClass' (capital C) does not match the $stdClass parameter —
+            // raising "Unknown named parameter $StdClass". Pre-PHP 8 the key was
+            // ignored and args were positional, so restore that behaviour.
+            $objInstance = $reflection->newInstanceArgs(array($data));
             if ($keyField != null)
                 $return[$objInstance->get($keyField)] = $objInstance;
             else
