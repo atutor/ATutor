@@ -401,7 +401,7 @@ class PHPGamification
         // Get id of event in $this->events array
         /* @var $currentEvent Event */
         $currentEvent = $this->events[$alias];
-        $currentEventTriggers = $this->eventsTriggers[$alias];
+        $currentEventTriggers = $this->eventsTriggers[$alias] ?? null;
         if ($currentEventTriggers == null)
             $currentEventTriggers = array($currentEvent);
 
