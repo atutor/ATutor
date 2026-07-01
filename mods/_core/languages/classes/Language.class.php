@@ -36,7 +36,7 @@ class Language {
 	var $db;
 
 	// constructor
-	function Language($language_row) {
+	function __construct($language_row) {
 		global $db;
 
 		$this->db = $db;
