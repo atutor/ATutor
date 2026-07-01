@@ -431,3 +431,19 @@ div.paginator, .paginator { margin: 1rem 0; }
 }
 
 /* ---- RTL handled by rtl.css ---- */
+
+/* =====================================================================
+   8. LOGIN PAGE (login.tmpl.php)
+   ===================================================================== */
+.at-login-wrap { margin: 1rem auto 2rem; }
+.at-login-card { border: 1px solid var(--at-border); border-radius: var(--at-radius-lg); overflow: hidden; }
+.at-login-card .card-header { padding: .65rem .9rem; border-bottom: 0; }
+.at-login-card .card-body { padding: 1.1rem 1.25rem; }
+/* Inside a login card the group_form fieldset is just a logical group,
+   not a collapsible section — drop its inner border/padding so it
+   doesn't render as a nested box. */
+.at-login-card fieldset.group_form {
+  border: 0 !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; border-radius: 0 !important;
+}
+.at-login-card legend.group_form { display: none; }
