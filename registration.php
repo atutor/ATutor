@@ -268,7 +268,7 @@ if (isset($_POST['cancel'])) {
 		               '$_SESSION[lang]',
 		               $_config[pref_inbox_notify],
 		               $_POST[private_email],
-		               NULL)";
+		               '0000-00-00 00:00:00')";
 
 
 		$result = queryDB($sql, array(TABLE_PREFIX)) or die(at_db_error());
