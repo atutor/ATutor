@@ -41,6 +41,44 @@ if (AT_INCLUDE_PATH !== 'NULL') {
             error_log('[ATUTOR-DIAG] at_db_connect: connection OK');
         }
 
+        // Align the session sql_mode with ATutor's data model.
+        //
+        // ATutor uses the literal '0000-00-00' date value as its sentinel for
+        // "no date supplied" (e.g. members.dob, written by registration/profile
+        // edit, and read back with explode('-', $row['dob']) and != '0000-00-00'
+        // checks). Modern MySQL defaults include NO_ZERO_DATE and
+        // NO_ZERO_IN_DATE, which reject that sentinel and break registration
+        // ("Incorrect date value: '0000-00-00' for column 'dob'").
+        //
+        // Drop only those two modes from the session, preserving every other
+        // mode the server chose — notably STRICT_TRANS_TABLES, which still
+        // catches genuinely empty values for NOT NULL columns (the class of
+        // bug we fixed for courses.release_date/end_date).
+        if (defined('MYSQLI_ENABLED')) {
+            $res = @$db->query("SELECT @@SESSION.sql_mode AS m");
+            if ($res) {
+                $row = $res->fetch_assoc();
+                $mode = is_array($row) && isset($row['m']) ? $row['m'] : '';
+                if ($mode !== '' && $mode !== null) {
+                    $parts = array_diff(array_map('trim', explode(',', $mode)),
+                                        array('NO_ZERO_DATE', 'NO_ZERO_IN_DATE', ''));
+                    @$db->query("SET SESSION sql_mode = '" . $db->real_escape_string(implode(',', $parts)) . "'");
+                }
+                $res->free();
+            }
+        } else {
+            $res = @mysql_query("SELECT @@SESSION.sql_mode AS m", $db);
+            if ($res) {
+                $row = mysql_fetch_assoc($res);
+                $mode = is_array($row) && isset($row['m']) ? $row['m'] : '';
+                if ($mode !== '' && $mode !== null) {
+                    $parts = array_diff(array_map('trim', explode(',', $mode)),
+                                        array('NO_ZERO_DATE', 'NO_ZERO_IN_DATE', ''));
+                    @mysql_query("SET SESSION sql_mode = '" . mysql_real_escape_string(implode(',', $parts)) . "'", $db);
+                }
+            }
+        }
+
         return $db;
     }
 
