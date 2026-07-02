@@ -40,14 +40,14 @@ if (isset($_POST['cancel'])) {
         $member_id = $_SESSION['member_id'];
         require (AT_INCLUDE_PATH.'html/auto_enroll_courses.inc.php');
         if($course_registered_names != "")
-        $msg->addInfo(array(AUTO_ENROLL_ALREADY_ENROLLED,$course_registered_names));
+        $msg->addInfo(array('AUTO_ENROLL_ALREADY_ENROLLED',$course_registered_names));
         if(isset($_SESSION['course_id'])){
             $sql = "SELECT title from %scourses WHERE course_id=%d";
             $course_names = queryDB($sql, array(TABLE_PREFIX, $_SESSION['course_id']));
             $course_names = stripslashes($course_names[0]['title']);
         }
         if($course_names != "")
-        $msg->addFeedback(array(LOGIN_SUCCESS_AUTO_ENROLL,$course_names));
+        $msg->addFeedback(array('LOGIN_SUCCESS_AUTO_ENROLL',$course_names));
         header('Location: index.php');
         exit;
     }
@@ -332,16 +332,16 @@ if (isset($_POST['cancel'])) {
 			         WHERE member_id=%d";
 			queryDB($sql, array(TABLE_PREFIX, $member_id));
 
-        $msg->addFeedback(array(LOGIN_SUCCESS_AUTO_ENROLL,$course_names));
+        $msg->addFeedback(array('LOGIN_SUCCESS_AUTO_ENROLL',$course_names));
 
 			// auto login
 			$_SESSION['valid_user'] = true;
 			$_SESSION['member_id']	= $m_id;
 			//$_SESSION['course_id']  = 0;
-			$_SESSION['login']		= $_POST[login];
+			$_SESSION['login']		= $_POST['login'];
 			assign_session_prefs(unserialize(stripslashes($_config[pref_defaults])), 1);
 			$_SESSION['is_guest']	= 0;
-			$_SESSION['lang']		= $_SESSION[lang];
+			$_SESSION['lang']		= $_SESSION['lang'];
 			session_write_close();
 
             if(isset($_SESSION['course_id'])){
