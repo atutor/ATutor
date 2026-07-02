@@ -180,7 +180,7 @@ function queryDB($query, $params=array(), $oneRow = false, $sanitize = true, $ca
 function queryDButf8($query, $params=array(), $oneRow = true, $sanitize = true, $db = null, $array_type = MYSQLI_ASSOC) {
     global $msg, $addslashes;
 
-    if ($sanitize) {
+    if ($sanitize && is_array($params)) {
         foreach($params as $i=>$value) {
          if(defined('MYSQLI_ENABLED')){
              // Use the passed \$db directly; avoid \$addslashes which relies on global \$db
@@ -235,7 +235,7 @@ function sqlout($sql){
 function create_sql($query, $params=array(), $sanitize = true){
     global $addslashes, $db;
     // Prevent sql injections through string parameters passed into the query
-    if ($sanitize) {
+    if ($sanitize && is_array($params)) {
         foreach($params as $i=>$value) {
          if(defined('MYSQLI_ENABLED')){  
             // the following decode is a problem for the content editor
