@@ -925,7 +925,7 @@ function get_group_concat($table, $field, $where_clause = 1, $separator = ',') {
 	if (!isset($_config['mysql_group_concat_max_len'])) {
 
 		$sql = "SELECT  @@global.group_concat_max_len AS max";
-	    $row = queryDB($sql, '', TRUE); 
+	    $row = queryDB($sql, array(), TRUE); 
 
 		if (isset($row) && $row != '') {
 			$_config['mysql_group_concat_max_len'] = $row['max'];
