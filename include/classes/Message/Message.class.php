@@ -104,9 +104,19 @@ class Message {
 					$result = '[' . $first . ']';
 				}
 										
-				$terms = $item;
-			
-				/* replace the tokens with the terms */
+				$terms = array_values((array)$item);
+
+				/* replace the tokens with the terms.
+				 * PHP 8's vsprintf throws a ValueError when fewer arguments are
+				 * supplied than the format has placeholders (PHP 7 silently
+				 * substituted empty strings). A translation/caller arg-count
+				 * mismatch is common in this legacy code, so pad the arguments
+				 * to the placeholder count and degrade gracefully instead of
+				 * fataling the page. Extra arguments are ignored by vsprintf. */
+				$placeholder_count = preg_match_all('/%(\d+\$)?[-+]?\d*(?:\.\d+)?[bcdeEfFgGosuxX]/', $result);
+				if (count($terms) < $placeholder_count) {
+					$terms = array_pad($terms, $placeholder_count, '');
+				}
 				$result = vsprintf($result, $terms);
 				
 			} else {

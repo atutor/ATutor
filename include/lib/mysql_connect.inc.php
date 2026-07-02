@@ -292,16 +292,18 @@ function execute_sql($sql, $oneRow, $callback_func, $array_type){
                $result = mysql_query($sql, $db) or (error_log(print_r(mysql_error(), true), 0) and $msg->addError($displayErrorMessage));
         }
         
-        // If the query was of the type which does not suppose to return rows e.g. UPDATE/SELECT/INSERT
-        // is_bool is for mysql compatibility
-        // === null is for mysqli compatibility
+        // A bool/null result means a non-SELECT query (INSERT/UPDATE/DELETE/
+        // REPLACE) that returned true on success or false/null on failure.
+        // A false/null result was already reported as a DB_QUERY error in the
+        // else branch above. A true result is success and must NOT raise a
+        // spurious "unable to access the database" error. Previously this
+        // block called addError($displayErrorMessage) whenever $oneRow was
+        // set, which (a) falsely flagged every successful INSERT/UPDATE made
+        // with oneRow=TRUE and (b) queued DB_QUERY with only 1 argument vs.
+        // its 3 placeholders, fataling on PHP 8's strict vsprintf.
         if (is_bool($result) || $result === null) {
-            if ($oneRow) {
-                //error_log(print_r($oneRowErrorMessage, true), 0);
-                $msg->addError($displayErrorMessage);
-            }
             if(isset($callback_func)){
-                return $callback_func($db);                
+                return $callback_func($db);
             }else{
                 return array();
             }
