@@ -39,7 +39,7 @@ $this->_pages['mods/_core/groups/index.php']['avail_in_mobile']   = false;
 
 	$this->_pages['mods/_core/groups/members.php']['title_var'] = 'group_members';
 	$this->_pages['mods/_core/groups/members.php']['parent']    = 'mods/_core/groups/index.php';
-if($_SESSION['is_admin'] > 0 || authenticate(AT_PRIV_GROUPS, TRUE)){	
+if((isset($_SESSION['is_admin']) && $_SESSION['is_admin'] > 0) || authenticate(AT_PRIV_GROUPS, TRUE)){	
 	$this->_pages_i['mods/_core/groups/create.php']['title_var'] = 'create_groups';
 	$this->_pages_i['mods/_core/groups/create.php']['parent']    = 'mods/_core/groups/index.php';
     $this->_pages_i['mods/_core/groups/groups.php']['children']  = array('mods/_core/groups/create.php');

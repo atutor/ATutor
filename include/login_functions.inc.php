@@ -66,7 +66,7 @@ if (isset($cookie_login, $cookie_pass) && !isset($_POST['submit'])) {
 } else if (isset($_POST['submit'])) {
     /* form post login */
     $this_password = $_POST['form_password_hidden'];
-    $this_login        = $_POST['form_login'];
+    $this_login        = $_POST['form_login'] ?? '';
     $auto_login        = isset($_POST['auto']) ? intval($_POST['auto']) : 0;
     $used_cookie    = false;
 } else if (isset($_POST['submit1'])) {

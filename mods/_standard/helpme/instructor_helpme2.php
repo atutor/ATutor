@@ -9,7 +9,7 @@
 /* modify it under the terms of the GNU General Public License          */
 /* as published by the Free Software Foundation.                        */
 /************************************************************************/
-define('AT_INCLUDE_PATH', '../../../include/');
+if (!defined('AT_INCLUDE_PATH')) { define('AT_INCLUDE_PATH', '../../../include/'); }
 require_once(AT_INCLUDE_PATH.'vitals.inc.php');
 
 global $msg, $_base_href, $savant;

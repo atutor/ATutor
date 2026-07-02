@@ -381,7 +381,7 @@ class DAO implements DAOInterface
     public function getEvents()
     {
         $sql = 'SELECT * FROM '.TABLE_PREFIX.'gm_events ';
-        $result = $this->query($sql, $param);
+        $result = $this->query($sql, array());
         if ($result)
             return $this->toArrayObject($result, 'Event', 'alias');
     }

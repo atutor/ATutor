@@ -190,11 +190,23 @@ ul#topnavlist li a.active, ul#topnavlist li a[aria-current="page"] {
 #breadcrumbs .breadcrumb-item + .breadcrumb-item::before { content: "/"; }
 
 /* ---- Content layout ---- */
-#contentwrapper.at-contentwrapper { background: transparent; padding: 0 .5rem; margin-top: .25rem; }
+#contentwrapper.at-contentwrapper {
+  background: transparent;
+  padding: 0 .5rem;
+  margin-top: .25rem;
+  float: none !important;
+  overflow: visible;
+}
 #contentcolumn.at-contentcolumn { padding: .5rem 1rem 1.5rem; background: transparent !important; }
 
 /* Left side menu */
-#leftcolumn.at-leftcolumn { padding-top: .5rem; }
+#lrg_content.at-lrg-content { overflow: hidden; }
+#leftcolumn.at-leftcolumn {
+  padding-top: .5rem;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
 #side-menu.at-side-menu {
   background: var(--at-surface) !important; border: 1px solid var(--at-border) !important;
   border-radius: var(--at-radius-lg) !important; padding: .75rem !important;
@@ -693,3 +705,202 @@ div.paginator, .paginator { margin: 1rem 0; }
   font-weight: 600; color: var(--at-primary);
 }
 .at-register-returning a:hover { color: var(--at-primary-hover); text-decoration: none; }
+
+/* =====================================================================
+   9. CONTENT EDITOR (add_content / edit_content)
+   ===================================================================== */
+
+/* --- Tabs: modern pill bar (table.etabbed-table is legacy markup) --- */
+table.etabbed-table {
+  display: flex;
+  width: 100%;
+  border: 0;
+  margin-bottom: .75rem;
+}
+table.etabbed-table tbody,
+table.etabbed-table tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  width: 100%;
+}
+table.etabbed-table td {
+  display: inline-flex;
+  align-items: center;
+  border: 0 !important;
+  padding: 0 !important;
+}
+table.etabbed-table td.tab-spacer { display: none; }
+
+.editor_tab,
+.editor_tab_selected {
+  border-radius: var(--at-radius) !important;
+  padding: .4rem .9rem !important;
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, color .15s, box-shadow .15s;
+  height: auto !important;
+  margin: 0 !important;
+}
+.editor_tab {
+  background: #fff;
+  border: 1px solid var(--at-border) !important;
+  color: var(--at-text) !important;
+}
+.editor_tab:hover,
+.editor_tab:focus {
+  background: rgba(var(--at-primary-rgb),.08);
+  border-color: var(--at-primary) !important;
+  color: var(--at-primary) !important;
+}
+.editor_tab input[type="submit"].editor_buttontab {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  padding: 0 !important;
+  height: auto !important;
+  font-weight: inherit;
+}
+.editor_tab_selected {
+  background: var(--at-primary) !important;
+  color: #fff !important;
+  border: 1px solid var(--at-primary) !important;
+  box-shadow: var(--at-shadow-sm);
+}
+
+/* --- Action bar (saved / unsaved) --- */
+.editor_wrapper .saved,
+.editor_wrapper .unsaved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .85rem;
+  margin-bottom: .75rem;
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-border);
+  background: #f8fafc;
+}
+.editor_wrapper .unsaved {
+  background: #fff7ed;
+  border-color: #fdba74;
+}
+.editor_wrapper .unsaved span { color: #c2410c !important; font-weight: 600; }
+.editor_wrapper .saved input[type="submit"],
+.editor_wrapper .unsaved input[type="submit"] {
+  margin: 0;
+}
+
+/* --- Toolbar --- */
+ul#content-tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .5rem 0;
+  margin: 0 0 .75rem;
+}
+ul#content-tool-links li {
+  float: none;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  padding: .45rem .55rem;
+  min-width: 4rem;
+  min-height: 4rem;
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-border);
+  background: #fff;
+  font-size: .7rem;
+  color: var(--at-text);
+  transition: border-color .15s, box-shadow .15s, transform .05s;
+  cursor: pointer;
+}
+ul#content-tool-links li:hover {
+  border-color: var(--at-primary);
+  box-shadow: var(--at-shadow-sm);
+  transform: translateY(-1px);
+}
+ul#content-tool-links img {
+  display: block;
+  padding: 0;
+  height: 24px;
+  width: 24px;
+}
+
+/* --- Meta row (title + formatting) --- */
+.at-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: .75rem;
+}
+.at-editor-meta .at-editor-title { flex: 1 1 300px; min-width: 0; }
+.at-editor-meta .at-editor-title input[type="text"] { width: 100%; }
+.at-editor-meta .at-editor-format {
+  flex: 1 1 280px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  align-items: center;
+}
+.at-editor-meta .at-editor-format label { font-size: .85rem; margin: 0; }
+
+/* --- Section cards (head, paste) --- */
+.at-editor-section {
+  background: #fff;
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius);
+  padding: .75rem 1rem;
+  margin-bottom: .75rem;
+}
+.at-editor-section label { font-weight: 600; color: var(--at-text-head); }
+.at-editor-section textarea { width: 100%; margin-top: .35rem; }
+
+/* --- Body textarea when not TinyMCE --- */
+#body_text {
+  width: 100%;
+  min-height: 18rem;
+  font-family: var(--at-font);
+  font-size: .9rem;
+  line-height: 1.6;
+  padding: .75rem;
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius);
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+#body_text:focus {
+  border-color: var(--at-primary);
+  box-shadow: 0 0 0 .2rem rgba(var(--at-primary-rgb),.15);
+  outline: none;
+}
+
+/* Weblink input */
+#weblinkSpan input {
+  width: 100%;
+  padding: .5rem .65rem;
+}
+
+/* Paste section */
+#paste.at-editor-section input[type="file"] {
+  border: 1px dashed var(--at-border);
+  border-radius: var(--at-radius);
+  padding: .35rem .5rem;
+  background: #f8fafc;
+}
+
+/* TinyMCE container polish */
+.mce-tinymce {
+  border-radius: var(--at-radius) !important;
+  overflow: hidden;
+  border-color: var(--at-border) !important;
+}
+.mce-panel {
+  border-color: var(--at-border) !important;
+}

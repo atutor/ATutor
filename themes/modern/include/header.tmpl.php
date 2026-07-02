@@ -161,7 +161,7 @@ $_inter_url    = $_theme_url.'/lib/inter';
 					<select name="course" id="jumpmenu" class="form-select form-select-sm" title="<?php echo _AT('jump'); ?>:  Alt-j">
 						<option value="0"><?php echo _AT('my_start_page'); ?></option>
 						<optgroup label="<?php echo _AT('courses_below'); ?>">
-							<?php foreach ($this->nav_courses as $this_course_id => $this_course_title): ?>
+							<?php if (isset($this->nav_courses) && is_array($this->nav_courses)) foreach ($this->nav_courses as $this_course_id => $this_course_title): ?>
 								<option value="<?php echo $this_course_id; ?>"><?php echo $this_course_title; ?></option>
 							<?php endforeach; ?>
 						</optgroup>
@@ -372,13 +372,13 @@ $_inter_url    = $_theme_url.'/lib/inter';
 		<br />
 		<div class="sequence-links">
 		<?php if ($_SESSION["prefs"]["PREF_SHOW_NEXT_PREVIOUS_BUTTONS"]) { ?>
-			<?php if ($this->sequence_links['resume']): ?>
+			<?php if (!empty($this->sequence_links['resume'])): ?>
 					<a style="color:white;" href="<?php echo $this->sequence_links['resume']['url']; ?>" accesskey="."><img src="<?php echo $this->img; ?>resume.png" title="<?php echo _AT('resume').': '.$this->sequence_links['resume']['title']; ?> Alt+." alt="<?php echo $this->sequence_links['resume']['title']; ?> Alt+." class="img1616" /></a>
 			<?php else:
-				if ($this->sequence_links['previous']): ?>
+				if (!empty($this->sequence_links['previous'])): ?>
 					<a href="<?php echo $this->sequence_links['previous']['url']; ?>" title="<?php echo _AT('previous_topic').': '. $this->sequence_links['previous']['title']; ?> Alt+," accesskey=","><img src="<?php echo $this->img; ?>previous.png" alt="<?php echo _AT('previous_topic').': '. $this->sequence_links['previous']['title']; ?> Alt+," class="img1616" /></a>
 				<?php endif;
-				if ($this->sequence_links['next']): ?>
+				if (!empty($this->sequence_links['next'])): ?>
 					<a href="<?php echo $this->sequence_links['next']['url']; ?>" title="<?php echo _AT('next_topic').': '.$this->sequence_links['next']['title']; ?> Alt+." accesskey="."><img src="<?php echo $this->img; ?>next.png" alt="<?php echo _AT('next_topic').': '.$this->sequence_links['next']['title']; ?> Alt+." class="img1616" /></a>
 				<?php endif; ?>
 			<?php endif; ?>
@@ -403,7 +403,7 @@ $_inter_url    = $_theme_url.'/lib/inter';
     </div>
 
 
-	<?php  if (count($this->sub_level_pages) > 1 || $this->sub_level_pages_i > 0): ?>
+	<?php  if ((is_array($this->sub_level_pages) && count($this->sub_level_pages) > 1) || (!empty($this->sub_level_pages_i) && $this->sub_level_pages_i > 0)): ?>
 	<div id="lrg_subnav" class="at-subnav">
 		<div id="subnavlistcontainer" role="navigation" aria-label="<?php echo _AT('sub'); ?>">
 			<div id="subnavbacktopage">

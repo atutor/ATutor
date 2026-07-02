@@ -99,6 +99,7 @@ $this->_pages['mods/_standard/gameme/index.php']['img']       = 'mods/_standard/
 
 
 function gamemeEnabled(){
+    if (!isset($_SESSION['course_id'])) return FALSE;
     $sql = "SELECT home_links, main_links, side_menu FROM %scourses WHERE course_id = %d";
     $gameme_elements = queryDB($sql, array(TABLE_PREFIX, $_SESSION['course_id']), TRUE);  
     foreach($gameme_elements as $gameme_element){
@@ -109,7 +110,7 @@ function gamemeEnabled(){
 }
 // Run gameme events if a valid user is logged in, and a course_id is set
 //if($_SESSION['valid_user'] || $_SESSION['valid_user'] == 1 && ($_SESSION['course_id'] > 0 || $_REQUEST['course'] >0) && gamemeEnabled()){
-if($_SESSION['valid_user'] && gamemeEnabled()){
+if(isset($_SESSION['valid_user']) && $_SESSION['valid_user'] && gamemeEnabled()){
     global $_base_path;
     include(AT_INCLUDE_PATH.'../mods/_standard/gameme/events.php');
     // limit gameme to within courses, comment out the include above, 

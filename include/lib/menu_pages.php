@@ -330,7 +330,7 @@ function page_available($this_page) {
 function get_main_navigation($current_page) {
     global $_pages, $_base_path, $_tool;
 
-    $parent_page = $_pages[$current_page]['parent'];
+    $parent_page = $_pages[$current_page]['parent'] ?? null;
     $_top_level_pages = array();
 
     $tool_file= $table = '';
@@ -364,7 +364,7 @@ function get_main_navigation($current_page) {
 
 function get_current_main_page($current_page) {
     global $_pages, $_base_path;
-    $parent_page = $_pages[$current_page]['parent'];
+    $parent_page = $_pages[$current_page]['parent'] ?? null;
 
     if (isset($parent_page) && defined($parent_page)) {
         return AT_print($_base_path, 'url.page'). url_rewrite($current_page);
@@ -375,6 +375,7 @@ function get_current_main_page($current_page) {
 
 function get_sub_navigation($current_page) {
     global $_pages, $_base_path;
+    $_sub_level_pages = array();
 
     if (isset($current_page) && defined($current_page)) {
     // reached the top
@@ -443,10 +444,10 @@ function get_sub_navigation_i($current_page) {
 }
 function get_current_sub_navigation_page($current_page) {
     global $_pages, $_base_path;
-    
+
     if (!page_available($current_page)) return;
-    
-    $parent_page = $_pages[$current_page]['parent'];
+
+    $parent_page = $_pages[$current_page]['parent'] ?? null;
 
     if (isset($parent_page) && defined($parent_page)) {
         return AT_print($_base_path, 'url.page') . $current_page;

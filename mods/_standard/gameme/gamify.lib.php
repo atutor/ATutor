@@ -78,7 +78,7 @@ function yourPosition($mid){
                 }
             }
     }
-    return $member_login['login'];
+    return getLoginName($mid);
 }
 /*
 
@@ -116,6 +116,7 @@ function showUserLevels($gamification, $course_id)
 {
     $score = $gamification->getUserScores();
     echo "<h3>"._AT('gm_your_levels_reached')."</h3>";
+    $limit = "";
     if ($score){
         $sql = "SELECT `value` from %sgm_options WHERE `course_id`=%d AND `gm_option`='%s'";
         if($level_max = queryDB($sql, array(TABLE_PREFIX, $course_id, "level_count"),TRUE)){
@@ -124,7 +125,7 @@ function showUserLevels($gamification, $course_id)
             }
         }
 
-         // Get default levels   
+         // Get default levels
         $sql = "SELECT * FROM %sgm_levels WHERE course_id = %d AND points <= %d ORDER BY id asc $limit";
         $levels = queryDB($sql, array(TABLE_PREFIX, 0, $score->getPoints()));
         $level_ids = array();
@@ -203,7 +204,9 @@ function sortByOrder($a, $b) {
 */
 function showstars($points){
     global $_base_href;
-    
+    $limit = "";
+    $stars = "";
+
     $sql = "SELECT `value` from %sgm_options WHERE `course_id`=%d AND `gm_option`='%s'";
         if($level_max = queryDB($sql, array(TABLE_PREFIX, $_SESSION['course_id'], "level_count"),TRUE)){
             if($level_max['value']  >0){
@@ -405,11 +408,11 @@ function showUserBadge($gamification)
 *
 */
 function getBadgeImage($badge_id){
-    global $_base_href; 
+    global $_base_href;
     $sql = "SELECT image_url, description FROM %sgm_badges WHERE id=%d AND course_id=%d";
     $badge_image = queryDB($sql, array(TABLE_PREFIX, $badge_id,$_SESSION['course_id']), TRUE);
-    
-    if(strstr($badge_image['image_url'], "content")){
+
+    if(!empty($badge_image) && isset($badge_image['image_url']) && strstr($badge_image['image_url'], "content")){
         $badge_file_array = explode('/',$badge_image['image_url']);
         if($badge_file_array[1] == 0){
             $custom_default = TRUE;
@@ -426,11 +429,11 @@ function getBadgeImage($badge_id){
             }
         }
     } else{
-        $badge_file = $_base_href.$badge_image['image_url'];
+        $badge_file = (!empty($badge_image) && isset($badge_image['image_url'])) ? $_base_href.$badge_image['image_url'] : '';
         // Not a course badge, so check for custom system badge
         $sql = "SELECT image_url, description FROM %sgm_badges WHERE id=%d AND course_id=%d";
         $badge_image = queryDB($sql, array(TABLE_PREFIX, $badge_id, 0), TRUE);
-        $badge_file_array = explode('/',$badge_image['image_url']);
+        $badge_file_array = (!empty($badge_image) && isset($badge_image['image_url'])) ? explode('/',$badge_image['image_url']) : array();
 
         array_shift($badge_file_array);
 
@@ -524,7 +527,7 @@ function get_leader_count(){
 function show_instructor(){
     $sql = 'SELECT value FROM %sgm_options WHERE `gm_option` = "%s" AND `course_id` = %d';
     $show_instructor = queryDB($sql, array(TABLE_PREFIX, 'showinstructor', $_SESSION['course_id']), TRUE);
-    return $show_instructor['value'];
+    return $show_instructor['value'] ?? 0;
 }  
 
 /* Gets the reach message from the database, either

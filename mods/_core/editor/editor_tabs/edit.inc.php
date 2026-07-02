@@ -23,27 +23,27 @@ if (!defined('AT_INCLUDE_PATH')) { exit; }
     <input type="hidden" name="displaypaste" id="displaypaste" value="<?php if ($_POST['displaypaste']==1 || $_REQUEST['displaypaste']==1 || $_GET['displaypaste']==1) echo '1'; else echo '0'; ?>" />
     <input type="hidden" name="complexeditor" id="complexeditor" value="<?php if ($_POST['complexeditor']==1 || $_REQUEST['complexeditor']==1 || $_GET['complexeditor']==1) echo '1'; else echo '0'; ?>" />
 
-    <div class="row">
-        <span>
-            <span class="required" title="<?php echo _AT('required_field'); ?>">*</span><label for="ctitle"><strong><?php echo _AT('title');  ?></strong></label>
+    <div class="row at-editor-meta">
+        <div class="at-editor-title">
+            <span class="required" title="<?php echo _AT('required_field'); ?>">*</span><label for="ctitle"><strong><?php echo _AT('title');  ?></strong></label><br />
             <input type="text" name="title" id="ctitle" size="60" class="formfield" value="<?php echo htmlspecialchars($_POST['title']); ?>" />
-        </span>
-       <br /> <span class="nowrap">
-        <label for="formatting_radios"><span class="required" title="<?php echo _AT('required_field'); ?>">*</span><strong><?php echo _AT('formatting'); ?></strong></label>
-        <span id="formatting_radios">
-            <input type="radio" name="formatting" value="0" id="text" <?php if ($_POST['formatting'] == 0) { echo 'checked="checked"'; } ?> />
-            <label for="text"><?php echo _AT('plain_text'); ?></label>
+        </div>
+        <div class="at-editor-format">
+            <span class="required" title="<?php echo _AT('required_field'); ?>">*</span><strong><?php echo _AT('formatting'); ?></strong><br />
+            <span id="formatting_radios">
+                <input type="radio" name="formatting" value="0" id="text" <?php if ($_POST['formatting'] == 0) { echo 'checked="checked"'; } ?> />
+                <label for="text"><?php echo _AT('plain_text'); ?></label>
 
-            <input type="radio" name="formatting" value="1" id="html" <?php if ($_POST['formatting'] == 1) { echo 'checked="checked"'; } ?> />
-            <label for="html"><?php echo _AT('html'); ?></label>
+                <input type="radio" name="formatting" value="1" id="html" <?php if ($_POST['formatting'] == 1) { echo 'checked="checked"'; } ?> />
+                <label for="html"><?php echo _AT('html'); ?></label>
 
-            <input type="radio" name="formatting" value="3" id="html_visual_editor" <?php if ($_POST['formatting'] == 3) { echo 'checked="checked"'; } ?> />
-            <label for="html_visual_editor"><?php echo _AT('html') . ' - '. _AT('visual_editor'); ?></label>
+                <input type="radio" name="formatting" value="3" id="html_visual_editor" <?php if ($_POST['formatting'] == 3) { echo 'checked="checked"'; } ?> />
+                <label for="html_visual_editor"><?php echo _AT('html') . ' - '. _AT('visual_editor'); ?></label>
 
-            <input type="radio" name="formatting" value="2" id="weblink" <?php if ($_POST['formatting'] == 2) { echo 'checked="checked"'; } ?> />
-            <label for="weblink"><?php echo _AT('weblink'); ?></label>
-       </span>
-       </span>
+                <input type="radio" name="formatting" value="2" id="weblink" <?php if ($_POST['formatting'] == 2) { echo 'checked="checked"'; } ?> />
+                <label for="weblink"><?php echo _AT('weblink'); ?></label>
+            </span>
+        </div>
     </div>
 
 <?php
@@ -84,7 +84,7 @@ if (!defined('AT_INCLUDE_PATH')) { exit; }
    	</div> <!-- end toolbar -->
 
     <!-- Customized head -->
-    <div id="head" class="row fl-fix">
+    <div id="head" class="row fl-fix at-editor-section">
         <label for="headtext"><?php echo _AT('customized_head');  ?>
         <small>(<?php echo _AT('customized_head_note'); ?>)</small></label>
         <input type="checkbox" name="use_customized_head" id="use_customized_head" value="1" <?php if ($_POST['use_customized_head']) { echo 'checked="checked"'; } ?> />
@@ -93,7 +93,7 @@ if (!defined('AT_INCLUDE_PATH')) { exit; }
     </div>
 
     <!-- Paste from file -->
-    <div id="paste" class="row">
+    <div id="paste" class="row at-editor-section">
         <div><?php echo _AT('paste_file')?><small>(<?php echo _AT('html_only'); ?>)</small></div>
         <input title="<?php echo _AT('browse_for_upload'); ?>" type="file" name="uploadedfile_paste" id="uploadedfile" class="formfield" size="20" /> 
         <input type="submit" name="submit_file" value="<?php echo _AT('upload'); ?>"  class="button" />

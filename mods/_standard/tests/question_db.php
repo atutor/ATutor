@@ -97,6 +97,7 @@ require(AT_INCLUDE_PATH.'header.inc.php');
 <div class="input-form">
 	<fieldset class="group_form" style="width:45%;float:left;height:18em;min-width:15em;"><legend class="group_form"><?php echo _AT('create_new_question'); ?></legend>
 		<form method="get" action="<?php echo $_SERVER['PHP_SELF']; ?>">
+			<?php $tid = intval($_GET['tid'] ?? 0); ?>
 			<input type="hidden" name="tid" value="<?php echo $tid; ?>" />
 			<label for="question"><?php echo _AT('create_new_question'); ?></label><br />
 			<?php $questions = TestQuestions::getQuestionPrefixNames(); ?>

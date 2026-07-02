@@ -247,7 +247,7 @@ function add_user_online() {
 	
 	$sql = "REPLACE INTO %susers_online VALUES (%d, %d, '%s', %d)";
 	$user_name = get_display_name($_SESSION['member_id']);
-	$result = queryDB($sql, array(TABLE_PREFIX, $_SESSION['member_id'], $_SESSION['course_id'], $user_name, $expiry));
+	$result = queryDB($sql, array(TABLE_PREFIX, $_SESSION['member_id'], $_SESSION['course_id'] ?? 0, $user_name, $expiry));
 	
 	/* garbage collect and optimize the table every so often */
 	mt_srand((double) microtime() * 1000000);
@@ -381,18 +381,17 @@ function save_last_cid($cid) {
 
 	$_SESSION['s_cid'] = intval($_GET['cid']);
 
-	if (!$_SESSION['is_admin']   && 
-		!$_SESSION['privileges'] && 
-		!isset($in_get)          && 
-		!$_SESSION['cid_time']   && 
-		($_SESSION['course_id'] > 0) ) 
-		{
-			$_SESSION['cid_time'] = time();
-	}
-	
-	$sql = "UPDATE %scourse_enrollment SET last_cid=%d WHERE course_id=%d AND member_id=%d";
-	queryDB($sql, array(TABLE_PREFIX, $cid, $_SESSION['course_id'],$_SESSION['member_id']));
-	
+		if (!isset($_SESSION['is_admin'])   &&
+			!isset($_SESSION['privileges']) &&
+			!isset($in_get)                 &&
+			!isset($_SESSION['cid_time'])   &&
+			(isset($_SESSION['course_id']) && $_SESSION['course_id'] > 0) )
+			{
+				$_SESSION['cid_time'] = time();
+		}
+
+		$sql = "UPDATE %scourse_enrollment SET last_cid=%d WHERE course_id=%d AND member_id=%d";
+		queryDB($sql, array(TABLE_PREFIX, $cid, $_SESSION['course_id'] ?? 0, $_SESSION['member_id'] ?? 0));
 	 
 }
 
@@ -636,7 +635,7 @@ function authenticate($privilege, $check = false) {
 }
 
 function admin_authenticate($privilege = 0, $check = false) {
-	if (!isset($_SESSION['valid_user']) || !$_SESSION['valid_user'] || ($_SESSION['course_id'] != -1)) {
+	if (!isset($_SESSION['valid_user']) || !$_SESSION['valid_user'] || (isset($_SESSION['course_id']) && $_SESSION['course_id'] != -1)) {
 		if ($check) {
 			return false;
 		}

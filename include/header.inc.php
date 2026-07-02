@@ -243,9 +243,14 @@ if(isset($_SESSION['tool_origin'])){
     if($_SESSION['tool_origin']['url'] == $_base_href.$current_page){
         unset($_SESSION['tool_origin']);
         unset($back_to_page);      
-    }else if($_pages[$mod_path]['parent'] != 'tools/index.php'){
-        $back_to_page['title'] = _AT($_pages[$_pages[$mod_path]['parent']]['title_var']);
-        $back_to_page['url'] = $_base_href.$_pages[$mod_path]['parent'];
+    }else if(isset($_pages[$mod_path]['parent']) && $_pages[$mod_path]['parent'] != 'tools/index.php'){
+        $parent_of_mod = $_pages[$mod_path]['parent'];
+        if (isset($_pages[$parent_of_mod]['title_var'])) {
+            $back_to_page['title'] = _AT($_pages[$parent_of_mod]['title_var']);
+        } else {
+            $back_to_page['title'] = '';
+        }
+        $back_to_page['url'] = $_base_href.$parent_of_mod;
     } else{
         $back_to_page = $_SESSION['tool_origin'];
         
@@ -307,9 +312,9 @@ if (isset($_SESSION['course_id']) && $_SESSION['course_id'] > 0) {
 	if (defined('HOME_URL') && HOME_URL) {
 		$_top_level_pages[] = array('url' => HOME_URL, 'title' => _AT('home'));
 	}
-} else if ($_SESSION['course_id'] < 0) {
+} else if (isset($_SESSION['course_id']) && $_SESSION['course_id'] < 0) {
 	$section_title = _AT('administration');
-} else if (!$_SESSION['course_id']) {
+} else if (!isset($_SESSION['course_id']) || !$_SESSION['course_id']) {
 	$section_title = _AT('my_start_page');
 }
 
@@ -388,7 +393,7 @@ if (isset($_SESSION['course_id']) && $_SESSION['course_id'] > -1) {
 
 function admin_switch(){
 	error_log('[ATUTOR-MANAGE-DIAG] page='.$_SERVER['PHP_SELF'].' course_id='.var_export($_SESSION['course_id']??null,true).' member_id='.var_export($_SESSION['member_id']??null,true).' valid_user='.var_export($_SESSION['valid_user']??null,true).' is_admin='.var_export($_SESSION['is_admin']??null,true).' privileges='.var_export($_SESSION['privileges']??null,true));
-	if($_SESSION['is_admin'] > 0) {?>
+if(isset($_SESSION['is_admin']) && $_SESSION['is_admin'] > 0) {?>
         <div class="admin_switch">
             <form>
               <select id="admin_switch" name="hide_admin" title="switch">
