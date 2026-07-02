@@ -292,6 +292,8 @@ if (!$_SESSION['member_id']) {
 $owner_id = $row['member_id'];
 $_SESSION['packaging'] = $row['content_packaging'];
 
+error_log('[ATUTOR-BOUNCE-DIAG] entry course='.$course.' access='.$row['access'].' valid_user='.var_export($_SESSION['valid_user']??null,true).' member_id='.var_export($_SESSION['member_id']??null,true).' owner_id='.$owner_id.' release='.var_export($row['u_release_date'],true).' end='.var_export($row['u_end_date'],true).' pretty_url='.var_export($_config['pretty_url']??null,true));
+
 $_SESSION['groups'] = array();
 unset($_SESSION['fs_owner_type']);
 unset($_SESSION['fs_owner_id']);
@@ -388,6 +390,7 @@ switch ($row['access']){
 
 		$_SESSION['groups'] = get_groups($course);
 
+		error_log('[ATUTOR-BOUNCE-DIAG] PUBLIC-final course_id='.var_export($_SESSION['course_id']??null,true).' is_admin='.var_export($_SESSION['is_admin']??null,true).' member_id='.var_export($_SESSION['member_id']??null,true).' dest='.$dest);
 		header('Location: '.$dest, TRUE, 301);
 		exit;
 
@@ -450,6 +453,7 @@ switch ($row['access']){
 			header('Location: ./'.$page.'?f='.$addslashes($_GET['f']));
 			exit;
 		} /* else */
+		error_log('[ATUTOR-BOUNCE-DIAG] PROTECTED-final course_id='.var_export($_SESSION['course_id']??null,true).' is_admin='.var_export($_SESSION['is_admin']??null,true).' member_id='.var_export($_SESSION['member_id']??null,true).' dest=./'.$page);
 		header('Location: ./'.$addslashes($page));
 		exit;
 

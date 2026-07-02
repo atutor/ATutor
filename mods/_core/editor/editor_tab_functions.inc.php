@@ -86,7 +86,7 @@ function output_tabs($current_tab, $changes) {
  */
 function isValidURL($url) {
     if (substr($url,0,4) === 'http') {
-        return filter_var(filter_var($url, FILTER_SANITIZE_STRING), FILTER_VALIDATE_URL);
+        return filter_var($url, FILTER_VALIDATE_URL);
     }
     return false;
 }

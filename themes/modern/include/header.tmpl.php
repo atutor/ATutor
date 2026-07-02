@@ -441,10 +441,10 @@ $_inter_url    = $_theme_url.'/lib/inter';
 			$num_pages_i = count($this->sub_level_pages_i);
 			if(is_array($this->sub_level_pages_i)){
 			    $num_pages_i = count($this->sub_level_pages_i);
-			    if(intval($_GET['fid'])){
+			    if(intval($_GET['fid'] ?? 0)){
 			        $fcid = "?fid=".$_GET['fid'];
 			    }
-			    if(intval($_GET['cid'])){
+			    if(intval($_GET['cid'] ?? 0)){
 			        $fcid = "?cid=".$_GET['cid'];
 			    }
 

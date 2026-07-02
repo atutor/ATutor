@@ -191,7 +191,7 @@ $course_id = $atutor_content_row['course_id'];
         //$gradebook_result = mysql_query($sql, $db);
         //$count = mysql_num_rows($gradebook_result);
         $rows_gradebook = queryDB($sql, array());
-        $count = count($rows_gradebook):
+        $count = count($rows_gradebook);
         //$count = mysql_num_rows($gradebook_result);
         if ( $count < 1 ) {
             doError("Not gradable");

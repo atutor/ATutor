@@ -88,7 +88,7 @@ if($current_file == '/custom_logo.png' || $current_file == '/custom_logo.jpg' ||
 //send header mime type
 $pathinfo = pathinfo($file);
 
-$ext = $pathinfo['extension'];
+$ext = $pathinfo['extension'] ?? '';
 if ($ext == '') {
 	$ext = 'application/octet-stream';
 } else {
@@ -125,7 +125,7 @@ if (file_exists($real) && (substr($real, 0, strlen(AT_CONTENT_DIR)) == AT_CONTEN
 	header('Content-Type: '.$ext);
 	//a hack for http://atutor.ca/atutor/mantis/view.php?id=4531
 	//@harris
-	if ($pathinfo['extension']=='mp3' || $pathinfo['extension']=='mp4') {
+	if (($pathinfo['extension'] ?? '')=='mp3' || ($pathinfo['extension'] ?? '')=='mp4') {
 		header('Content-length: '.filesize($real));
 	}
 

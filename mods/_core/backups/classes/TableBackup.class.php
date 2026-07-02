@@ -314,7 +314,7 @@ class AbstractTable {
 		global $db;
 
 	    $sql = 'SELECT member_id FROM %scourses WHERE course_id = %d ';
-        $row = queryDB($sql, array(TABLE_PREFIX, %id));
+        $row = queryDB($sql, array(TABLE_PREFIX, $id));
 
 		if (!$row) {
 			echo 'Fatal SQL error occured in TableBackup:resolveBkpOwner: ' . at_db_error() . 

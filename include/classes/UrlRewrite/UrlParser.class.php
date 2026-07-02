@@ -93,7 +93,7 @@ class UrlParser {
 
 		//Check if there are any matches for prettied query string, if not, use the actual query.
 		if (!isset($matches[5]) || $matches[5] == ''){
-			$matches[5] = $_SERVER['QUERY_STRING'];
+			$matches[5] = $_SERVER['QUERY_STRING'] ?? '';
 		}
 
 		//Create object based on this path.

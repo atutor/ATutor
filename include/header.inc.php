@@ -191,7 +191,7 @@ if (empty($_top_level_pages)) {
 /****
 Toggle to switch between mobile and responsive themes
 ****/
-if($_GET['mobile'] == '2'){
+if(($_GET['mobile'] ?? '') == '2'){
 	global $msg;
 	unset($_SESSION['prefs']['PREF_RESPONSIVE'] );
 	if(isset($_GET['cid'])){
@@ -203,7 +203,7 @@ if($_GET['mobile'] == '2'){
 	$msg->addFeedback('MOBILE_ON');
 	header('Location:'.$_SERVER['PHP_SELF'].$cid);
 	exit;
-} else if($_GET['mobile'] == '1') {
+} else if(($_GET['mobile'] ?? '') == '1') {
 	global $msg;
 	$_SESSION['prefs']['PREF_RESPONSIVE'] = 1;
 	if(isset($_GET['cid'])){
@@ -386,9 +386,10 @@ if (isset($_SESSION['course_id']) && $_SESSION['course_id'] > -1) {
 	*/
 }
 
-function admin_switch(){ 
+function admin_switch(){
+	error_log('[ATUTOR-MANAGE-DIAG] page='.$_SERVER['PHP_SELF'].' course_id='.var_export($_SESSION['course_id']??null,true).' member_id='.var_export($_SESSION['member_id']??null,true).' valid_user='.var_export($_SESSION['valid_user']??null,true).' is_admin='.var_export($_SESSION['is_admin']??null,true).' privileges='.var_export($_SESSION['privileges']??null,true));
 	if($_SESSION['is_admin'] > 0) {?>
-        <div class="admin_switch">	
+        <div class="admin_switch">
             <form>
               <select id="admin_switch" name="hide_admin" title="switch">
               <option value="1"><?php echo _AT('manage_on'); ?></option>

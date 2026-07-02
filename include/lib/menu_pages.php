@@ -352,7 +352,7 @@ function get_main_navigation($current_page) {
 					$table = '';
 				}
 
-                $_top_level_pages[] = array('url' => AT_print($_base_path, 'url.page') . url_rewrite($page), 'title' => $_page_title,  'tool_file' => $tool_file, 'table' => $table, 'img' => AT_print($_base_path, 'url.page').$_pages[$page]['img']);
+                $_top_level_pages[] = array('url' => AT_print($_base_path, 'url.page') . url_rewrite($page), 'title' => $_page_title,  'tool_file' => $tool_file, 'table' => $table, 'img' => AT_print($_base_path, 'url.page').($_pages[$page]['img'] ?? ''));
             }
         }
     } else if (isset($parent_page)) {
@@ -459,7 +459,7 @@ function get_current_sub_navigation_page_i($current_page) {
     
     if (!page_available($current_page)) return;
     
-    $parent_page = $_pages_i[$current_page]['other_parent'];
+    $parent_page = isset($_pages_i[$current_page]['other_parent']) ? $_pages_i[$current_page]['other_parent'] : null;
 
     if (isset($parent_page) && defined($parent_page)) {
         return AT_print($_base_path, 'url.page') . $current_page;
@@ -475,10 +475,11 @@ function get_path($current_page) {
     if (!page_available($current_page)){
     	return $path;
     }
-    if($_pages_i[$current_page]['other_parent'] && $_SERVER['HTTP_REFERER'] == $_base_href.'tools/index.php'){
-        $parent_page = $_pages_i[$current_page]['other_parent'];
-    } else if($_pages_i[$current_page]['children']){
-        $parent_page = $_pages_i[$current_page]['other_parent'];
+    $pi_page = $_pages_i[$current_page] ?? null;
+    if (!empty($pi_page['other_parent']) && (($_SERVER['HTTP_REFERER'] ?? '') == $_base_href.'tools/index.php')){
+        $parent_page = $pi_page['other_parent'];
+    } else if(!empty($pi_page['children'])){
+        $parent_page = $pi_page['other_parent'];
     }else{
         $parent_page = $_pages[$current_page]['parent'];
     }

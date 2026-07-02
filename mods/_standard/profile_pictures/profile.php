@@ -123,7 +123,6 @@ if (isset($_POST['submit'])) {
 		                    $_SESSION['lang'],
 		                    $_POST['private_email'],
 		                    $_SESSION['member_id']));
-		if($result == 0){
 		if (!$result) {
 			$msg->printErrors('DB_NOT_UPDATED');
 			exit;

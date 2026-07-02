@@ -20,7 +20,7 @@ require(AT_INCLUDE_PATH.'lib/chat.inc.php');
 
 	$myPrefs = getPrefs($_GET['chatID']);
 
-	howManyMessages(&$topMsgNum, &$bottomMsgNum);
+	howManyMessages($topMsgNum, $bottomMsgNum);
 	if ($myPrefs['lastChecked'] < $topMsgNum && $myPrefs['lastRead'] < $topMsgNum) {
 		$myPrefs['lastChecked'] = $topMsgNum;
 		writePrefs($myPrefs, $chatID);

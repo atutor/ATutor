@@ -138,8 +138,8 @@ class Message {
 				$this->savant->assign('hide_button_no', $hide_button_no);
 
 			} else if ($type == 'help') { // special case for help message, we need to check a few conditions
-				$a = (!isset($_GET['e']) && !$_SESSION['prefs']['PREF_HELP'] && !$_GET['h']);
-				$b = ($_SESSION['prefs']['PREF_CONTENT_ICONS'] == 2);
+				$a = (!isset($_GET['e']) && !($_SESSION['prefs']['PREF_HELP'] ?? null) && !($_GET['h'] ?? null));
+				$b = (($_SESSION['prefs']['PREF_CONTENT_ICONS'] ?? null) == 2);
 				$c = isset($_GET['e']);
 				$d = $_SESSION['course_id'];
 				

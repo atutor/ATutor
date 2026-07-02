@@ -351,7 +351,9 @@ if (isset($_user_location) && ($_user_location == 'users') && $_SESSION['valid_u
 	$_SESSION['course_id'] = 0;
 }
 
-if ((!isset($_SESSION['course_id']) || $_SESSION['course_id'] == 0) && ($_user_location != 'users') && ($helpme_total > 0) && ($_user_location != 'prog') && !isset($_GET['h']) && ($_user_location != 'public') && (!isset($_pretty_url_course_id) || $_pretty_url_course_id == 0)) {
+$_ul = $_user_location ?? null;
+$_ht = $helpme_total ?? 0;
+if ((!isset($_SESSION['course_id']) || $_SESSION['course_id'] == 0) && ($_ul != 'users') && ($_ht > 0) && ($_ul != 'prog') && !isset($_GET['h']) && ($_ul != 'public') && (!isset($_pretty_url_course_id) || $_pretty_url_course_id == 0)) {
 	header('Location:'.AT_BASE_HREF.'users/index.php');
 	exit;
 }
