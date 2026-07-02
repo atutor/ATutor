@@ -108,11 +108,13 @@ if (AT_INCLUDE_PATH !== 'NULL') {
 function at_is_db($db_name, $db){
     // see if a database exists
   if(defined('MYSQLI_ENABLED')){
-    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$db_name'";
+    $safe_name = $db->real_escape_string($db_name);
+    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$safe_name'";
     $result = $db->query($sql);
     $exists = $result->num_rows;
   }else{
-    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$db_name'";
+    $safe_name = mysql_real_escape_string($db_name);
+    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$safe_name'";
     $result = mysql_query($sql, $db);
     $exists = mysql_num_rows($result);
   }

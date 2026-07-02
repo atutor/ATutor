@@ -10,6 +10,8 @@ use gameme\PHPGamification\Model\Event;
 define('AT_INCLUDE_PATH', '../../../include/');
 require (AT_INCLUDE_PATH.'vitals.inc.php');
 
+authenticate(AT_PRIV_GAMEME);
+
 $_POST["editval"] = str_replace("\n", "", $_POST["editval"]);
 $_POST["editval"] = str_replace("\r", "", $_POST["editval"]);
 
