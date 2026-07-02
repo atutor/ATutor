@@ -30,7 +30,7 @@
 <div id="footer" class="at-footer" role="contentinfo">
 	<div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
 	    <div class="logo">
-	          <a href="<?php echo $this->custom_logo_url; ?>"><img src="<?php echo get_custom_logo(); ?>"  alt="<?php echo $this->custom_logo_alt_text; ?>" style="border:none;" /></a>
+	          <a href="<?php echo htmlspecialchars($this->custom_logo_url, ENT_QUOTES, 'UTF-8'); ?>"><img src="<?php echo get_custom_logo(); ?>"  alt="<?php echo htmlspecialchars($this->custom_logo_alt_text, ENT_QUOTES, 'UTF-8'); ?>" style="border:none;" /></a>
 	    </div>
 	    <div id="footer-right" class="d-flex flex-wrap align-items-center gap-3">
 		<?php require(AT_INCLUDE_PATH.'html/languages.inc.php'); ?>

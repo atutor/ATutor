@@ -20,14 +20,8 @@
 /***
 * Remove comments below to enable a remote login form.
 */
-if (isset($_POST['token']))
-{
-    $_SESSION['token'] = $_POST['token'];
-}
-else
-{
-    if (!isset($_SESSION['token']))
-        $_SESSION['token'] = sha1(mt_rand() . microtime(TRUE));
+if (!isset($_SESSION['token'])) {
+    $_SESSION['token'] = sha1(mt_rand() . microtime(TRUE));
 }
 
 /***
@@ -161,8 +155,15 @@ if (isset($this_login, $this_password)) {
 
         //if page variable is set, bring them there.
         if (isset($_POST['p']) && $_POST['p']!=''){
-            header ('Location: '.urldecode($_POST['p']));
-            exit;
+            $redirect_target = urldecode($_POST['p']);
+            // Prevent open redirect: only allow relative paths or paths under AT_BASE_HREF
+            if (preg_match('#^(\/\/|[a-zA-Z][a-zA-Z0-9+.-]*:)#', $redirect_target)) {
+                $redirect_target = '';
+            }
+            if ($redirect_target !== '') {
+                header ('Location: '.$redirect_target);
+                exit;
+            }
         }
 
         $msg->addFeedback('LOGIN_SUCCESS');
