@@ -790,7 +790,7 @@ function write_to_log($operation_type, $table_name, $num_affected, $details) {
 
 	if ($num_affected > 0) {
 		$details = $addslashes(stripslashes($details));		
-        $sql    = "INSERT INTO %sadmin_log VALUES ('%s', NULL, '%d', '%s', %d, '%s')";
+        $sql    = "INSERT INTO %sadmin_log VALUES ('%s', NOW(), '%d', '%s', %d, '%s')";
 		$result = queryDB($sql, array(TABLE_PREFIX, $_SESSION['login'], $operation_type, $table_name, $num_affected, $details));			
 	}
 }
