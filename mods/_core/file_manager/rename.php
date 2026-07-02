@@ -82,16 +82,16 @@ if (isset($_POST['rename_action'])) {
 require(AT_INCLUDE_PATH.'header.inc.php');
 ?>
 <form name="rename" action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
-<input type="hidden" name="pathext" value="<?php echo $_REQUEST['pathext']; ?>" />
-<input type="hidden" name="oldname" value="<?php echo $_REQUEST['oldname']; ?>" />
-<input type="hidden" name="framed" value="<?php echo $_REQUEST['framed']; ?>" />
-<input type="hidden" name="popup" value="<?php echo $_REQUEST['popup']; ?>" />
+<input type="hidden" name="pathext" value="<?php echo htmlspecialchars($_REQUEST['pathext'], ENT_QUOTES, 'UTF-8'); ?>" />
+<input type="hidden" name="oldname" value="<?php echo htmlspecialchars($_REQUEST['oldname'], ENT_QUOTES, 'UTF-8'); ?>" />
+<input type="hidden" name="framed" value="<?php echo intval($_REQUEST['framed']); ?>" />
+<input type="hidden" name="popup" value="<?php echo intval($_REQUEST['popup']); ?>" />
 
 <div class="input-form">
 	<div class="row">
 		<span class="required" title="<?php echo _AT('required_field'); ?>">*</span>
 		<label for="new"><?php echo _AT('new_name'); ?></label><br />
-		<?php echo $_GET['pathext']; ?><input type="text" name="new_name" id="new" value="<?php echo $_REQUEST['oldname']; ?>" size="30" />
+		<?php echo htmlspecialchars($_GET['pathext'], ENT_QUOTES, 'UTF-8'); ?><input type="text" name="new_name" id="new" value="<?php echo htmlspecialchars($_REQUEST['oldname'], ENT_QUOTES, 'UTF-8'); ?>" size="30" />
 	</div>
 
 	<div class="row buttons">
