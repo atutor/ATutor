@@ -21,6 +21,7 @@ if (isset($_POST['cancel'])) {
         $return_url = $_SESSION['tool_origin']['url'];
         tool_origin('off');
 		header('Location: '.$return_url);
+		exit;
 } else if (isset($_POST['submit'])) {
 	$modules = '';
 	if (isset($_POST['modules'])) {
@@ -86,6 +87,7 @@ if (isset($_POST['cancel'])) {
         $return_url = $_SESSION['tool_origin']['url'];
         tool_origin('off');
 		header('Location: '.$return_url);
+		exit;
 	} else {
 		$_POST['new_type']    = $stripslashes($_POST['new_type']);
 		$_POST['prefix']      = $stripslashes($_POST['prefix']);
