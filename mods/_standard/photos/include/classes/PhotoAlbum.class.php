@@ -367,18 +367,22 @@ class PhotoAlbum {
         return $rows;
     }
     private function filterAlbums($rows){
+        $rows_clean = array();
         // This function is a hack to remove groups from courses they don't belong to
         // Should be replaced with a proper sql join in getAlbums() above;
-        if(count($_SESSION['groups']) >0){
+        $group_albums1 = array();
+        $course_albums1 = array();
+        $my_albums1 = array();
+        if(isset($_SESSION['groups']) && count($_SESSION['groups']) >0){
             $pa_groups = implode(",", $_SESSION['groups']);
         }
         //list group albums for this course
-        if($pa_groups != ''){
-        
+        if(!empty($pa_groups)){
+
             $sql = "SELECT album_id FROM %spa_groups WHERE group_id IN (%s) ";
             $pa_group_rows = queryDB($sql, array(TABLE_PREFIX, $pa_groups));
-            
-            if(count($pa_group_rows) > 0){  
+
+            if(count($pa_group_rows) > 0){
                 foreach($pa_group_rows as $g_row){
                     $group_albums1[$g_row['album_id']] = $g_row['album_id'];
                 }
@@ -393,9 +397,9 @@ class PhotoAlbum {
         }
         // list albums for this course
         if(isset($_SESSION['course_id'])){
-        
+
             $sql = "SELECT album_id FROM %spa_course_album WHERE course_id = %d";
-            $pa_course_rows = queryDB($sql, array(TABLE_PREFIX, $_SESSION['course_id'])); 
+            $pa_course_rows = queryDB($sql, array(TABLE_PREFIX, $_SESSION['course_id']));
 
             if(count($pa_course_rows) > 0){
                 foreach($pa_course_rows as $c_row){
@@ -412,9 +416,9 @@ class PhotoAlbum {
             }
         }
         // list albums for the current user
-        if($_SESSION['member_id']){
+        if(isset($_SESSION['member_id']) && $_SESSION['member_id']){
             $sql = "SELECT * FROM %spa_albums WHERE member_id=%d";
-            $pa_myalbum_rows = queryDB($sql, array(TABLE_PREFIX, $_SESSION['member_id'])); 
+            $pa_myalbum_rows = queryDB($sql, array(TABLE_PREFIX, $_SESSION['member_id']));
             if(count($pa_myalbum_rows) > 0){
                 foreach($pa_myalbum_rows as $my_row){
                     $my_albums1[$my_row['id']] = $my_row['id'];

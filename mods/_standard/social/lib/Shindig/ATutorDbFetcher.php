@@ -174,7 +174,7 @@ class ATutorDbFetcher {
     $query = "SELECT member_id, id, title, created_date FROM %ssocial_activities WHERE member_id in (%s) $activityIdQuery order by created_date desc limit %d, %d";
     $rows_my_activities = queryDB($query, array(TABLE_PREFIX, $ids, $startIndex, $count));
 
-      if(count($rows_my_activities) == 0){
+      if(count($rows_my_activities) > 0){
         foreach($rows_my_activities as $row){
           $activity = new Activity($row['id'], $row['member_id']);
           $activity->setStreamTitle('activities');
@@ -188,9 +188,7 @@ class ATutorDbFetcher {
         // specific activity id was specified, return a not found flag
         return false;
       }
-      return $activities;
-    } else {
-      return false;
+      return ;
     }
   //}
 
@@ -808,9 +806,9 @@ class ATutorDbFetcher {
 */
         if (isset($fields['urls']) || isset($fields['@all'])) {
           $strings = array();
-            $sql = "SELECT url, site_name FROM %ssocial_member_websites WHERE member_id = %d"
+            $sql = "SELECT url, site_name FROM %ssocial_member_websites WHERE member_id = %d";
           $res2 = queryDB($sql, array(TABLE_PREFIX, $member_id));
-          if(count($res2) > 0)[
+          if(count($res2) > 0){
 		    foreach($res2 as $data){
 				/**
 				 * see

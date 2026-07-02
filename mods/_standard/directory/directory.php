@@ -23,7 +23,7 @@ if ($_SESSION['enroll'] == '') {
 	exit;
 }
 
-if ($_GET['reset_filter']) {
+if (!empty($_GET['reset_filter'])) {
 	unset($_GET);
 }
 
@@ -39,15 +39,18 @@ if (isset($_GET['online_status']) && ($_GET['online_status'] != '')) {
 	$all = 'checked="checked"';
 }
 
-$group = abs($_GET['group']);
+$group = abs($_GET['group'] ?? 0);
 
-$sql_groups = implode(',', $_SESSION['groups']);
-if($sql_groups != 0){
-    $sql = "SELECT G.title, G.group_id, T.title AS type_title FROM %sgroups G INNER JOIN %sgroups_types T USING (type_id) WHERE T.course_id=%d AND G.group_id IN (%s) ORDER BY T.title";
-    $rows_groups = queryDB($sql, array(TABLE_PREFIX, TABLE_PREFIX, $_SESSION['course_id'], $sql_groups));
+$rows_groups = array();
+if (!empty($_SESSION['groups']) && is_array($_SESSION['groups'])) {
+	$sql_groups = implode(',', $_SESSION['groups']);
+	if ($sql_groups !== '' && $sql_groups !== '0') {
+		$sql = "SELECT G.title, G.group_id, T.title AS type_title FROM %sgroups G INNER JOIN %sgroups_types T USING (type_id) WHERE T.course_id=%d AND G.group_id IN (%s) ORDER BY T.title";
+		$rows_groups = queryDB($sql, array(TABLE_PREFIX, TABLE_PREFIX, $_SESSION['course_id'], $sql_groups));
+	}
 }
 
-if ($_GET['order'] == 'asc') {
+if (isset($_GET['order']) && $_GET['order'] == 'asc') {
 	$order = 'desc';
 } else {
 	$order = 'asc';

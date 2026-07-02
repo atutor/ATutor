@@ -281,9 +281,17 @@ require(AT_INCLUDE_PATH.'header.inc.php');
 // Mauro Donadio
 //
 
-$fp	= @file_get_contents($content_row['text']);
+$fp = false;
+// Restrict file_get_contents to valid paths within AT_CONTENT_DIR to prevent SSRF/LFI
+if ($content_row['text'] && file_exists($content_row['text'])) {
+	$real_text_path = realpath($content_row['text']);
+	$content_dir_real = realpath(AT_CONTENT_DIR);
+	if ($real_text_path !== false && $content_dir_real !== false && strpos($real_text_path, $content_dir_real) === 0) {
+		$fp = @file_get_contents($content_row['text']);
+	}
+}
 // just for AContent content
-if(strstr($fp, 'AContentXX')){
+if($fp && strstr($fp, 'AContentXX')){
 
 	//$fp		= str_ireplace('<head>','<MAURO>',$fp);
 	//<base href="http://www.w3schools.com/images/" target="_blank" />

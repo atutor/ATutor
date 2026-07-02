@@ -142,8 +142,12 @@ function add_update_course($course_data, $isadmin = FALSE) {
 			$min_release = "0$min_release";
 		}
 		$release_date = "$year_release-$month_release-$day_release $hour_release:$min_release:00";
+		// Date is built entirely from intval()'d parts, so it is safe to embed.
+		$release_date_sql = "release_date='$release_date'";
 	} else {
-		$release_date = NULL;
+		// Use the unquoted NULL keyword; an empty string ('') is rejected by
+		// MySQL strict mode for datetime columns.
+		$release_date_sql = "release_date=NULL";
 	}
 
 	if ($course_data['end_date']) {
@@ -170,8 +174,12 @@ function add_update_course($course_data, $isadmin = FALSE) {
 			$min_end = "0$min_end";
 		}
 		$end_date = "$year_end-$month_end-$day_end $hour_end:$min_end:00";
+		// Date is built entirely from intval()'d parts, so it is safe to embed.
+		$end_date_sql = "end_date='$end_date'";
 	} else {
-		$end_date = NULL;
+		// Use the unquoted NULL keyword; an empty string ('') is rejected by
+		// MySQL strict mode for datetime columns.
+		$end_date_sql = "end_date=NULL";
 	}
 
 	$initial_content_info = explode('_', $course_data['initial_content'], 2);
@@ -259,17 +267,17 @@ function add_update_course($course_data, $isadmin = FALSE) {
                 copyright='%s',
                 icon='%s',
                 banner='%s',
-                release_date='%s', 
-                end_date='%s' 
+                $release_date_sql,
+                $end_date_sql
                 $menu_defaults";
 
-	$result = queryDB($sql, array(TABLE_PREFIX, 
-	            $course_data['course'], 
-	            $course_data['instructor'], 
-	            $course_data['access'], 
-	            $course_data['title'], 
-	            $course_data['description'], 
-	            $course_data['course_dir_name'], 
+	$result = queryDB($sql, array(TABLE_PREFIX,
+	            $course_data['course'],
+	            $course_data['instructor'],
+	            $course_data['access'],
+	            $course_data['title'],
+	            $course_data['description'],
+	            $course_data['course_dir_name'],
 	            $course_data['category_parent'],
 	            $course_data['content_packaging'],
 	            $course_data['notify'],
@@ -279,9 +287,7 @@ function add_update_course($course_data, $isadmin = FALSE) {
 	            $course_data['rss'],
 	            $course_data['copyright'],
 	            $course_data['icon'],
-	            $course_data['banner'],
-	            $release_date,
-	            $end_date));
+	            $course_data['banner']));
           
 
 	if (!$result) {

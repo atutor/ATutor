@@ -34,7 +34,7 @@ if (!isset($_POST['confirm'])) {
 			<h3><?php if (file_exists($this->title_file)) { 
 					readfile($this->title_file); 
 				} else {
-					echo htmlspecialchars($_POST['title'], ENT_QUOTES)
+					echo htmlspecialchars($_POST['title'], ENT_QUOTES);
 				}?>
 			</h3>
 		</div>

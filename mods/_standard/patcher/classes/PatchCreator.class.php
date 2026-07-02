@@ -75,7 +75,7 @@ class PatchCreator {
 	function __construct($patch_info_array, $patch_id)
 	{
 		// add slashes if magic_quotes_gpc is off
-		if (!get_magic_quotes_gpc())
+		if (true)
 		{
 			$patch_info_array["description"] = addslashes($patch_info_array["description"]);
 			$patch_info_array["sql_statement"] = addslashes($patch_info_array["sql_statement"]);

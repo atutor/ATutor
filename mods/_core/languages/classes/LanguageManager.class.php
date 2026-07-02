@@ -179,7 +179,7 @@ class LanguageManager {
 
 		// Didn't catch any valid lang : we use the default settings
 		if (isset($this->availableLanguages[DEFAULT_LANGUAGE])) {
-			$language = $this->getLanguage(DEFAULT_LANGUAGE, DEFAULT_CHARSET);
+			$language = $this->getLanguage(DEFAULT_LANGUAGE, $this->default_charset);
 
 			if ($language) {
 				return $language;

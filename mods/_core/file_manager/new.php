@@ -179,7 +179,7 @@ if (!$_POST['extension']) {
 
 ?>
 	<form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post" name="form">
-	<input type="hidden" name="pathext" value="<?php echo $_REQUEST['pathext'] ?>" />
+	<input type="hidden" name="pathext" value="<?php echo htmlspecialchars($_REQUEST['pathext'], ENT_QUOTES, 'UTF-8'); ?>" />
 	<input type="hidden" name="popup" value="<?php echo $popup; ?>" />
 
 	<div class="input-form">	

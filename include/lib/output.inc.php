@@ -285,7 +285,7 @@ function _AT() {
             /* get $_template from the DB */
             $rows = queryDB('SELECT L.* FROM %slanguage_text L, %slanguage_pages P WHERE L.language_code="%s" AND L.term=P.term AND P.page="%s" ORDER BY L.variable ASC', array(TABLE_PREFIX, TABLE_PREFIX, $lang, $_rel_url), FALSE);
 
-            foreach($rows as $row) {
+            if (is_array($rows)) foreach($rows as $row) {
                 $row_term = $row['term'];
                 //Do not overwrite the variable that existed in the cache_template already.
                 //The edited terms (_c_template) will always be at the top of the resultset
@@ -912,7 +912,7 @@ function highlight($input, $var) {//$input is the string, $var is the text to be
                 $i += strlen($var);
             }
             else {
-                $xtemp .= $input{$i};
+                $xtemp .= $input[$i];
                 $i++;
             }
         }
@@ -1088,7 +1088,7 @@ function getTranslatedCodeStr($codes) {
             $rows_lang    = queryDB($sql, array(TABLE_PREFIX, $_SESSION['lang'], $parent));
 
             $i = 1;
-            foreach($rows_lang as $row){
+            if (is_array($rows_lang)) foreach($rows_lang as $row){
                 // do not cache key as a digit (no contstant(), use string)
                 $_cache_msgs_new[$row['term']] = str_replace('SITE_URL/', $_base_path, $row['text']);
                 if (AT_DEVEL) {
@@ -1121,7 +1121,7 @@ function getTranslatedCodeStr($codes) {
             $sql    = 'SELECT * FROM '.TABLE_PREFIX.'language_text WHERE variable="_msgs"';
             $rows_msgs    = queryDB($sql, array(TABLE_PREFIX));
             $i = 1;
-            foreach($rows_msgs as $row){
+            if (is_array($rows_msgs)) foreach($rows_msgs as $row){
                 if (($row['term']) === $codes) {
                     $message = '['.$row['term'].']';
                     break;
@@ -1262,7 +1262,7 @@ function provide_alternatives($cid, $content, $info_only = false, $only_on_secon
     }
 
     $primary_resource_names = array();
-    foreach($rows_content as $row){
+    if (is_array($rows_content)) foreach($rows_content as $row){
         // if the primary resource is defined with multiple resource type,
         // the primary resource would be replaced/appended multiple times.
         // This is what we want at applying alternatives by default, but

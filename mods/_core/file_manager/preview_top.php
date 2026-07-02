@@ -24,7 +24,7 @@ if (defined('AT_FORCE_GET_FILE') && AT_FORCE_GET_FILE) {
 $_GET['pathext'] =  htmlspecialchars($_GET['pathext'], ENT_QUOTES);
 $_GET['popup'] = intval($_GET['popup']);
 $_GET['framed'] = intval($_GET['framed']);
-$_GET['file'] = htmlspecialchars($_GET['file']);
+$_GET['file'] = htmlspecialchars($_GET['file'], ENT_QUOTES, 'UTF-8');
 
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" />

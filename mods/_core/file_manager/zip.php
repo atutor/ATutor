@@ -205,10 +205,10 @@ if (isset($_POST['cancel'])) {
 	} else {
 ?>
 		<form method="post" action="mods/_core/file_manager/zip.php">
-		<input type="hidden" name="pathext" value="<?php echo $_GET['pathext']; ?>" />
-		<input type="hidden" name="file"    value="<?php echo $_GET['file']; ?>" />
-		<input type="hidden" name="popup"   value="<?php echo $_GET['popup']; ?>" />
-		<input type="hidden" name="framed"   value="<?php echo $_GET['framed']; ?>" />
+		<input type="hidden" name="pathext" value="<?php echo htmlspecialchars($_GET['pathext'], ENT_QUOTES, 'UTF-8'); ?>" />
+		<input type="hidden" name="file"    value="<?php echo htmlspecialchars($_GET['file'], ENT_QUOTES, 'UTF-8'); ?>" />
+		<input type="hidden" name="popup"   value="<?php echo intval($_GET['popup']); ?>" />
+		<input type="hidden" name="framed"   value="<?php echo intval($_GET['framed']); ?>" />
 		<div class="input-form">
 			<div class="row">
 				<p><?php echo _AT('zip_illegal_contents'); ?></p>

@@ -13,26 +13,70 @@
 if (AT_INCLUDE_PATH !== 'NULL') {
 
     function at_db_connect($db_host, $db_port, $db_login, $db_password, $db_name){
+         error_log('[ATUTOR-DIAG] at_db_connect: host='.$db_host.' port='.$db_port.' db='.$db_name);
          if(defined('MYSQLI_ENABLED')){
             if($db_name == ''){
                 $db = new mysqli($db_host, $db_login, $db_password);
-                //$db->query("SET NAMES 'utf8'"); 
+                //$db->query("SET NAMES 'utf8'");
                 $db->set_charset("utf8");
             }else{
                 $db = new mysqli($db_host, $db_login,$db_password, $db_name, $db_port);
-                //$db->query("SET NAMES 'utf8'"); 
+                //$db->query("SET NAMES 'utf8'");
                 $db->set_charset("utf8");
             }
          } else{
             $db = @mysql_connect($db_host . ':' . $db_port, $db_login, $db_password);
-            
-         }   
+
+         }
         if (!$db) {
-            // AT_ERROR_NO_DB_CONNECT 
+            // AT_ERROR_NO_DB_CONNECT
             require_once(AT_INCLUDE_PATH . 'classes/ErrorHandler/ErrorHandler.class.php');
             $err = new ErrorHandler();
             trigger_error('VITAL#Unable to connect to db.', E_USER_ERROR);
             exit;
+        }
+        if(defined('MYSQLI_ENABLED') && $db->connect_error){
+            error_log('[ATUTOR-DIAG] at_db_connect: mysqli connect_error: '.$db->connect_error);
+        } else {
+            error_log('[ATUTOR-DIAG] at_db_connect: connection OK');
+        }
+
+        // Align the session sql_mode with ATutor's data model.
+        //
+        // ATutor uses the literal '0000-00-00' date value as its sentinel for
+        // "no date supplied" (e.g. members.dob, written by registration/profile
+        // edit, and read back with explode('-', $row['dob']) and != '0000-00-00'
+        // checks). Modern MySQL defaults include NO_ZERO_DATE and
+        // NO_ZERO_IN_DATE, which reject that sentinel and break registration
+        // ("Incorrect date value: '0000-00-00' for column 'dob'").
+        //
+        // Drop only those two modes from the session, preserving every other
+        // mode the server chose — notably STRICT_TRANS_TABLES, which still
+        // catches genuinely empty values for NOT NULL columns (the class of
+        // bug we fixed for courses.release_date/end_date).
+        if (defined('MYSQLI_ENABLED')) {
+            $res = @$db->query("SELECT @@SESSION.sql_mode AS m");
+            if ($res) {
+                $row = $res->fetch_assoc();
+                $mode = is_array($row) && isset($row['m']) ? $row['m'] : '';
+                if ($mode !== '' && $mode !== null) {
+                    $parts = array_diff(array_map('trim', explode(',', $mode)),
+                                        array('NO_ZERO_DATE', 'NO_ZERO_IN_DATE', ''));
+                    @$db->query("SET SESSION sql_mode = '" . $db->real_escape_string(implode(',', $parts)) . "'");
+                }
+                $res->free();
+            }
+        } else {
+            $res = @mysql_query("SELECT @@SESSION.sql_mode AS m", $db);
+            if ($res) {
+                $row = mysql_fetch_assoc($res);
+                $mode = is_array($row) && isset($row['m']) ? $row['m'] : '';
+                if ($mode !== '' && $mode !== null) {
+                    $parts = array_diff(array_map('trim', explode(',', $mode)),
+                                        array('NO_ZERO_DATE', 'NO_ZERO_IN_DATE', ''));
+                    @mysql_query("SET SESSION sql_mode = '" . mysql_real_escape_string(implode(',', $parts)) . "'", $db);
+                }
+            }
         }
 
         return $db;
@@ -64,11 +108,13 @@ if (AT_INCLUDE_PATH !== 'NULL') {
 function at_is_db($db_name, $db){
     // see if a database exists
   if(defined('MYSQLI_ENABLED')){
-    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$db_name'";
+    $safe_name = $db->real_escape_string($db_name);
+    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$safe_name'";
     $result = $db->query($sql);
     $exists = $result->num_rows;
   }else{
-    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$db_name'";
+    $safe_name = mysql_real_escape_string($db_name);
+    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '$safe_name'";
     $result = mysql_query($sql, $db);
     $exists = mysql_num_rows($result);
   }
@@ -91,7 +137,7 @@ function my_null_slashes($string) {
     return $string;
 }
 
-if ( get_magic_quotes_gpc() == 1 ) {
+if ( function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc() == 1 ) {
     $addslashes   = 'my_add_null_slashes';
     $stripslashes = 'stripslashes';
 } else {
@@ -131,17 +177,16 @@ function queryDB($query, $params=array(), $oneRow = false, $sanitize = true, $ca
     return execute_sql($sql, $oneRow, $callback_func, $array_type);
 
 }
-function queryDButf8($query, $params=array(), $oneRow = true, $sanitize, $db, $array_type = MYSQL_ASSOC) {
+function queryDButf8($query, $params=array(), $oneRow = true, $sanitize = true, $db = null, $array_type = MYSQLI_ASSOC) {
     global $msg, $addslashes;
 
-    if ($sanitize) {
+    if ($sanitize && is_array($params)) {
         foreach($params as $i=>$value) {
-         if(defined('MYSQLI_ENABLED')){  
-             $value = $addslashes(htmlspecialchars_decode($value, ENT_QUOTES));  
-             $params[$i] = $db->real_escape_string($value);
-             //$array_type = MYSQLI_ASSOC;
+         if(defined('MYSQLI_ENABLED')){
+             // Use the passed \$db directly; avoid \$addslashes which relies on global \$db
+             $params[$i] = $db->real_escape_string(htmlspecialchars_decode($value, ENT_QUOTES));
             }else {
-             $params[$i] = $addslashes($value);           
+             $params[$i] = $addslashes($value);
             }
         }
     }
@@ -190,7 +235,7 @@ function sqlout($sql){
 function create_sql($query, $params=array(), $sanitize = true){
     global $addslashes, $db;
     // Prevent sql injections through string parameters passed into the query
-    if ($sanitize) {
+    if ($sanitize && is_array($params)) {
         foreach($params as $i=>$value) {
          if(defined('MYSQLI_ENABLED')){  
             // the following decode is a problem for the content editor
@@ -212,12 +257,13 @@ function create_sql($query, $params=array(), $sanitize = true){
 }
 function execute_sql($sql, $oneRow, $callback_func, $array_type){
     global $db, $msg;
-    
+
     $oneRowErrorMessage = 'Query "%s" which should returned only 1 row has returned more rows.';
     $displayErrorMessage = array('DB_QUERY', date('m/d/Y h:i:s a', time()));
-    
+
     try {
         sqlout($sql);
+        error_log('[ATUTOR-DIAG] execute_sql: '.$sql);
         $oneRowErrorMessage = sprintf($oneRowErrorMessage, $sql);
         // NOTE ! Uncomment the error_log() line below to start logging database queries to your php_error.log. 
         // BUT  ! Use for debugging purposes ONLY. Creates very large logs if left running.
@@ -226,11 +272,13 @@ function execute_sql($sql, $oneRow, $callback_func, $array_type){
     
         // Query DB and if something goes wrong then log the problem
         if(defined('MYSQLI_ENABLED')){
-                //$result = $db->query($sql) or (error_log(print_r($db->error . "\nSQL: " . $sql, true), 0) and $msg->addError($displayErrorMessage));                
+                //$result = $db->query($sql) or (error_log(print_r($db->error . "\nSQL: " . $sql, true), 0) and $msg->addError($displayErrorMessage));
 
                if($result = $db->query($sql)){
+                    error_log('[ATUTOR-DIAG] execute_sql: query OK');
                     //all good
                 } else{
+                    error_log('[ATUTOR-DIAG] execute_sql: query FAILED: '.$db->error);
                     if(AT_DEVEL == 1){
                         array_push($displayErrorMessage,$db->error);
                         array_push($displayErrorMessage,$sql);
@@ -246,16 +294,18 @@ function execute_sql($sql, $oneRow, $callback_func, $array_type){
                $result = mysql_query($sql, $db) or (error_log(print_r(mysql_error(), true), 0) and $msg->addError($displayErrorMessage));
         }
         
-        // If the query was of the type which does not suppose to return rows e.g. UPDATE/SELECT/INSERT
-        // is_bool is for mysql compatibility
-        // === null is for mysqli compatibility
+        // A bool/null result means a non-SELECT query (INSERT/UPDATE/DELETE/
+        // REPLACE) that returned true on success or false/null on failure.
+        // A false/null result was already reported as a DB_QUERY error in the
+        // else branch above. A true result is success and must NOT raise a
+        // spurious "unable to access the database" error. Previously this
+        // block called addError($displayErrorMessage) whenever $oneRow was
+        // set, which (a) falsely flagged every successful INSERT/UPDATE made
+        // with oneRow=TRUE and (b) queued DB_QUERY with only 1 argument vs.
+        // its 3 placeholders, fataling on PHP 8's strict vsprintf.
         if (is_bool($result) || $result === null) {
-            if ($oneRow) {
-                //error_log(print_r($oneRowErrorMessage, true), 0);
-                $msg->addError($displayErrorMessage);
-            }
             if(isset($callback_func)){
-                return $callback_func($db);                
+                return $callback_func($db);
             }else{
                 return array();
             }

@@ -769,7 +769,8 @@ class Module {
 		{
 			require($this->_module_path . $this->_directoryName.'/ModuleCallbacks.class.php');
 			if (method_exists($this->_callbacks[basename($this->_directoryName)], "appendContent")) {
-				eval('$output = '.$this->_callbacks[basename($this->_directoryName)]."::appendContent($cid);");
+				$class_name = $this->_callbacks[basename($this->_directoryName)];
+				$output = call_user_func(array($class_name, 'appendContent'), $cid);
 				return $output;
 			}
 		}

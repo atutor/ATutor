@@ -72,7 +72,7 @@ if (isset($_POST['submit'])) {
 		$result = queryDB($sql, array(TABLE_PREFIX, $password, $_SESSION['member_id']));
 		
 		if ($result == 0) {
-			$msg->addError('DB_NOT_UPDATED');\
+			$msg->addError('DB_NOT_UPDATED');
 			header('Location:'. $_SERVER['PHP_SELF']);
 			exit;
 		}

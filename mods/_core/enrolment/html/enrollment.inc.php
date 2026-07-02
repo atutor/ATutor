@@ -71,7 +71,7 @@ if (isset($_POST['enroll'])) {
 
 //filter stuff:
 
-if ($_GET['reset_filter']) {
+if (!empty($_GET['reset_filter'])) {
 	unset($_GET);
 }
 
@@ -104,7 +104,7 @@ if (isset($_GET['asc'])) {
 	$order = 'asc';
 	$col   = 'login';
 }
-$view_select = intval($_POST['view_select']);
+$view_select = intval($_POST['view_select'] ?? 0);
 
 // the possible tabs. order matters.
 $tabs = array('enrolled', 'assistants', 'alumni', 'pending_enrollment', 'not_enrolled');
@@ -124,6 +124,8 @@ if (!isset($current_tab)) {
 	$current_tab = 0;
 }
 
+$page_string = '';
+
 if (isset($_GET['match']) && $_GET['match'] == 'one') {
 	$checked_match_one = ' checked="checked"';
 	$page_string .= SEP.'match=one';
@@ -137,7 +139,7 @@ if (admin_authenticate(AT_ADMIN_PRIV_ENROLLMENT, TRUE)) {
 	$page_string .= SEP.'course_id='.$course_id;
 }
 
-if ($_GET['search']) {
+if (!empty($_GET['search'])) {
 	$page_string .= SEP.'search='.urlencode($_GET['search']);
 	$search = $addslashes($_GET['search']);
 	$search = explode(' ', $search);

@@ -37,25 +37,25 @@ $this->_pages['mods/_standard/tile_search/tile.php']['text'] = _AT('tile_search_
 
 /* Constants for Transformable web service - @author Cindy */
 // The URL to the transformable web service search entry
-define('AT_TILE_SEARCH_URL', $_config['transformable_uri'].'search.php');
+define('AT_TILE_SEARCH_URL', ($_config['transformable_uri'] ?? '').'search.php');
 
 // The URL to view the transformable course
-define('AT_TILE_VIEW_COURSE_URL', $_config['transformable_uri'].'home/course/index.php?_course_id=');
+define('AT_TILE_VIEW_COURSE_URL', ($_config['transformable_uri'] ?? '').'home/course/index.php?_course_id=');
 
 // The URL to export content package from transformable
-define('AT_TILE_EXPORT_CP_URL', $_config['transformable_uri'].'home/ims/ims_export.php?course_id=');
+define('AT_TILE_EXPORT_CP_URL', ($_config['transformable_uri'] ?? '').'home/ims/ims_export.php?course_id=');
 
 // The URL to export common cartridge from transformable
-define('AT_TILE_EXPORT_CC_URL', $_config['transformable_uri'].'home/imscc/ims_export.php?to_a4a=1&course_id=');
+define('AT_TILE_EXPORT_CC_URL', ($_config['transformable_uri'] ?? '').'home/imscc/ims_export.php?to_a4a=1&course_id=');
 
 // The URL to import common cartridge into transformable
-define('AT_TILE_IMPORT_URL', $_config['transformable_uri'].'home/ims/ims_import.php');
+define('AT_TILE_IMPORT_URL', ($_config['transformable_uri'] ?? '').'home/ims/ims_import.php');
 
 // The URLs to perform oauth authentication
-define('AT_TILE_OAUTH_REGISTER_CONSUMER_URL', $_config['transformable_uri'].'oauth/register_consumer.php');
-define('AT_TILE_OAUTH_REQUEST_TOKEN_URL', $_config['transformable_uri'].'oauth/request_token.php');
-define('AT_TILE_OAUTH_AUTHORIZATION_URL', $_config['transformable_uri'].'oauth/authorization.php');
-define('AT_TILE_OAUTH_ACCESS_TOKEN_URL', $_config['transformable_uri'].'oauth/access_token.php');
+define('AT_TILE_OAUTH_REGISTER_CONSUMER_URL', ($_config['transformable_uri'] ?? '').'oauth/register_consumer.php');
+define('AT_TILE_OAUTH_REQUEST_TOKEN_URL', ($_config['transformable_uri'] ?? '').'oauth/request_token.php');
+define('AT_TILE_OAUTH_AUTHORIZATION_URL', ($_config['transformable_uri'] ?? '').'oauth/authorization.php');
+define('AT_TILE_OAUTH_ACCESS_TOKEN_URL', ($_config['transformable_uri'] ?? '').'oauth/access_token.php');
 
 /* END - Constants for Transformable web service */
 

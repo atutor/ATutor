@@ -131,16 +131,24 @@ class ContentManager
 		}
 
 		// generate array of all the content ids in the same order that they appear in "content navigation"
-		$this->_menu_in_order[] = $next_content_id = $this->getNextContentID(0);
-		while ($next_content_id > 0)
-		{
-			$next_content_id = $this->getNextContentID($next_content_id);
-			
-			if (in_array($next_content_id, $this->_menu_in_order)) break;
-			else $this->_menu_in_order[] = $next_content_id;
+		// A brand-new (or otherwise empty) course has no content rows, so $_menu is
+		// empty and $_menu[0] is undefined. Skip the ordering walk in that case —
+		// count(null) is a fatal TypeError on PHP 8 (was only a notice on PHP 7).
+		if ($num_sections > 0) {
+			$this->_menu_in_order[] = $next_content_id = $this->getNextContentID(0);
+			while ($next_content_id > 0)
+			{
+				$next_content_id = $this->getNextContentID($next_content_id);
+
+				if (in_array($next_content_id, $this->_menu_in_order)) break;
+				else $this->_menu_in_order[] = $next_content_id;
+			}
+
+			$this->content_length = count($_menu[0]);
+		} else {
+			$this->_menu_in_order = array();
+			$this->content_length = 0;
 		}
-		
-		$this->content_length = count($_menu[0]);
 	}
 
 	// This function is called by initContent to construct $this->_menu_in_order, an array to 
@@ -213,16 +221,17 @@ class ContentManager
 			}
 			return $my_menu_copy;
 		}
-		return $this->_menu[$parent_id];
+		return isset($this->_menu[$parent_id]) ? $this->_menu[$parent_id] : array();
 	}
 
 
 	function &getContentPath($content_id) {
 		$path = array();
 
-		$path[] = array('content_id' => $content_id, 'title' => $this->_menu_info[$content_id]['title']);
-
-		$this->getContentPathRecursive($content_id, $path);
+		if (isset($this->_menu_info[$content_id])) {
+			$path[] = array('content_id' => $content_id, 'title' => $this->_menu_info[$content_id]['title']);
+			$this->getContentPathRecursive($content_id, $path);
+		}
 
 		$path = array_reverse($path);
 		return $path;
@@ -230,9 +239,10 @@ class ContentManager
 
 
 	function getContentPathRecursive($content_id, &$path) {
+		if (!isset($this->_menu_info[$content_id])) { return; }
 		$parent_id = $this->_menu_info[$content_id]['content_parent_id'];
 
-		if ($parent_id > 0) {
+		if ($parent_id > 0 && isset($this->_menu_info[$parent_id])) {
 			$path[] = array('content_id' => $parent_id, 'title' => $this->_menu_info[$parent_id]['title']);
 			$this->getContentPathRecursive($parent_id, $path);
 		}
@@ -676,17 +686,23 @@ class ContentManager
 	}
 
 	function getPreviousContent($content_id) {
-		if (is_array($this->_menu_in_order))
+		if (is_array($this->_menu_in_order) && count($this->_menu_in_order) > 0)
 		{
-			foreach ($this->_menu_in_order as $content_location => $this_content_id)
+			$content_location = null;
+			foreach ($this->_menu_in_order as $loc => $this_content_id)
 			{
-				if ($this_content_id == $content_id) break;
+				if ($this_content_id == $content_id) {
+					$content_location = $loc;
+					break;
+				}
 			}
-			
+			if ($content_location === null) { return NULL; }
+
 			for ($i=$content_location-1; $i >= 0; $i--)
 			{
+				if (!isset($this->_menu_info[$this->_menu_in_order[$i]])) { continue; }
 				$content_type = $this->_menu_info[$this->_menu_in_order[$i]]['content_type'];
-				
+
 				if ($content_type == CONTENT_TYPE_CONTENT || $content_type == CONTENT_TYPE_WEBLINK)
 					return array('content_id'	=> $this->_menu_in_order[$i],
 				    	         'ordering'		=> $this->_menu_info[$this->_menu_in_order[$i]]['ordering'],
@@ -695,23 +711,29 @@ class ContentManager
 		}
 		return NULL;
 	}
-	
+
 	function getNextContent($content_id) {
-		if (is_array($this->_menu_in_order))
+		if (is_array($this->_menu_in_order) && count($this->_menu_in_order) > 0)
 		{
-			foreach ($this->_menu_in_order as $content_location => $this_content_id)
+			$content_location = null;
+			foreach ($this->_menu_in_order as $loc => $this_content_id)
 			{
-				if ($this_content_id == $content_id) break;
+				if ($this_content_id == $content_id) {
+					$content_location = $loc;
+					break;
+				}
 			}
-			
+			if ($content_location === null) { return NULL; }
+
 			for ($i=$content_location+1; $i < count($this->_menu_in_order); $i++)
 			{
+				if (!isset($this->_menu_info[$this->_menu_in_order[$i]])) { continue; }
 				$content_type = $this->_menu_info[$this->_menu_in_order[$i]]['content_type'];
-				
+
 				if ($content_type == CONTENT_TYPE_CONTENT || $content_type == CONTENT_TYPE_WEBLINK)
-					return(array('content_id'	=> $this->_menu_in_order[$i],
+					return array('content_id'	=> $this->_menu_in_order[$i],
 				    	         'ordering'		=> $this->_menu_info[$this->_menu_in_order[$i]]['ordering'],
-				        	     'title'		=> $this->_menu_info[$this->_menu_in_order[$i]]['title']));
+				        	     'title'		=> $this->_menu_info[$this->_menu_in_order[$i]]['title']);
 			}
 		}
 		return NULL;
@@ -743,31 +765,41 @@ class ContentManager
 
 			$sequence_links['resume'] = $resume;
 		} else {
+			$previous = null;
+			$next = null;
 			if ($cid) {
 				$previous = $this->getPreviousContent($cid);
-				$previous['title'] = htmlspecialchars($previous['title']);
+				if ($previous) {
+					$previous['title'] = htmlspecialchars($previous['title']);
+				}
 			}
 			$next = $this->getNextContent($cid ? $cid : 0);
-			$next['title'] = htmlspecialchars($next['title']);
-
-			if ($_SESSION['prefs']['PREF_NUMBERING']) {
-				$previous['title'] = $this->getNumbering($previous['content_id']).' '.$previous['title'];
-				$next['title'] = $this->getNumbering($next['content_id']).' '.$next['title'];
+			if ($next) {
+				$next['title'] = htmlspecialchars($next['title']);
 			}
 
-			$next['url'] = $_base_path.url_rewrite('content.php?cid='.$next['content_id']);
-			if (isset($previous['content_id'])) {
+			if ($_SESSION['prefs']['PREF_NUMBERING']) {
+				if ($previous) {
+					$previous['title'] = $this->getNumbering($previous['content_id']).' '.$previous['title'];
+				}
+				if ($next) {
+					$next['title'] = $this->getNumbering($next['content_id']).' '.$next['title'];
+				}
+			}
+
+			if ($next) {
+				$next['url'] = $_base_path.url_rewrite('content.php?cid='.$next['content_id']);
+			}
+			if ($previous && isset($previous['content_id'])) {
 				$previous['url'] = $_base_path.url_rewrite('content.php?cid='.$previous['content_id']);
 			}
 			
-			if (isset($previous['content_id'])) {
+			if ($previous && isset($previous['content_id'])) {
 				$sequence_links['previous'] = $previous;
 			} else if ($cid) {
-				$previous['url']   = $_base_path . url_rewrite('index.php');
-				$previous['title'] = _AT('course_home');
-				$sequence_links['previous'] = $previous;
+				$sequence_links['previous'] = array('url' => $_base_path . url_rewrite('index.php'), 'title' => _AT('course_home'));
 			}
-			if (!empty($next['content_id'])) {
+			if ($next && !empty($next['content_id'])) {
 				$sequence_links['next'] = $next;
 			}
 		}

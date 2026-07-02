@@ -41,7 +41,7 @@ $home_view = $row['home_view'];
 // Get the course description to display in the description metadata
 $sql2 = "SELECT description FROM %scourses WHERE course_id=%d";
 $row2 = queryDB($sql2, array(TABLE_PREFIX, $course_id), TRUE);
-if($row2['description'] != ''){
+if(($row2['description'] ?? '') != ''){
 	$content_description =  $row2['description'];
 }
 // Enable drag and drop to reorder displayed modules when the module view mode is 
@@ -160,7 +160,7 @@ if ($row['cnt'] > 0) {
 $sql = "SELECT banner FROM %scourses WHERE course_id=%d";
 $row = queryDB($sql, array(TABLE_PREFIX, $course_id), TRUE);
 
-if ($row['banner'] != '') {
+if (($row['banner'] ?? '') != '') {
     $row['banner'] = str_replace("\\n","",$row['banner']);
     $row['banner'] = str_replace("\\r","",$row['banner']);
     $row['banner'] = stripslashes($row['banner']);

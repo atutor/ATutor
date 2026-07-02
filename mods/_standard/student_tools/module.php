@@ -25,7 +25,7 @@ $this->_pages['mods/_standard/student_tools/index.php']['img']       = 'mods/_st
 $this->_pages['mods/_standard/student_tools/index.php']['text']      = _AT('student_tools_text');
 
 
-if($_SESSION['is_admin'] > 0 || authenticate(AT_PRIV_GRADEBOOK, TRUE)){	
+if((isset($_SESSION['is_admin']) && $_SESSION['is_admin'] > 0) || authenticate(AT_PRIV_GRADEBOOK, TRUE)){	
 $this->_pages_i['mods/_standard/student_tools/instructor_index.php']['title_var'] = 'student_tools';
 $this->_pages_i['mods/_standard/student_tools/instructor_index.php']['other_parent']    = 'mods/_standard/student_tools/index.php';
 $this->_pages_i['mods/_standard/student_tools/index.php']['children']  = array('mods/_standard/student_tools/instructor_index.php');

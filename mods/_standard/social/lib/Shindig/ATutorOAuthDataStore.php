@@ -92,7 +92,7 @@ class ATutorOAuthDataStore extends OAuthDataStore {
 
 	$sql = "SELECT * FROM %soauth_token WHERE type = '%s' AND consumer_key = '{%s}' AND token_key = '%s'";
 	$ret = queryDB($sql, array(TABLE_PREFIX, $token_type, $consumer_key, $token), TRUE);    
-	if(count($ret) > 0){{
+	if(count($ret) > 0) {
       return new OAuthToken($ret['token_key'], $ret['token_secret']);
     }
     throw new OAuthException("Unexpected token type ($token_type) or unknown token");

@@ -10,6 +10,27 @@ Two accessibility features in the system are text alternatives for all visual el
 
 ## Installation
 
+### System Requirements
+
+- **PHP 8.0+** (tested up to PHP 8.3) with the following extensions:
+  - `mysqli` **(required; the old `mysql` extension was removed in PHP 7)**
+  - `mbstring` **(required for upgrades and multilingual content)**
+  - `zlib`
+  - `gd` (for image processing)
+  - `openssl` (for HTTPS and mail)
+- **MySQL 5.7+** or **MariaDB 10.2+**
+  - MySQL strict mode (`STRICT_TRANS_TABLES`, `NO_ZERO_DATE`) is supported as of this release.
+- A web server such as Apache or Nginx
+
+To install missing PHP extensions on Debian/Ubuntu:
+```bash
+sudo apt-get install php-mbstring php-mysqli php-zlib php-gd php-openssl
+```
+
+> **Note:** This release drops support for PHP 5.x/7.x. If you are upgrading from an older ATutor version, ensure your server is running PHP 8.0 or later.
+
+### Installing ATutor
+
 To install ATutor, point your web browser to the installation directory where ATutor was extracted, and follow the Installer's instructions.
 e.g. http://localhost/ATutor
 
@@ -46,6 +67,13 @@ For additional ATutor documentation, see the ATutor Handbook in ATutor, or at th
 
   - Users:
   https://atutor.github.io/atutor/handbook/users.html
+
+## Compatibility & Known Issues
+
+- **PHP 8.3:** This release includes extensive PHP 8 compatibility fixes for removed functions (`create_function`, `split`, `eregi`, `each`, `set_magic_quotes_runtime`, etc.), strict typing errors, and MySQL strict mode.
+- **MySQL Strict Mode:** Previously caused fatal errors on date columns and null defaults. Resolved by replacing bareword constants, using `NOW()` for timestamps, and guarding `NULL` inserts.
+- **Third-party libraries:** Bundled libraries (nusoap, phpmailer, phpseclib, PEAR XML_HTMLSax) have been patched for PHP 8 survival. Some legacy libraries still emit deprecation warnings but are functional.
+- **Security hardening:** Recent commits fixed reflected XSS, CSRF bypass, open redirect, path traversal, arbitrary file upload, stored XSS, SSRF/LFI, and missing auth checks.
   
 ## Developers
  

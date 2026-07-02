@@ -46,7 +46,7 @@ $this->_pages['mods/_standard/links/index.php']['icon'] = 'images/home-links_sm.
 $this->_pages['mods/_standard/links/add.php']['title_var'] = 'suggest_link';
 $this->_pages['mods/_standard/links/add.php']['parent'] = 'mods/_standard/links/index.php';
 
-if($_SESSION['is_admin'] > 0 || authenticate(AT_PRIV_LINKS, TRUE)){	
+if((isset($_SESSION['is_admin']) && $_SESSION['is_admin'] > 0) || authenticate(AT_PRIV_LINKS, TRUE)){	
 $this->_pages_i['mods/_standard/links/tools/index.php']['title_var'] = 'manage_links';
 $this->_pages_i['mods/_standard/links/tools/index.php']['other_parent'] = 'mods/_standard/links/index.php';
 $this->_pages_i['mods/_standard/links/tools/add.php']['title_var'] = 'add_link';

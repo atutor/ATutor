@@ -420,8 +420,8 @@ CREATE TABLE `gm_user_badges` (
 CREATE TABLE `gm_user_events` (
   `id_user` int(10) unsigned NOT NULL,
   `id_event` int(10) unsigned NOT NULL,
-  `event_counter` int(10) unsigned NOT NULL,
-  `points_counter` int(10) unsigned NOT NULL,
+  `event_counter` int(10) unsigned NOT NULL DEFAULT '0',
+  `points_counter` int(10) unsigned NOT NULL DEFAULT '0',
   `course_id` int(10) unsigned NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 

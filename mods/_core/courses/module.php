@@ -13,9 +13,10 @@ global $_config, $db;
 // for admin
 if (admin_authenticate(AT_ADMIN_PRIV_COURSES, TRUE) || admin_authenticate(AT_ADMIN_PRIV_ADMIN, TRUE)) {
 		//$sql = "SELECT * from ".TABLE_PREFIX."modules WHERE dir_name = '_core/services' && status ='2'";
+		$service_installed = false;
 		$sql = "SELECT * from %smodules WHERE dir_name = '_core/services' && status ='2'";
 		$result = queryDB($sql, array(TABLE_PREFIX), TRUE);
-		if(count($result) > 0){
+		if($result && count($result) > 0){
 		    $service_installed = count($result);
 		}
 
@@ -52,7 +53,11 @@ if (admin_authenticate(AT_ADMIN_PRIV_COURSES, TRUE) || admin_authenticate(AT_ADM
             $this->_pages['mods/_core/courses/admin/auto_enroll.php']['parent']    = 'mods/_core/courses/admin/courses.php';
             $this->_pages['mods/_core/courses/admin/auto_enroll.php']['guide']     = 'admin/?p=auto_enroll.php';
             $this->_pages['mods/_core/courses/admin/auto_enroll.php']['children']  = array_merge(array('mods/_core/courses/admin/auto_enroll_edit.php'));
-            $this->_pages['admin/config_edit.php']['children']  = array_merge((array) $this->_pages['admin/config_edit.php']['children']);
+            if (isset($this->_pages['admin/config_edit.php']['children'])) {
+                $this->_pages['admin/config_edit.php']['children']  = array_merge((array) $this->_pages['admin/config_edit.php']['children']);
+            } else {
+                $this->_pages['admin/config_edit.php']['children']  = array();
+            }
 			$this->_pages['mods/_core/courses/admin/auto_enroll.php']['avail_in_mobile']   = false;
 
 

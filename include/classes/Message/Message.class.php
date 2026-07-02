@@ -104,9 +104,19 @@ class Message {
 					$result = '[' . $first . ']';
 				}
 										
-				$terms = $item;
-			
-				/* replace the tokens with the terms */
+				$terms = array_values((array)$item);
+
+				/* replace the tokens with the terms.
+				 * PHP 8's vsprintf throws a ValueError when fewer arguments are
+				 * supplied than the format has placeholders (PHP 7 silently
+				 * substituted empty strings). A translation/caller arg-count
+				 * mismatch is common in this legacy code, so pad the arguments
+				 * to the placeholder count and degrade gracefully instead of
+				 * fataling the page. Extra arguments are ignored by vsprintf. */
+				$placeholder_count = preg_match_all('/%(\d+\$)?[-+]?\d*(?:\.\d+)?[bcdeEfFgGosuxX]/', $result);
+				if (count($terms) < $placeholder_count) {
+					$terms = array_pad($terms, $placeholder_count, '');
+				}
 				$result = vsprintf($result, $terms);
 				
 			} else {
@@ -128,8 +138,8 @@ class Message {
 				$this->savant->assign('hide_button_no', $hide_button_no);
 
 			} else if ($type == 'help') { // special case for help message, we need to check a few conditions
-				$a = (!isset($_GET['e']) && !$_SESSION['prefs']['PREF_HELP'] && !$_GET['h']);
-				$b = ($_SESSION['prefs']['PREF_CONTENT_ICONS'] == 2);
+				$a = (!isset($_GET['e']) && !($_SESSION['prefs']['PREF_HELP'] ?? null) && !($_GET['h'] ?? null));
+				$b = (($_SESSION['prefs']['PREF_CONTENT_ICONS'] ?? null) == 2);
 				$c = isset($_GET['e']);
 				$d = $_SESSION['course_id'];
 				

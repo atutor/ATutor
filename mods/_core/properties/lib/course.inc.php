@@ -141,8 +141,12 @@ function add_update_course($course_prop, $isadmin = FALSE) {
 			$min_release = "0$min_release";
 		}
 		$release_date = "$year_release-$month_release-$day_release $hour_release:$min_release:00";
+		// Date is built entirely from intval()'d parts, so it is safe to embed.
+		$release_date_sql = "release_date='$release_date'";
 	} else {
-		$release_date = NULL;
+		// Use the unquoted NULL keyword; an empty string ('') is rejected by
+		// MySQL strict mode for datetime columns.
+		$release_date_sql = "release_date=NULL";
 	}
 
 	if ($course_prop['end_date']) {
@@ -169,8 +173,12 @@ function add_update_course($course_prop, $isadmin = FALSE) {
 			$min_end = "0$min_end";
 		}
 		$end_date = "$year_end-$month_end-$day_end $hour_end:$min_end:00";
+		// Date is built entirely from intval()'d parts, so it is safe to embed.
+		$end_date_sql = "end_date='$end_date'";
 	} else {
-		$end_date = NULL;
+		// Use the unquoted NULL keyword; an empty string ('') is rejected by
+		// MySQL strict mode for datetime columns.
+		$end_date_sql = "end_date=NULL";
 	}
 
 	$initial_content_info = explode('_', $course_prop['initial_content'], 2);
@@ -257,10 +265,10 @@ function add_update_course($course_prop, $isadmin = FALSE) {
 	            created_date='%s', 
 	            rss=%d, 
 	            copyright='%s', 
-	            icon='%s', 
-	            banner='%s', 
-	            release_date='%s', 
-	            end_date='%s' $menu_defaults";
+            icon='%s',
+            banner='%s',
+            $release_date_sql,
+            $end_date_sql $menu_defaults";
 
 	$result = queryDB($sql, array(
 	        TABLE_PREFIX,
@@ -279,9 +287,7 @@ function add_update_course($course_prop, $isadmin = FALSE) {
 	        $course_prop['rss'],
 	        $course_prop['copyright'],
 	        $course_prop['icon'],
-	        $course_prop['banner'],
-	        $release_date,
-	        $end_date));
+	        $course_prop['banner']));
 	
 	$_SESSION['is_admin'] = true;
 	$new_course_id = $_SESSION['course_id'] = at_insert_id();

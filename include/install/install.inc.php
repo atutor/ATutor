@@ -164,13 +164,17 @@ function install_step_accounts($admin_username, $admin_pwd_hidden, $admin_email,
 
 	$sql = "INSERT INTO %sadmins (login, password, real_name, email, language, privileges, last_login)
 	        VALUES ('%s', '%s', '', '%s', 'en', 1, NOW())";
+	error_log('[ATUTOR-DIAG] install_step_accounts: about to INSERT admins');
 	$result= queryDB($sql, array($tb_prefix, $admin_username, $admin_pwd_hidden, $admin_email));
+	error_log('[ATUTOR-DIAG] install_step_accounts: INSERT admins done');
 
 	$sql = "INSERT INTO %smembers (member_id, login, password, email, website, first_name, ".
 	       "second_name, last_name, dob, gender, address, postal, city, province, country, phone, status,".
 	       "preferences, creation_date, language, inbox_notify, private_email, last_login) ".
-	       "VALUES (NULL,'%s','%s','%s','','%s','','%s','0000-00-00','n', '','','','','', '',%d,'', NOW(),'en', 0, 1, NULL)";
+	       "VALUES (NULL,'%s','%s','%s','','%s','','%s','1900-01-01','n', '','','','','', '',%d,'', NOW(),'en', 0, 1, NOW())";
+	error_log('[ATUTOR-DIAG] install_step_accounts: about to INSERT members');
 	$result = queryDB($sql , array($tb_prefix, $account_username, $account_pwd_hidden, $account_email, $account_fname, $account_lname, $status));
+	error_log('[ATUTOR-DIAG] install_step_accounts: INSERT members done');
 
 	$sql = "INSERT INTO %sconfig (name, value) VALUES ('site_name', '%s')";
 	$result = queryDB($sql, array($tb_prefix, $site_name));
@@ -198,6 +202,7 @@ function install_step_accounts($admin_username, $admin_pwd_hidden, $admin_email,
 	// session associated path @ include/vitals.inc.php
 	$sql = "INSERT INTO %sconfig (name, value) VALUES ('session_path', '%s')";
 	$result = queryDB($sql, array($tb_prefix, $session_path));
+	error_log('[ATUTOR-DIAG] install_step_accounts: all INSERTs done');
 }
 
 /**
@@ -403,6 +408,15 @@ function create_and_switch_db($db_host, $db_port, $db_login, $db_pwd, $tb_prefix
 	global $addslashes;
 	global $errors, $progress, $msg;
 
+	if (trim($db_name) === '') {
+		if ($in_plain_msg) {
+			$errors[] = 'Database name cannot be empty. Please enter a database name.';
+		} else {
+			$msg->addError('DB_NAME_EMPTY');
+		}
+		return false;
+	}
+
 	//$db = at_db_connect($db_host, $db_port, $db_login, $db_pwd);
     if(defined('MYSQLI_ENABLED')){
  	    $db = at_db_connect($db_host, $db_port, $db_login, $db_pwd, '');
@@ -459,7 +473,7 @@ function create_and_switch_db($db_host, $db_port, $db_login, $db_pwd, $tb_prefix
 		/* Check if the database that existed is in UTF-8, if not, ask for retry */
 		at_db_select($db_name, $db);
 		$sql = "SHOW CREATE DATABASE `%s`";
-		$row = queryDButf8($sql, $db_name, true, true, $db);
+		$row = queryDButf8($sql, array($db_name), true, true, $db);
 
 		if (!preg_match('/CHARACTER SET utf8/i', $row['Create Database'])){
 			$sql2 = 'ALTER DATABASE `%s` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci';

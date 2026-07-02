@@ -37,7 +37,7 @@ foreach($rows_groups as $row){
 	$tmp_groups[$row['group_id']] = htmlentities_utf8($row['title']);
 }
 $groups_keys = array_keys($tmp_groups);
-$groups_keys = implode($groups_keys, ',');
+$groups_keys = implode(',', $groups_keys);
 
 if (isset($_POST['cancel'])) {
 	$msg->addFeedback('CANCELLED');
@@ -161,7 +161,7 @@ foreach($rows_group_members as $row){
 	$groups_members[$row['member_id']] = $row['group_id'];
 }
 $groups_members_keys = array_keys($groups_members);
-$groups_members_keys = implode($groups_members_keys, ',');
+$groups_members_keys = implode(',', $groups_members_keys);
 
 $owner = $system_courses[$_SESSION['course_id']]['member_id'];
 

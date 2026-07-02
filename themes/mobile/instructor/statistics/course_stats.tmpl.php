@@ -108,7 +108,7 @@ endif;?>
 		if (($this->num_days == 0) || ($this->empty)) {
 			echo sprintf('<tr><td class="row1" colspan="2">%s</td></tr>', _AT('no_month_data'));
 			echo '</table>';
-		} else if {
+		} else {
 ?>
 	<tr>
 		<td class="row1" valign="top" align="right"><strong><?php echo _AT('total'); ?>:</strong></td>

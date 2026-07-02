@@ -28,9 +28,9 @@ $_config['achecker_url'] = rtrim($_config['achecker_url'], '/') . '/';
 define('AT_ACHECKER_URL', $_config['achecker_url']);
 define('AT_ACHECKER_WEB_SERVICE_ID', $_config['achecker_key']);
 //make decisions
-if ($_POST['make_decision']) 
+if ($_POST['make_decision'])
 {
-	//get list of decisions	
+	//get list of decisions
 	$desc_query = '';
 	if (is_array($_POST['d'])) {
 		foreach ($_POST['d'] as $sequenceID => $decision) {
@@ -45,13 +45,13 @@ if ($_POST['make_decision'])
 	if (@file_get_contents($checker_url) === false) {
 		$msg->addInfo('DECISION_NOT_SAVED');
 	}
-} 
-else if (isset($_POST['reverse'])) 
+}
+else if (isset($_POST['reverse']))
 {
 	$reverse_url = AT_ACHECKER_URL. 'decisions.php?'
 				.'uri='.urlencode($_POST['pg_url']).'&id='.AT_ACHECKER_WEB_SERVICE_ID
 				.'&session='.$_POST['sessionid'].'&output=html&reverse=true&'.key($_POST['reverse']).'=N';
-	
+
 	if (@file_get_contents($reverse_url) === false) {
 		$msg->addInfo('DECISION_NOT_REVERSED');
 	} else {
@@ -62,10 +62,10 @@ else if (isset($_POST['reverse']))
 ?>
 <form action="<?php echo $_SERVER['PHP_SELF']; ?>?popup=1" method="post" name="form">
   <div class="row">
-<?php 					
+<?php
 	echo '    <input type="hidden" name="body_text" value="'.htmlspecialchars(stripslashes($_POST['body_text'])).'" />';
-	echo '    <input type="hidden" name="cid" value="'.$_POST['cid'].'" />';
-	
+	echo '    <input type="hidden" name="cid" value="'.$cid.'" />';
+
 	if (!$cid) {
 		$msg->printInfos('SAVE_CONTENT');
 
@@ -80,7 +80,7 @@ if ($_POST['body_text'] != '') {
 	$_POST['content_path'] = $content_row['content_path'];
 	write_temp_file();
 
-	$pg_url = AT_BASE_HREF.'get_acheck.php/'.$_POST['cid'] . '.html';
+	$pg_url = AT_BASE_HREF.'get_acheck.php/'.$cid . '.html';
 	$checker_url = AT_ACHECKER_URL.'checkacc.php?uri='.urlencode($pg_url).'&id='.AT_ACHECKER_WEB_SERVICE_ID
 					. '&guide=WCAG2-L2&output=html';
 
@@ -92,16 +92,16 @@ if ($_POST['body_text'] != '') {
 		$msg->printInfos('SERVICE_UNAVAILABLE');
 	} else {
 		echo '    <input type="hidden" name="pg_url" value="'.$pg_url.'" />';
-		echo $report;	
+		echo $report;
 
 		echo '    <p>'._AT('access_credit').'</p>';
 	}
 	//delete file
-	@unlink(AT_CONTENT_DIR . $_POST['cid'] . '.html');
+	@unlink(AT_CONTENT_DIR . $cid . '.html');
 
 } else {
 	$msg->printInfos('NO_PAGE_CONTENT');
-} 
+}
 ?>
   </div>
 </form>

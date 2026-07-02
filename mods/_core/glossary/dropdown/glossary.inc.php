@@ -18,12 +18,13 @@ global $savant;
 global $glossary;
 global $strlen, $substr, $strtolower;
 
-ob_start(); 
+ob_start();
 $result = false;
+$rows_content = array();
 if (isset($_GET['cid'])) {
 	$rows_content = $contentManager->getContentPage($_GET['cid']);
 }
-    if(count($rows_content) > 0){
+    if(is_array($rows_content) && count($rows_content) > 0){
         foreach($rows_content as $row){
 
         $matches = find_terms($row['text']);

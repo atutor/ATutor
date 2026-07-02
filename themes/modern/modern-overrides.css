@@ -1,0 +1,906 @@
+/* =====================================================================
+   ATutor "modern" theme — Bootstrap 5 overrides
+   ---------------------------------------------------------------------
+   Loaded LAST (after bootstrap.min.css, the legacy styles.css and
+   forms.css) so it wins the cascade. It:
+     1. Neutralises the Bootstrap `.row` / `.row > *` grid rules that
+        would otherwise clobber ATutor's ~500 legacy `.row` form rows.
+     2. Adds non-colliding custom grid classes (.at-content-grid,
+        .at-card-grid, ...) used by the refactored header/index.
+     3. Maps ATutor's legacy element IDs/classes onto Bootstrap 5
+        design tokens so EVERY sub-template (login, registration,
+        preferences, inbox, admin, instructor tools, ...) gets a
+        cohesive modern look without editing each template.
+
+   Bootstrap CSS variables used: --bs-primary, --bs-body-bg, ...
+   ===================================================================== */
+
+:root {
+  /* Brand: sky blue (primary) + warm orange (accent CTA).
+     Palette adapted from the freelearnerchoice.org design system. */
+  --at-primary:        #0EA5E9;   /* sky-500 */
+  --at-primary-hover:  #0284C7;   /* sky-600 */
+  --at-primary-rgb:    14, 165, 233;
+  --at-primary-light:  #E0F2FE;   /* sky-100 */
+  --at-accent:         #f97316;   /* orange-500 (CTA) */
+  --at-accent-hover:   #ea580c;   /* orange-600 */
+  --at-accent-rgb:     249, 115, 22;
+  --at-accent-light:   #fff7ed;   /* orange-50 */
+  /* Neutrals */
+  --at-dark:           #0C4A6E;   /* sky-900 — deep navy, softer than near-black */
+  --at-dark-2:         #075985;   /* sky-800 */
+  --at-surface:        #ffffff;
+  --at-bg:             #F0F9FF;   /* sky-50 — light, airy */
+  --at-text:           #075985;   /* sky-800 body text */
+  --at-text-head:      #0C4A6E;   /* sky-900 headings */
+  --at-text-muted:     #64748b;   /* slate-500 */
+  --at-border:         #e2e8f0;   /* slate-200 */
+  --at-radius:         .5rem;     /* 8px */
+  --at-radius-lg:      .875rem;   /* 14px */
+  --at-shadow-sm:      0 1px 2px rgba(30,41,59,.06), 0 1px 3px rgba(30,41,59,.04);
+  --at-shadow:         0 4px 12px rgba(30,41,59,.08);
+  --at-shadow-md:      0 8px 24px rgba(30,41,59,.10);
+  --at-font:           'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+                       "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --bs-primary:        var(--at-primary);
+  --bs-primary-rgb:    var(--at-primary-rgb);
+  --bs-link-color-rgb: var(--at-primary-rgb);
+  --bs-link-hover-color-rgb: 2, 132, 199;
+  --bs-body-bg:        var(--at-bg);
+  --bs-body-color:     var(--at-text);
+  --bs-border-color:   var(--at-border);
+  --bs-border-radius: var(--at-radius);
+  --bs-border-radius-sm: var(--at-radius);
+}
+
+/* ---- Base typography ---- */
+body.at-body {
+  background-color: var(--at-bg);
+  color: var(--at-text);
+  font-family: var(--at-font);
+  font-size: .9rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a:link, a:visited { color: var(--at-primary); text-decoration: none; transition: color .2s; }
+a:hover, a:focus  { color: var(--at-primary-hover); text-decoration: underline; }
+h1, h2, h3, h4, h5, h6 { color: var(--at-text-head); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.35rem; }
+h2.page-title, .at-page-title {
+  border-bottom: 2px solid var(--at-border);
+  padding-bottom: .5rem; margin-bottom: 1rem;
+}
+hr { border: 0; border-top: 1px solid var(--at-border); margin: 1.25rem 0; }
+code, pre { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+code { background: #f1f5f9; padding: .1rem .3rem; border-radius: .3rem; font-size: .85em; }
+pre { background: #f8fafc; border: 1px solid var(--at-border); border-radius: var(--at-radius); padding: .75rem; overflow:auto; }
+blockquote { border-left: 3px solid var(--at-primary); margin: .5rem 0; padding: .25rem 1rem; color: var(--at-text-muted); }
+
+/* =====================================================================
+   1. NEUTRALISE Bootstrap's .row collision
+   ATutor uses class="row" for ~500 form rows (block layout). Bootstrap
+   turns .row into a flex grid and adds gutter padding to .row > *.
+   Reset both so legacy forms keep their block layout. The refactored
+   header/index use .at-* grid classes instead of Bootstrap .row/.col.
+   ===================================================================== */
+.row {
+  display: block !important;
+  flex-wrap: initial !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  --bs-gutter-x: 0 !important;
+}
+.row > * {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  flex: initial !important;
+  margin-left: 0 !important;
+}
+
+/* =====================================================================
+   2. Custom (non-colliding) grids used by the refactored templates
+   ===================================================================== */
+.at-content-grid { display: flex; flex-wrap: wrap; align-items: flex-start; width: 100%; }
+.at-side-col  { flex: 0 0 auto; width: 100%; max-width: 220px; }
+.at-main-col  { flex: 1 1 0%; min-width: 0; }
+.at-main-col-full { flex: 0 0 100%; width: 100%; }
+@media (min-width: 992px){
+  .at-side-col { width: 200px; }
+  .at-content-grid.has-sidemenu .at-side-col { width: 200px; }
+}
+.at-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+.at-card-item { display: flex; }
+
+/* ---- Accessibility skip links ---- */
+.at-bypass-links { position: absolute; left: -9999px; top: 0; z-index: 2000; }
+.at-bypass-link {
+  position: absolute; left: 1rem; top: .5rem;
+  display: inline-block; padding: .5rem .75rem;
+  background: var(--at-dark); color: #fff !important;
+  border-radius: var(--at-radius); z-index: 2000;
+}
+.at-bypass-links:focus-within { left: 0; }
+
+/* ---- Top utility bar ---- */
+#top-bar.at-topbar {
+  background: var(--at-dark); color: #cbd5e1;
+  border-bottom: 1px solid rgba(255,255,255,.06); padding: .35rem 0;
+}
+#top-bar .site-name { color: #e2e8f0; font-weight: 500; font-size: .85rem; }
+#top-bar a.at-toplink { color: #cbd5e1; font-size: .85rem; }
+#top-bar a.at-toplink:hover { color: #fff; text-decoration: none; }
+#top-bar .badge { font-size: .65rem; vertical-align: middle; }
+#top-bar #jumpmenu.form-select {
+  width: auto; max-width: 14rem; padding: .2rem 2rem .2rem .5rem;
+  background-color: var(--at-dark-2); color: #e2e8f0; border-color: var(--at-dark);
+}
+#top-bar #jumpmenu.form-select option { color: #1e293b; background: #fff; }
+
+/* ---- Page wrapper / header band ---- */
+.page_wrapper { background: transparent; box-shadow: none; border-radius: 0; padding: 0; margin: 0 auto 1rem; max-width: 1400px; }
+#header.at-header {
+  background: linear-gradient(135deg, var(--at-dark) 0%, var(--at-dark-2) 60%, var(--at-primary) 100%);
+  color: #fff; padding: 1rem 1.25rem; margin-bottom: 0; border-radius: 0;
+}
+#header h1, #header h2, #section-title, #site-name-lrg { color: #fff; font-weight: 600; text-shadow: 0 1px 1px rgba(0,0,0,.15); }
+#header a, .at-enroll-link { color: #e0f2fe; }
+#header a:hover, .at-enroll-link:hover { color: #fff; }
+.at-course-title { gap: .75rem; }
+#course_title_container img { max-height: 42px; }
+
+/* ---- Main navigation ---- */
+#lrg_topnav.at-mainnav { background: #fff; border-bottom: 2px solid var(--at-border); box-shadow: var(--at-shadow-sm); }
+ul#topnavlist.at-mainnav-list { display: flex; flex-wrap: wrap; margin: 0; padding: 0 .25rem; list-style: none; border-bottom: 0 !important; }
+ul#topnavlist li { margin: 0; background: transparent !important; padding: 0 !important; }
+ul#topnavlist li a {
+  display: block; background-color: transparent !important; color: var(--at-text) !important;
+  border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0;
+  padding: .7rem 1.1rem !important; font-weight: 500;
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+ul#topnavlist li a:hover, ul#topnavlist li a:focus {
+  background-color: rgba(var(--at-primary-rgb), .08) !important; color: var(--at-primary) !important;
+  text-decoration: none; border-bottom-color: rgba(var(--at-primary-rgb), .4) !important;
+}
+ul#topnavlist li a.active, ul#topnavlist li a[aria-current="page"] {
+  background-color: transparent !important; color: var(--at-primary) !important;
+  border-bottom-color: var(--at-primary) !important;
+}
+
+/* ---- Logout / user bar ---- */
+.logoutbar.at-logoutbar { background: #fff; border-bottom: 1px solid var(--at-border); padding: .35rem 1rem; font-size: .85rem; }
+.logoutbar a { color: var(--at-text-muted); }
+.logoutbar a:hover { color: var(--at-primary); text-decoration: none; }
+.at-user-name { color: var(--at-text); }
+.at-logout-link { color: var(--at-primary) !important; }
+
+/* ---- Breadcrumbs ---- */
+.crumbcontainer.at-crumbcontainer { padding: .5rem 0; }
+#breadcrumbs.at-breadcrumbs { color: var(--at-text-muted); font-size: .8rem; }
+#breadcrumbs .breadcrumb { background: transparent; padding: 0; margin: 0; }
+#breadcrumbs .breadcrumb-item a { color: var(--at-primary); }
+#breadcrumbs .breadcrumb-item.active { color: var(--at-text); }
+#breadcrumbs .breadcrumb-item + .breadcrumb-item::before { content: "/"; }
+
+/* ---- Content layout ---- */
+#contentwrapper.at-contentwrapper {
+  background: transparent;
+  padding: 0 .5rem;
+  margin-top: .25rem;
+  float: none !important;
+  overflow: visible;
+}
+#contentcolumn.at-contentcolumn { padding: .5rem 1rem 1.5rem; background: transparent !important; }
+
+/* Left side menu */
+#lrg_content.at-lrg-content { overflow: hidden; }
+#leftcolumn.at-leftcolumn {
+  padding-top: .5rem;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#side-menu.at-side-menu {
+  background: var(--at-surface) !important; border: 1px solid var(--at-border) !important;
+  border-radius: var(--at-radius-lg) !important; padding: .75rem !important;
+  box-shadow: var(--at-shadow-sm);
+}
+#side-menu ul { list-style: none; padding-left: 0; margin: 0; }
+#side-menu li { margin: 0; }
+#side-menu a { display: block; padding: .35rem .5rem; border-radius: var(--at-radius); color: var(--at-text); font-size: .85rem; }
+#side-menu a:hover { background: rgba(var(--at-primary-rgb), .08); color: var(--at-primary); text-decoration: none; }
+#side-menu a.active { background: var(--at-primary); color: #fff; }
+
+/* ---- Page title / messages ---- */
+#message .feedback, #message .error, #message .warning, #message .info {
+  border-radius: var(--at-radius); padding: .75rem 1rem; margin-bottom: 1rem;
+  box-shadow: var(--at-shadow-sm); border: 1px solid transparent;
+}
+
+/* ---- Sub navigation ---- */
+#lrg_subnav.at-subnav { background: #fff; border: 1px solid var(--at-border); border-radius: var(--at-radius-lg); padding: .5rem; margin-bottom: 1rem; box-shadow: var(--at-shadow-sm); }
+ul#subnavlist.at-subnavlist, ul#subnavlist_i.at-subnavlist-i { list-style: none; padding: 0; margin: 0; gap: .25rem; }
+#subnavlist li { background: transparent !important; }
+#subnavlist li.active, #subnavlist_i li.active { background: var(--at-primary) !important; color: #fff !important; border-radius: var(--at-radius); padding: .35rem .75rem; }
+#subnavlist li a, #subnavlist_i li a { display: inline-block; color: var(--at-text) !important; padding: .35rem .75rem; border-radius: var(--at-radius); transition: background-color .15s, color .15s; }
+#subnavlist li a:hover, #subnavlist_i li a:hover { background: rgba(var(--at-primary-rgb), .1); color: var(--at-primary) !important; text-decoration: none; }
+
+/* ---- Guide box ---- */
+#guide_box.at-guide-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: var(--at-radius); padding: .5rem .85rem; margin-bottom: 1rem; }
+#guide_box a { color: #1d4ed8; }
+
+.sequence-links { background: transparent; padding: .25rem 0; }
+
+/* =====================================================================
+   3. FORMS — modern cards & controls (applies to every sub-template)
+   .input-form is ATutor's main form container; render as a clean card.
+   ===================================================================== */
+div.input-form,
+.input-form {
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius-lg);
+  box-shadow: var(--at-shadow-sm);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+.input-form .column { margin-top: 0; }
+.input-form p { color: var(--at-text-muted); font-size: .875rem; margin: .25rem 0 .75rem; }
+
+/* Grouped form sections */
+fieldset.group_form {
+  border: 1px solid var(--at-border) !important;
+  border-radius: var(--at-radius) !important;
+  padding: .75rem 1rem 1rem !important;
+  margin: 0 0 1rem !important;
+  background: #fff;
+}
+fieldset.group_form.collapsed { /* leave collapsed behaviour to legacy JS */ }
+legend.group_form {
+  width: auto; padding: .15rem .6rem; margin: 0 0 .5rem;
+  font-size: 1rem; font-weight: 600; color: var(--at-primary);
+  border: 0; background: #eff6ff; border-radius: var(--at-radius);
+}
+
+/* Form rows inside input-form: ensure block, tidy spacing */
+.input-form div.row { display: block; padding: .35rem 0; border-bottom: 0; }
+.input-form div.row h3 { margin: .25rem 0; font-size: 1.05rem; }
+.input-form .row_alternatives { padding: .25rem 0; }
+
+/* Labels & required markers */
+label { font-weight: 500; color: var(--at-text); }
+.required { color: var(--at-primary); font-weight: 600; }
+.required::before { content: "* "; color: #ef4444; }
+
+/* Inputs / selects / textareas — modern controls */
+input[type="text"], input[type="password"], input[type="email"], input[type="search"],
+input[type="number"], input[type="url"], input[type="tel"], input[type="date"],
+input[type="datetime"], input[type="datetime-local"], input[type="time"],
+textarea, select:not(.form-select):not(.form-select-sm) {
+  border: 1px solid var(--at-border); border-radius: var(--at-radius);
+  padding: .42rem .65rem; font-size: .9rem; line-height: 1.5;
+  background-color: #fff; color: var(--at-text);
+  transition: border-color .15s, box-shadow .15s;
+}
+input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus,
+textarea:focus, select:focus, .formfield:focus {
+  border-color: var(--at-primary);
+  box-shadow: 0 0 0 .2rem rgba(var(--at-primary-rgb), .15);
+  outline: none;
+}
+input.formfield, .formfield { border: 1px solid var(--at-border); border-radius: var(--at-radius); padding: .42rem .65rem; }
+textarea { min-height: 6rem; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { width: 1rem; height: 1rem; vertical-align: middle; margin-right: .35rem; }
+
+/* Buttons — modern, Bootstrap-aligned */
+.button, input[type="submit"], input[type="button"], button {
+  background-color: var(--at-primary) !important; color: #fff !important;
+  border: 1px solid var(--at-primary) !important; border-radius: var(--at-radius);
+  padding: .4rem 1.1rem; font-weight: 500; font-size: .85rem; line-height: 1.5;
+  cursor: pointer; box-shadow: var(--at-shadow-sm);
+  transition: background-color .15s, box-shadow .15s, transform .05s;
+}
+.button:hover, input[type="submit"]:hover, input[type="button"]:hover, button:hover {
+  background-color: var(--at-primary-hover) !important; border-color: var(--at-primary-hover) !important;
+  box-shadow: var(--at-shadow); transform: translateY(-1px);
+}
+.button:active, input[type="submit"]:active, input[type="button"]:active { transform: translateY(0); }
+.button.cancel, input[type="submit"].cancel, input[type="button"].cancel, .button.secondary {
+  background-color: #fff !important; color: var(--at-text) !important;
+  border: 1px solid var(--at-border) !important; box-shadow: none;
+}
+.button.cancel:hover, .button.secondary:hover { background-color: var(--at-bg) !important; }
+
+/* Warm-orange CTA — used on key primary actions (login, create account,
+   password reset) to match the reference site's primary action colour.
+   Add the `at-cta` class to any submit/button that should be the orange CTA. */
+.at-cta,
+input[type="submit"].at-cta,
+input[type="button"].at-cta,
+button.at-cta,
+.button.at-cta {
+  background-color: var(--at-accent) !important;
+  border-color: var(--at-accent) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(var(--at-accent-rgb), .35) !important;
+}
+.at-cta:hover,
+input[type="submit"].at-cta:hover,
+input[type="button"].at-cta:hover,
+button.at-cta:hover,
+.button.at-cta:hover {
+  background-color: var(--at-accent-hover) !important;
+  border-color: var(--at-accent-hover) !important;
+  box-shadow: 0 8px 22px rgba(var(--at-accent-rgb), .4) !important;
+  transform: translateY(-2px);
+}
+.at-cta:active,
+input[type="submit"].at-cta:active,
+.button.at-cta:active { transform: translateY(0) scale(.98); }
+
+/* Button groups */
+div.buttons, .buttons { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 0; margin: 0; }
+div.buttons input, .buttons input { margin: 0; }
+
+/* ---- Content boxes / section headings ---- */
+.contentbox, .headingbox {
+  background: var(--at-surface); border: 1px solid var(--at-border);
+  border-radius: var(--at-radius); padding: .75rem 1rem;
+}
+.headingbox { background: #f1f5f9; font-weight: 600; border-color: #cbd5e1; }
+div.headingbox, h3.headingbox, a.headingbox { color: var(--at-text); }
+.contentbox-a, .contentbox-b { border: 1px solid var(--at-border); border-radius: var(--at-radius); padding: .75rem; }
+
+/* Generic boxes */
+.box { background: var(--at-surface); border: 1px solid var(--at-border); border-radius: var(--at-radius); padding: .5rem .75rem; }
+.contentrow { display: block; padding: .35rem 0; }
+.left_row { padding: .25rem 0; }
+.top_right { float: right; }
+.static { color: var(--at-text-muted); }
+
+/* =====================================================================
+   4. TABLES — modern data tables (instructor/admin/inbox etc.)
+   ===================================================================== */
+table.data {
+  width: 100%; border-collapse: separate !important; border-spacing: 0;
+  border: 1px solid var(--at-border); border-radius: var(--at-radius-lg);
+  overflow: hidden; box-shadow: var(--at-shadow-sm); background: #fff;
+}
+table.data th { background-color: #f1f5f9; color: var(--at-text); font-weight: 600; border-bottom: 2px solid var(--at-border); padding: .6rem .75rem; text-align: left; }
+table.data td { padding: .55rem .75rem; border-bottom: 1px solid var(--at-border); color: var(--at-text); }
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover { background-color: #f8fafc; }
+table th, table td { border-color: var(--at-border); }
+table { border-collapse: collapse; }
+
+/* Sortable column headers */
+.sort a, .sort { color: var(--at-primary); font-weight: 600; }
+
+/* hidecol helpers */
+.hidecol700, .hidecol480 { /* left to legacy responsive rules */ }
+
+/* =====================================================================
+   5. PAGINATION (legacy .paginator -> modern look)
+   ===================================================================== */
+div.paginator, .paginator { margin: 1rem 0; }
+.paginator ul, .paginator li { list-style: none; }
+.paginator ul { display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0; }
+.paginator li a, .paginator li span {
+  display: inline-block; padding: .35rem .65rem; border-radius: var(--at-radius);
+  border: 1px solid var(--at-border); background: #fff; color: var(--at-text);
+  font-size: .85rem; text-decoration: none;
+}
+.paginator li a:hover { background: rgba(var(--at-primary-rgb), .1); color: var(--at-primary); border-color: var(--at-primary); }
+.paginator li.active span, .paginator li.active a {
+  background: var(--at-primary); color: #fff; border-color: var(--at-primary);
+}
+
+/* =====================================================================
+   6. HOME PAGE (index.tmpl.php)
+   ===================================================================== */
+.at-details-view .row > .home_box, .at-card-grid > .home_box { display: flex; }
+.home_box { margin-bottom: 0; }
+.at-home-links { list-style: none; padding: 0; margin: 0; }
+.at-home-links .at-home-icon-item a {
+  display: inline-flex; flex-direction: column; align-items: center; gap: .35rem;
+  padding: .6rem; border: 1px solid var(--at-border); border-radius: var(--at-radius);
+  background: #fff; color: var(--at-text); font-size: .8rem; text-align: center; min-width: 84px;
+}
+.at-home-links .at-home-icon-item a:hover { border-color: var(--at-primary); color: var(--at-primary); box-shadow: var(--at-shadow-sm); text-decoration: none; }
+.at-home-links .at-home-icon-item img { max-width: 40px; }
+
+.outside_box.card { border: 1px solid var(--at-border); border-radius: var(--at-radius-lg); }
+.home-title a { color: var(--at-text); }
+.home-title a:hover { color: var(--at-primary); text-decoration: none; }
+.buttonbox { z-index: 2; }
+.buttonbox input { opacity: .55; border-radius: var(--at-radius); }
+.buttonbox input:hover { opacity: 1; }
+.details-text, .details_text { font-size: .85rem; color: var(--at-text-muted); }
+.details-text img, .inside_box img { vertical-align: middle; }
+
+.news.card { border: 1px solid var(--at-border); }
+.news .card-title { color: var(--at-text); }
+.news .date { color: var(--at-text-muted); }
+
+/* ---- Footer ---- */
+#footer.at-footer { background: var(--at-dark-2); color: #94a3b8; margin-top: 2rem; border-top: 3px solid var(--at-primary); }
+#footer a { color: #93c5fd; }
+#footer a:hover { color: #fff; }
+#footer .logo img { max-height: 44px; }
+#footer-right { font-size: .8rem; }
+
+/* ---- Sticky nav polish ---- */
+.scroll-to-fixed-fixed #lrg_topnav.at-mainnav { background: rgba(255,255,255,.96); backdrop-filter: blur(8px); box-shadow: var(--at-shadow); }
+
+/* ---- Dropdown safety (legacy .dropdown vs Bootstrap .dropdown) ---- */
+/* Legacy ATutor dropdown menus must not inherit Bootstrap positioning. */
+.dropdown:not(.btn-group):not([data-bs-toggle]) { position: static; }
+
+/* =====================================================================
+   7. MISC LEGACY WIDGETS
+   ===================================================================== */
+/* Detail/icon view toggle on home */
+.detail_switch a { display: inline-block; padding: .3rem .5rem; border-radius: var(--at-radius); background: #fff; border: 1px solid var(--at-border); }
+.detail_switch a:hover { background: var(--at-bg); }
+
+/* Question stats bars (tests/quizzes) */
+.qstat_bar-bar { border-radius: var(--at-radius); overflow: hidden; }
+.qstat_bar-fill { border-radius: var(--at-radius); }
+
+/* Social / profile / photos — keep legacy layout, just soften borders */
+.social-wrapper, .profile_container, .album_panel, .photo_frame, .edit_photo_box,
+.contact_mini, .gadget_wrapper, .pa_tool_link, .pa_tool_image {
+  border-color: var(--at-border); border-radius: var(--at-radius);
+}
+
+/* Tabs / accordion used in some tools: neutralise Bootstrap .nav conflicts
+   by leaving legacy tab styling in place where classes overlap. */
+.tabbed-menu, .tabs { border-bottom: 1px solid var(--at-border); }
+
+/* Image buttons keep their size */
+.img1616, .img2222, .imggoback, .shortcut_icon { vertical-align: middle; }
+
+/* ---- Responsive ---- */
+@media (max-width: 991.98px) {
+  .at-side-col, .at-main-col, .at-main-col-full { flex: 0 0 100%; width: 100%; max-width: 100%; }
+  #side-menu.at-side-menu { margin-bottom: 1rem; }
+  ul#topnavlist.at-mainnav-list { overflow-x: auto; flex-wrap: nowrap; }
+  ul#topnavlist li a { white-space: nowrap; padding: .6rem .85rem !important; }
+  .at-card-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .at-card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- RTL handled by rtl.css ---- */
+
+/* =====================================================================
+   8. LOGIN PAGE (login.tmpl.php)
+   ===================================================================== */
+.at-login-wrap { margin: 1.5rem auto 2.5rem; }
+
+/* Two-card layout: side-by-side on md+, stacked on small screens. */
+.at-login-grid {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .at-login-grid { grid-template-columns: 1.15fr .85fr; align-items: stretch; }
+}
+
+.at-login-card {
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius-lg);
+  overflow: hidden;
+  background: var(--at-surface);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.at-login-card:hover { box-shadow: var(--at-shadow-md); transform: translateY(-1px); }
+
+/* Card headers with a soft gradient + icon chip. */
+.at-login-card-header {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .9rem 1.1rem;
+  border-bottom: 0;
+}
+.at-login-card-header--primary {
+  background: linear-gradient(135deg, var(--at-primary) 0%, var(--at-primary-hover) 100%);
+  color: #fff;
+}
+.at-login-card-header--secondary {
+  background: linear-gradient(135deg, var(--at-accent-light) 0%, #ffedd5 100%);
+  color: var(--at-text-head);
+  border-bottom: 1px solid var(--at-border);
+}
+.at-login-card-header--primary .card-title,
+.at-login-card-header--primary h2 { color: #fff; }
+
+.at-login-card-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  font-size: 1.05rem;
+}
+.at-login-card-header--secondary .at-login-card-icon {
+  background: rgba(var(--at-accent-rgb), .14);
+  color: var(--at-accent-hover);
+}
+
+.at-login-card .card-body { padding: 1.25rem 1.35rem; }
+
+/* The intro paragraph under each header. */
+.at-login-intro { line-height: 1.45; }
+
+/* Input group icon chips. */
+.at-input-icon {
+  background: #f8fafc;
+  color: var(--at-text-muted);
+  border-right: 0;
+}
+.at-login-card .input-group .form-control:focus,
+.at-login-card .input-group .formfield:focus {
+  border-color: var(--at-primary);
+  box-shadow: 0 0 0 .2rem rgba(var(--at-primary-rgb), .15);
+  z-index: 2;
+}
+.at-login-card .input-group .form-control:focus + .at-pass-toggle,
+.at-login-card .input-group .form-control:focus ~ .at-pass-toggle {
+  border-color: var(--at-primary);
+}
+.at-pass-toggle { border-left: 0; }
+.at-pass-toggle:hover { background: #f1f5f9; }
+
+/* Primary action buttons. */
+.at-btn-login {
+  padding: .55rem 1rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow: var(--at-shadow-sm);
+}
+.at-btn-login:hover { box-shadow: var(--at-shadow); transform: translateY(-1px); }
+.at-btn-register {
+  padding: .55rem 1rem;
+  font-weight: 600;
+  border-width: 2px;
+}
+.at-btn-register:hover { background: var(--at-primary); color: #fff; }
+
+/* Forgot-password link sits inline with the password label. */
+.at-forgot-link { color: var(--at-primary); }
+.at-forgot-link:hover { color: var(--at-primary-hover); text-decoration: none; }
+
+.at-login-footnote { opacity: .85; }
+
+/* Inside a login card the group_form fieldset is just a logical group,
+   not a collapsible section — drop its inner border/padding so it
+   doesn't render as a nested box. */
+.at-login-card fieldset.group_form {
+  border: 0 !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; border-radius: 0 !important;
+}
+.at-login-card legend.group_form { display: none; }
+
+/* =====================================================================
+   8b. LOGIN PAGE
+   The login page uses the global sky/orange palette. The Login button
+   is promoted to the warm orange CTA via the `at-cta` class (see the
+   buttons section above) — no page-scoped overrides needed here.
+   Register stays a sky outline (Bootstrap .btn-outline-primary) and
+   the forgot-password link is sky (section 8 .at-forgot-link).
+   ===================================================================== */
+
+/* =====================================================================
+   8c. REGISTRATION PAGE
+   A single wide card with an orange "new user" header (reuses the login
+   card chrome via .at-login-card / --secondary), grouped form sections,
+   and a 2-column field grid that stacks on small screens. Bootstrap's
+   .row/.col are neutralised in this theme, so the grid is a custom CSS
+   grid. All colors come from the tokens above — no new palette values.
+   ===================================================================== */
+.at-register-wrap { margin: 1.5rem auto 2.5rem; max-width: 760px; }
+
+/* Two-column field grid (stacks to one column under 640px). */
+.at-register-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+@media (min-width: 640px) {
+  .at-register-grid { grid-template-columns: 1fr 1fr; }
+}
+.at-register-grid > .at-register-span-2 { grid-column: 1 / -1; }
+.at-register-grid > div { margin-bottom: .75rem; }
+
+/* Inside the registration card the group_form fieldsets ARE visible
+   grouped sections (unlike the login card, which hides them). These
+   selectors carry one extra class so they outrank the login-card rule. */
+.at-register-card.at-login-card fieldset.group_form {
+  border: 1px solid var(--at-border) !important;
+  border-radius: var(--at-radius) !important;
+  padding: 1rem 1.1rem 1.1rem !important;
+  margin: 0 0 1.1rem !important;
+  background: #fff !important;
+}
+.at-register-card.at-login-card legend.group_form {
+  display: inline-block !important;
+  font-size: .95rem; font-weight: 600; color: var(--at-text-head);
+  background: var(--at-accent-light) !important;
+  border: 0 !important; border-radius: var(--at-radius);
+  padding: .2rem .7rem; margin: 0 0 .75rem;
+}
+.at-register-card .card-body { padding: 1.25rem 1.35rem; }
+
+/* Required-field hint line. */
+.at-register-required-hint {
+  font-size: .8rem; color: var(--at-text-muted);
+  margin: 0 0 .9rem;
+}
+
+/* Helper/hint text under a field (login name / password rules). */
+.at-register-help {
+  font-size: .78rem; color: var(--at-text-muted);
+  line-height: 1.4; margin: .25rem 0 0;
+}
+
+/* CAPTCHA block. */
+.at-register-captcha {
+  background: #f8fafc;
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius);
+  padding: .85rem .9rem;
+}
+.at-register-captcha img#simage {
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-border);
+  background: #fff;
+}
+.at-register-captcha-tools { margin-top: .4rem; }
+.at-register-captcha-tools a {
+  display: inline-flex; align-items: center; gap: .25rem;
+  color: var(--at-text-muted); font-size: .8rem; margin-right: .85rem;
+}
+.at-register-captcha-tools a:hover {
+  color: var(--at-primary); text-decoration: none;
+}
+
+/* Inline checkbox row (keep email private). */
+.at-register-check {
+  display: flex; align-items: center; gap: .4rem; margin-top: .45rem;
+}
+.at-register-check input[type="checkbox"] { width: 1rem; height: 1rem; margin: 0; }
+.at-register-check label { font-size: .85rem; color: var(--at-text-muted); margin: 0; }
+
+/* Date-of-birth inline fields. */
+.at-register-dob {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+}
+.at-register-dob label { font-size: .8rem; color: var(--at-text-muted); margin: 0; }
+.at-register-dob input { width: auto; }
+
+/* Radio group (gender / account status). */
+.at-register-radios {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.at-register-radios label { font-size: .85rem; color: var(--at-text); margin: 0; }
+
+/* Action buttons row. */
+.at-register-actions {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end;
+  margin-top: .35rem;
+}
+.at-register-actions input[type="submit"] { min-width: 7rem; }
+
+/* "Already registered?" returning-user toggle link. */
+.at-register-returning {
+  display: flex; justify-content: flex-end; margin-bottom .75rem;
+}
+.at-register-returning a {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-weight: 600; color: var(--at-primary);
+}
+.at-register-returning a:hover { color: var(--at-primary-hover); text-decoration: none; }
+
+/* =====================================================================
+   9. CONTENT EDITOR (add_content / edit_content)
+   ===================================================================== */
+
+/* --- Tabs: modern pill bar (table.etabbed-table is legacy markup) --- */
+table.etabbed-table {
+  display: flex;
+  width: 100%;
+  border: 0;
+  margin-bottom: .75rem;
+}
+table.etabbed-table tbody,
+table.etabbed-table tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  width: 100%;
+}
+table.etabbed-table td {
+  display: inline-flex;
+  align-items: center;
+  border: 0 !important;
+  padding: 0 !important;
+}
+table.etabbed-table td.tab-spacer { display: none; }
+
+.editor_tab,
+.editor_tab_selected {
+  border-radius: var(--at-radius) !important;
+  padding: .4rem .9rem !important;
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, color .15s, box-shadow .15s;
+  height: auto !important;
+  margin: 0 !important;
+}
+.editor_tab {
+  background: #fff;
+  border: 1px solid var(--at-border) !important;
+  color: var(--at-text) !important;
+}
+.editor_tab:hover,
+.editor_tab:focus {
+  background: rgba(var(--at-primary-rgb),.08);
+  border-color: var(--at-primary) !important;
+  color: var(--at-primary) !important;
+}
+.editor_tab input[type="submit"].editor_buttontab {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  padding: 0 !important;
+  height: auto !important;
+  font-weight: inherit;
+}
+.editor_tab_selected {
+  background: var(--at-primary) !important;
+  color: #fff !important;
+  border: 1px solid var(--at-primary) !important;
+  box-shadow: var(--at-shadow-sm);
+}
+
+/* --- Action bar (saved / unsaved) --- */
+.editor_wrapper .saved,
+.editor_wrapper .unsaved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .85rem;
+  margin-bottom: .75rem;
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-border);
+  background: #f8fafc;
+}
+.editor_wrapper .unsaved {
+  background: #fff7ed;
+  border-color: #fdba74;
+}
+.editor_wrapper .unsaved span { color: #c2410c !important; font-weight: 600; }
+.editor_wrapper .saved input[type="submit"],
+.editor_wrapper .unsaved input[type="submit"] {
+  margin: 0;
+}
+
+/* --- Toolbar --- */
+ul#content-tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .5rem 0;
+  margin: 0 0 .75rem;
+}
+ul#content-tool-links li {
+  float: none;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  padding: .45rem .55rem;
+  min-width: 4rem;
+  min-height: 4rem;
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-border);
+  background: #fff;
+  font-size: .7rem;
+  color: var(--at-text);
+  transition: border-color .15s, box-shadow .15s, transform .05s;
+  cursor: pointer;
+}
+ul#content-tool-links li:hover {
+  border-color: var(--at-primary);
+  box-shadow: var(--at-shadow-sm);
+  transform: translateY(-1px);
+}
+ul#content-tool-links img {
+  display: block;
+  padding: 0;
+  height: 24px;
+  width: 24px;
+}
+
+/* --- Meta row (title + formatting) --- */
+.at-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: .75rem;
+}
+.at-editor-meta .at-editor-title { flex: 1 1 300px; min-width: 0; }
+.at-editor-meta .at-editor-title input[type="text"] { width: 100%; }
+.at-editor-meta .at-editor-format {
+  flex: 1 1 280px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  align-items: center;
+}
+.at-editor-meta .at-editor-format label { font-size: .85rem; margin: 0; }
+
+/* --- Section cards (head, paste) --- */
+.at-editor-section {
+  background: #fff;
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius);
+  padding: .75rem 1rem;
+  margin-bottom: .75rem;
+}
+.at-editor-section label { font-weight: 600; color: var(--at-text-head); }
+.at-editor-section textarea { width: 100%; margin-top: .35rem; }
+
+/* --- Body textarea when not TinyMCE --- */
+#body_text {
+  width: 100%;
+  min-height: 18rem;
+  font-family: var(--at-font);
+  font-size: .9rem;
+  line-height: 1.6;
+  padding: .75rem;
+  border: 1px solid var(--at-border);
+  border-radius: var(--at-radius);
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+#body_text:focus {
+  border-color: var(--at-primary);
+  box-shadow: 0 0 0 .2rem rgba(var(--at-primary-rgb),.15);
+  outline: none;
+}
+
+/* Weblink input */
+#weblinkSpan input {
+  width: 100%;
+  padding: .5rem .65rem;
+}
+
+/* Paste section */
+#paste.at-editor-section input[type="file"] {
+  border: 1px dashed var(--at-border);
+  border-radius: var(--at-radius);
+  padding: .35rem .5rem;
+  background: #f8fafc;
+}
+
+/* TinyMCE container polish */
+.mce-tinymce {
+  border-radius: var(--at-radius) !important;
+  overflow: hidden;
+  border-color: var(--at-border) !important;
+}
+.mce-panel {
+  border-color: var(--at-border) !important;
+}

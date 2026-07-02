@@ -58,8 +58,8 @@ if (!isset($_GET['cid']) && !isset($_POST['cid'])) {
 } else {
 	$this->_pages['mods/_core/editor/edit_content_folder.php']['title_var'] = 'edit_content_folder';
 }
-if($_SESSION['is_admin'] > 0 || authenticate(AT_PRIV_CONTENT, TRUE)){	
-    $cid = intval($_GET['cid']);
+if((isset($_SESSION['is_admin']) && $_SESSION['is_admin'] > 0) || authenticate(AT_PRIV_CONTENT, TRUE)){
+    $cid = intval($_GET['cid'] ?? 0);
     $_pages_i['mods/_core/editor/edit_content.php']['title_var'] = 'edit_content';
     $_pages_i['mods/_core/editor/edit_content.php']['other_parent']   = 'content.php';
 	$_pages_i['mods/_core/editor/add_content.php']['title_var'] = 'add_content';

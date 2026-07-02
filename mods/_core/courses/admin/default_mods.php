@@ -95,7 +95,7 @@ if (isset($_POST['up'])) {
 }
 
 if (isset($_POST['submit'])) {
-	if (isset($_POST['main'])) {
+	if (isset($_POST['main']) && is_array($_POST['main'])) {
 		$_POST['main'] = array_unique($_POST['main']);
 		$_POST['main'] = array_filter($_POST['main']); // remove empties
 		$main_defaults = implode('|', $_POST['main']);
@@ -104,7 +104,7 @@ if (isset($_POST['submit'])) {
 		$main_defaults = '';
 	}
 
-	if (isset($_POST['home'])) {
+	if (isset($_POST['home']) && is_array($_POST['home'])) {
 		$_POST['home'] = array_unique($_POST['home']);
 		$_POST['home'] = array_filter($_POST['home']); // remove empties
 		$home_defaults = implode('|', $_POST['home']);

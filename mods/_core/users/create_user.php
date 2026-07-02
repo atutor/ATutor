@@ -192,7 +192,7 @@ if (isset($_POST['submit'])) {
 		        '$_config[default_language]',
 		        $_config[pref_inbox_notify],
 		        $_POST[private_email],
-		        NULL)";
+		        '0000-00-00 00:00:00')";
 
 		$result = queryDB($sql, array(TABLE_PREFIX));
 		$m_id	= at_insert_id();

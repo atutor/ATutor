@@ -14,24 +14,29 @@ if (!defined('AT_INSTALLER_INCLUDE_PATH') || !defined('AT_INCLUDE_PATH')) { exit
 
 include(AT_INCLUDE_PATH . 'install/install.inc.php');
 
-if(isset($_POST['submit']) && ($_POST['action'] == 'process')) {
+if(isset($_POST['submit']) && isset($_POST['action']) && ($_POST['action'] == 'process')) {
+    error_log('[ATUTOR-DIAG] step3: entering POST processing');
 
     //$db = at_db_connect($_POST['step2']['db_host'],$_POST['step2']['db_port'],$_POST['step2']['db_login'],$_POST['step2']['db_password']);
     //at_db_select($_POST['step2']['db_name'], $db);
+    error_log('[ATUTOR-DIAG] step3: about to connect DB');
     if(defined('MYSQLI_ENABLED')){
- 	    $db = at_db_connect($_POST['step2']['db_host'],$_POST['step2']['db_port'],$_POST['step2']['db_login'],urldecode($_POST['step2']['db_password']), $_POST['step2']['db_name']);   
+ 	    $db = at_db_connect($_POST['step2']['db_host'],$_POST['step2']['db_port'],$_POST['step2']['db_login'],urldecode($_POST['step2']['db_password']), $_POST['step2']['db_name']);
     }else{
 	    $db = at_db_connect($_POST['step2']['db_host'],$_POST['step2']['db_port'],$_POST['step2']['db_login'],urldecode($_POST['step2']['db_password']), '');
 	    at_db_select($_POST['step2']['db_name'], $db);
     }
-        
+    error_log('[ATUTOR-DIAG] step3: DB connected');
+
+    error_log('[ATUTOR-DIAG] step3: about to call install_step_accounts');
 	install_step_accounts($_POST['admin_username'], $_POST['form_admin_password_hidden'], $_POST['admin_email'], $_POST['site_name'],
                                $_POST['email'], $_POST['account_username'], $_POST['form_account_password_hidden'],
                                $_POST['account_fname'], $_POST['account_lname'], $_POST['account_email'],
                                $_POST['just_social'], $_POST['home_url'], get_atutor_installation_path(AT_INSTALLER_INCLUDE_PATH),
-                               $_POST['step2']['db_host'], $_POST['step2']['db_port'], $_POST['step2']['db_login'], 
+                               $_POST['step2']['db_host'], $_POST['step2']['db_port'], $_POST['step2']['db_login'],
                                urldecode($_POST['step2']['db_password']), $_POST['step2']['db_name'], $_POST['step2']['tb_prefix'], true);
-	
+    error_log('[ATUTOR-DIAG] step3: install_step_accounts returned');
+
 	if (!isset($errors)) {
 		unset($_POST['admin_username']);
 		unset($_POST['form_admin_password_hidden']);
@@ -43,14 +48,18 @@ if(isset($_POST['submit']) && ($_POST['action'] == 'process')) {
 		unset($_POST['email']);
 		unset($_POST['site_name']);
 		unset($_POST['just_social']);
-	
+
 		unset($errors);
 		unset($_POST['submit']);
 		unset($action);
+        error_log('[ATUTOR-DIAG] step3: about to store_steps');
 		store_steps($step);
+        error_log('[ATUTOR-DIAG] step3: store_steps done, step was '.$step.' now incrementing');
 		$step++;
 		return;
-	}
+	} else {
+        error_log('[ATUTOR-DIAG] step3: errors found, not advancing');
+    }
 }	
 
 print_progress($step);
@@ -59,7 +68,7 @@ if (isset($errors)) {
 	print_errors($errors);
 }
 
-if (isset($_POST['step1']['old_version']) && $_POST['upgrade_action']) {
+if (isset($_POST['step1']['old_version']) && isset($_POST['upgrade_action']) && $_POST['upgrade_action']) {
 	$defaults['admin_username'] = urldecode($_POST['step1']['admin_username']);
 	$defaults['admin_email']    = urldecode($_POST['step1']['admin_email']);
 
@@ -142,8 +151,8 @@ function encrypt_password()
 			<td class="row1"><span class="required" title="Required Field">*</span><b><label for="just_social">Just Social:</label></b><br />
 			Deploy ATutor as just a Social Networking platform? (without LMS)</td>
 			<td class="row1">
-				<label for="social_y">Just Social</label><input type="radio" name="just_social" id="social_y" value="1" class="formfield" <?php echo ($_POST['just_social']==1)?' checked="checked"':''; ?>/>
-				<label for="social_n">Social and LMS</label><input type="radio" name="just_social" id="social_n" value="0" class="formfield" <?php echo ($_POST['just_social']==0 || !isset($_POST['just_social']))?' checked="checked"':''; ?>/>
+				<label for="social_y">Just Social</label><input type="radio" name="just_social" id="social_y" value="1" class="formfield" <?php echo (isset($_POST['just_social']) && $_POST['just_social']==1)?' checked="checked"':''; ?>/>
+				<label for="social_n">Social and LMS</label><input type="radio" name="just_social" id="social_n" value="0" class="formfield" <?php echo (!isset($_POST['just_social']) || $_POST['just_social']==0)?' checked="checked"':''; ?>/>
 			</td>
 		</tr>
 		<tr>

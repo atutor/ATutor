@@ -86,7 +86,7 @@ function output_tabs($current_tab, $changes) {
  */
 function isValidURL($url) {
     if (substr($url,0,4) === 'http') {
-        return filter_var(filter_var($url, FILTER_SANITIZE_STRING), FILTER_VALIDATE_URL);
+        return filter_var($url, FILTER_VALIDATE_URL);
     }
     return false;
 }
@@ -605,7 +605,7 @@ function paste_from_file() {
 		$path_parts = pathinfo($_FILES['uploadedfile_paste']['name']);
 		$ext = strtolower($path_parts['extension']);
 
-		if (in_array($ext, array('html', 'htm'))) {
+		if (in_array($ext, array('html', 'htm')) && is_uploaded_file($_FILES['uploadedfile_paste']['tmp_name'])) {
 			$_POST['body_text'] = file_get_contents($_FILES['uploadedfile_paste']['tmp_name']);
 
 			/* get the <title></title> of this page				*/
@@ -629,7 +629,7 @@ function paste_from_file() {
 			$_POST['body_text'] = get_html_body($_POST['body_text']); 
 
 			$msg->addFeedback('FILE_PASTED');
-		} else if ($ext == 'txt') {
+		} else if ($ext == 'txt' && is_uploaded_file($_FILES['uploadedfile_paste']['tmp_name'])) {
 			$_POST['body_text'] = file_get_contents($_FILES['uploadedfile_paste']['tmp_name']);
 			$msg->addFeedback('FILE_PASTED');
 

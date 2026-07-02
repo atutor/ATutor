@@ -14,6 +14,9 @@
 
 // Note: MUST set variables $member_id before calling this page.
 
+$course_names = '';
+$course_registered_names = '';
+
 // auto enroll into courses that link with en_id
 if (isset($_REQUEST["en_id"]) && $_REQUEST["en_id"] <> "")
 {
@@ -29,11 +32,8 @@ if (isset($_REQUEST["en_id"]) && $_REQUEST["en_id"] <> "")
                     and aec.course_id = c.course_id";
 
 	$rows_courses = queryDB($sql_courses, array(TABLE_PREFIX, TABLE_PREFIX, TABLE_PREFIX, $associate_string));
-		
+
 	if (count($rows_courses) > 0)  $_SESSION['enroll'] = AT_ENROLL_YES;
-    
-  $course_names="";
-  $course_registered_names = "";
 	foreach($rows_courses as $row_courses){
 		$course = $row_courses["course_id"];
 		$sql	= "SELECT access, member_id FROM %scourses WHERE course_id=%d";

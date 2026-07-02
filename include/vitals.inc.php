@@ -14,7 +14,7 @@
 if (!defined('AT_INCLUDE_PATH')) { exit; }
 include_once(AT_INCLUDE_PATH . 'lib/vital_funcs.inc.php');
 
-define('AT_DEVEL', 1);
+define('AT_DEVEL', 0);
 define('AT_ERROR_REPORTING', E_ERROR | E_WARNING | E_PARSE); // default is E_ALL ^ E_NOTICE, use E_ALL or E_ALL + E_STRICT for developing
 //define('AT_ERROR_REPORTING', E_ALL + E_STRICT); // default is E_ALL ^ E_NOTICE, use E_ALL or E_ALL + E_STRICT for developing
 
@@ -104,7 +104,7 @@ if (defined('IS_SUBSITE') && IS_SUBSITE) {
 /* get config variables. if they're not in the db then it uses the installation default value in constants.inc.php */
 
 $rows = queryDB("SELECT * FROM %sconfig", array(TABLE_PREFIX));
-foreach ($rows as $row) {
+if (is_array($rows)) foreach ($rows as $row) {
 	$_config[$row['name']] = $row['value'];
 }
 
@@ -351,7 +351,9 @@ if (isset($_user_location) && ($_user_location == 'users') && $_SESSION['valid_u
 	$_SESSION['course_id'] = 0;
 }
 
-if ((!isset($_SESSION['course_id']) || $_SESSION['course_id'] == 0) && ($_user_location != 'users') && ($helpme_total > 0) && ($_user_location != 'prog') && !isset($_GET['h']) && ($_user_location != 'public') && (!isset($_pretty_url_course_id) || $_pretty_url_course_id == 0)) {
+$_ul = $_user_location ?? null;
+$_ht = $helpme_total ?? 0;
+if ((!isset($_SESSION['course_id']) || $_SESSION['course_id'] == 0) && ($_ul != 'users') && ($_ht > 0) && ($_ul != 'prog') && !isset($_GET['h']) && ($_ul != 'public') && (!isset($_pretty_url_course_id) || $_pretty_url_course_id == 0)) {
 	header('Location:'.AT_BASE_HREF.'users/index.php');
 	exit;
 }
@@ -376,7 +378,7 @@ $system_courses = array();
 
 // temporary set to a low number
 $rows = queryDB('SELECT * FROM %scourses ORDER BY title', array(TABLE_PREFIX));
-foreach($rows as $row){
+if (is_array($rows)) foreach($rows as $row){
 	$course = $row['course_id'];
 	unset($row['course_id']);
 	$row['description'] = htmlspecialchars_decode(stripslashes($row['description']), ENT_QUOTES);
@@ -398,7 +400,7 @@ if (isset($_SESSION['course_id']) && $_SESSION['course_id'] > 0 || isset($_REQUE
 	$glossary = array();
 	$glossary_ids = array();
 	
-	foreach($rows_g as $row_g){
+	if (is_array($rows_g)) foreach($rows_g as $row_g){
 		$row_g['word'] = htmlspecialchars($row_g['word'], ENT_QUOTES, 'UTF-8');
 		$glossary[$row_g['word']] = str_replace("'", "\'",$row_g['definition']);
 		$glossary_ids[$row_g['word_id']] = $row_g['word'];

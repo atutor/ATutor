@@ -85,7 +85,7 @@ function reconstruct($tree, $order, $content_parent_id, $table_prefix){
 	if (!is_array($tree)){
 		$sql = 'UPDATE '.$table_prefix."content SET ordering=$order, content_parent_id=$content_parent_id WHERE content_id=$tree";
 
-        queryDB($sql, array())
+        queryDB($sql, array());
 		return;
 	}
 	foreach ($tree as $k=>$v){
@@ -113,7 +113,7 @@ function reconstruct($tree, $order, $content_parent_id, $table_prefix){
 				. '1)';	
 			$result = queryDB($sql, array());	
 
-			if($result > 0)	
+			if($result > 0) {
 				$folder_id = at_insert_id();
 				reconstruct($v, '', $folder_id, $table_prefix);
 			} else {

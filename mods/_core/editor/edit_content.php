@@ -484,15 +484,19 @@ $pid = intval($_REQUEST['pid']);
 
     <?php if ($changes_made): ?>
         <div class="unsaved">
-            <span style="color:red;"><?php echo _AT('save_changes_unsaved'); ?></span> 
-            <input type="submit" name="submit" value="<?php echo _AT('save'); ?>" title="<?php echo _AT('save_changes'); ?> alt-s" accesskey="s" style="border: 1px solid red;" /> 
-            <input type="submit" name="close" class="button green" value="<?php echo _AT('close'); ?>" />  <input type="checkbox" id="close" name="save_n_close" value="1" <?php if ($_SESSION['save_n_close']) { echo 'checked="checked"'; } ?> />
-            <label for="close"><?php echo _AT('close_after_saving'); ?></label>
+            <span><?php echo _AT('save_changes_unsaved'); ?></span>
+            <input type="submit" name="submit" value="<?php echo _AT('save'); ?>" title="<?php echo _AT('save_changes'); ?> alt-s" accesskey="s" class="button at-cta" />
+            <input type="submit" name="close" class="button secondary" value="<?php echo _AT('close'); ?>" />
+            <input type="checkbox" id="close_unsaved" name="save_n_close" value="1" <?php if ($_SESSION['save_n_close']) { echo 'checked="checked"'; } ?> />
+            <label for="close_unsaved"><?php echo _AT('close_after_saving'); ?></label>
         </div>
 
     <?php else: ?>
         <div class="saved">
-            <?php //if ($cid) { echo _AT('save_changes_saved'); } ?> <input type="submit" name="submit" value="<?php echo _AT('save'); ?>" title="<?php echo _AT('save_changes'); ?> alt-s" accesskey="s" class="button"/> <input type="submit" name="close" value="<?php echo _AT('close'); ?>"  class="button"/> <input type="checkbox" style="border:0px;" id="close" name="save_n_close" value="1" <?php if ($_SESSION['save_n_close']) { echo 'checked="checked"'; } ?>/><label for="close"><?php echo _AT('close_after_saving'); ?></label>
+            <input type="submit" name="submit" value="<?php echo _AT('save'); ?>" title="<?php echo _AT('save_changes'); ?> alt-s" accesskey="s" class="button at-cta" />
+            <input type="submit" name="close" value="<?php echo _AT('close'); ?>" class="button secondary" />
+            <input type="checkbox" id="close_saved" name="save_n_close" value="1" <?php if ($_SESSION['save_n_close']) { echo 'checked="checked"'; } ?> />
+            <label for="close_saved"><?php echo _AT('close_after_saving'); ?></label>
         </div>
     <?php endif; ?>
     <?php include('editor_tabs/'.$tabs[$current_tab][1]); ?>

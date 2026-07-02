@@ -223,8 +223,9 @@ function setAutoLoginCookie($toDo) {
     $parts = parse_url(AT_BASE_HREF);
     $path = $parts['path'];
 	$time = time() - 172800;
-	$password = ""; 
+	$password = "";
 	$login = "";
+	$last_login = "";
 	$is_auto_login = 'disable';
 	
 	//if enable auto login, set actual cookie values
@@ -239,8 +240,8 @@ function setAutoLoginCookie($toDo) {
 	#4775: password now store with salt
 	$saltedPassword = hash('sha512', $password . hash('sha512', $last_login));
 	//set cookies and boolean value indicating cookies have been set.iesf
-	$is_cookie_login_set = ATutor.setcookie('ATLogin', $login, $time, $path);
-	$is_cookie_pass_set = ATutor.setcookie('ATPass',  $saltedPassword, $time, $path);
+	$is_cookie_login_set = setcookie('ATLogin', $login, $time, $path);
+	$is_cookie_pass_set = setcookie('ATPass',  $saltedPassword, $time, $path);
 	if ($is_cookie_login_set && $is_cookie_pass_set) $is_auto_login = $toDo;
 	return $is_auto_login;
 }

@@ -24,7 +24,7 @@ if (isset($_POST['cancel'])) {
 		exit;
 } else if (isset($_POST['submit'])) {
 	$modules = '';
-	if (isset($_POST['modules'])) {
+	if (isset($_POST['modules']) && is_array($_POST['modules'])) {
 		$modules = implode('|', $_POST['modules']);
 	}
 

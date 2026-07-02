@@ -11,14 +11,15 @@
 /************************************************************************/
 
 global $_custom_head, $_base_href, $_base_path, $current_help, $savant;
+$helpme_total = $helpme_total ?? 0;
 
-if($_SESSION['member_id'] || $_SESSION['is_admin']){
+if((isset($_SESSION['member_id']) && $_SESSION['member_id']) || (isset($_SESSION['is_admin']) && $_SESSION['is_admin'])){
     $member_id = $_SESSION['member_id'];
-}else if($_SESSION['course_id'] == '-1'){
+}else if(isset($_SESSION['course_id']) && $_SESSION['course_id'] == '-1'){
     $member_id = '-1';
-} 
+}
 
-if($_SESSION['course_id'] == 0){
+if(isset($_SESSION['course_id']) && $_SESSION['course_id'] == 0){
     //unset($_COOKIE["nexthelp_cookie"]);
     //setcookie("nexthelp_cookie", "1", "/");
     //setcookie("nexthelp_cookie", "1", "1", "/");
@@ -26,7 +27,7 @@ if($_SESSION['course_id'] == 0){
     
 }
 
-if(!defined($_COOKIE["nexthelp_cookie"]) || $_COOKIE["nexthelp_cookie"] == 0){
+if(!isset($_COOKIE["nexthelp_cookie"]) || $_COOKIE["nexthelp_cookie"] == 0){
 
     $current_help = queryDB("SELECT help_id FROM %shelpme_user WHERE user_id ='%d'", array(TABLE_PREFIX, $member_id), true);
     if(!empty($current_help)){
@@ -64,7 +65,7 @@ if($next_help > $helpme_total){
     </script>
     ";
 }
-if($_SESSION['valid_user'] && $next_help <= $helpme_total){
+if(isset($_SESSION['valid_user']) && $_SESSION['valid_user'] && $next_help <= $helpme_total){
         $_custom_head .="
 <link rel=\"stylesheet\" href=\"".$_base_href."mods/_standard/helpme/module.css\" type=\"text/css\" />
 <script src=\"".$_base_href."mods/_standard/helpme/js.cookie-2.2.0.min.js\"></script>

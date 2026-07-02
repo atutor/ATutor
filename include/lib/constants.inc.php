@@ -120,7 +120,9 @@ define('WORKSPACE_ASSIGNMENT', 3);
 define('WORKSPACE_GROUP',      4);
 define('WORKSPACE_SYSTEM',     5);
 define('WORKSPACE_PATH_DEPTH', 1); // how deep the directories should be
-define('WORKSPACE_FILE_PATH',  AT_CONTENT_DIR . 'file_storage/');
+if (defined('AT_CONTENT_DIR')) {
+	define('WORKSPACE_FILE_PATH',  AT_CONTENT_DIR . 'file_storage/');
+}
 
 /* how many related topics can be listed */
 define('NUM_RELATED_TOPICS', 5);
@@ -233,7 +235,9 @@ $_rel_url = '/'.implode('/', array_slice($url_parts, count($url_parts) - $dir_de
 /* where the gudes are (could be a full URL if needed): */
 define('AT_GUIDES_PATH', $_base_path . 'documentation/');
 
-define('AT_BACKUP_DIR', AT_CONTENT_DIR . 'backups/'); // where the backups get stored
+if (defined('AT_CONTENT_DIR')) {
+	define('AT_BACKUP_DIR', AT_CONTENT_DIR . 'backups/'); // where the backups get stored
+}
 
 define('VERSION',		'2.2.4');
 define('AT_GITHUB_RELEASE_COMMIT', 'ef64e66bd1fcd058a6bb653778ba44202efad589');

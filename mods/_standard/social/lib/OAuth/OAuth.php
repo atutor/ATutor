@@ -154,7 +154,7 @@ class OAuthSignatureMethod_RSA_SHA1 extends OAuthSignatureMethod {
     $ok = openssl_sign($base_string, $signature, $privatekeyid);
 
     // Release the key resource
-    openssl_free_key($privatekeyid);
+    // openssl_free_key removed in PHP 8.0 (automatic)
 
     return base64_encode($signature);
   }
@@ -174,7 +174,7 @@ class OAuthSignatureMethod_RSA_SHA1 extends OAuthSignatureMethod {
     $ok = openssl_verify($base_string, $decoded_sig, $publickeyid);
 
     // Release the key resource
-    openssl_free_key($publickeyid);
+    // openssl_free_key removed in PHP 8.0 (automatic)
 
     return $ok == 1;
   }
@@ -688,7 +688,7 @@ class SimpleOAuthDataStore extends OAuthDataStore {
   }
 
   function lookup_token($consumer, $token_type, $token) {
-    $rv = dba_fetch("${token_type}_${token}", $this->dbh);
+    $rv = dba_fetch("{$token_type}_{$token}", $this->dbh);
     if ($rv === FALSE) {
       return NULL;
     }
@@ -712,7 +712,7 @@ class SimpleOAuthDataStore extends OAuthDataStore {
     $key = md5(time());
     $secret = time() + time();
     $token = new OAuthToken($key, md5(md5($secret)));
-    if (! dba_insert("${type}_$key", serialize($token), $this->dbh)) {
+    if (! dba_insert("{$type}_$key", serialize($token), $this->dbh)) {
       throw new OAuthException("doooom!");
     }
     return $token;

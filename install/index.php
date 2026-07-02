@@ -169,7 +169,7 @@ $not_as_good = FALSE;
 		<?php if (extension_loaded('gd')): $gd_info = gd_info();?>
 		<tr>
 			<td><kbd>JPEG Support</kbd></td>
-			<td><?php if ($gd_info['JPG Support'] || $gd_info['JPEG Support']) {
+			<td><?php if ((isset($gd_info['JPG Support']) && $gd_info['JPG Support']) || (isset($gd_info['JPEG Support']) && $gd_info['JPEG Support'])) {
 					echo 'On</td><td align="center">';
 					echo $good;
 				} else {
@@ -338,7 +338,7 @@ $not_as_good = FALSE;
 			<td><?php 
 			//if (defined('MYSQL_NUM')) { 
 			if($mysql_enabled === TRUE){
-                        if(function_exists('mysqli_connect')){
+                        if(function_exists('mysqli_connect') && !defined('MYSQLI_ENABLED')){
                             define('MYSQLI_ENABLED',	1);
                         } 
                         if(defined('MYSQLI_ENABLED')){
@@ -380,6 +380,7 @@ $not_as_good = FALSE;
 		<td class="row1"><strong>ATutor has indicated that the 'mbstring' library is missing from the PHP.  <br />
 						We strongly encourage you to install the 'mbstring' library before continuing, however, if you choose not to install the library from PHP, a third party library within ATutor will be used.  <br/><br/>
 						For production systems, we strongly encourage you to install the PHP with <a href="http://ca.php.net/manual/en/ref.mbstring.php" target="php_site">mbstring</a> support.  <br/><br/>
+						<b>On Debian/Ubuntu:</b> <code>sudo apt-get install php-mbstring</code> then restart your web server.<br/><br/>
 						You may choose to by pass the mbstring check for the installation at your own risk by clicking <a href="javascript:void(0);" onclick="javascript:document.form.next.disabled=false;">continue</a>.</strong></td>
 		<td class="row1"></td>
 	</tr>

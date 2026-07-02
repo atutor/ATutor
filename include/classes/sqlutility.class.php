@@ -197,7 +197,7 @@ class SqlUtility
 				if($prefixed_query[1] == 'CREATE TABLE' || $prefixed_query[1] == 'CREATE TABLE IF NOT EXISTS')
 				{
 				    $result = queryDB($prefixed_query[0], array(), FALSE, FALSE);
-                    if(count($result) > 0){
+                    if($result !== false){
 						if ($in_plain_msg) {
 							$progress[] = 'Table <b>'.$table . '</b> created successfully.';
 						} else {

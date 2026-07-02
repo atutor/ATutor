@@ -11,7 +11,7 @@
 if (!defined('AT_INSTALLER_INCLUDE_PATH')) { exit; }
 error_reporting(E_ALL ^ E_NOTICE);
 
-if ($step < 4) {
+if (isset($step) && $step < 4) {
 	error_reporting(0);
 	include('../include/config.inc.php');
 	error_reporting(E_ALL ^ E_NOTICE);
