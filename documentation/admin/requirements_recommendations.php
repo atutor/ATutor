@@ -16,23 +16,20 @@
 		<p>ATutor is written in the <acronym title="Recursive acronym for PHP: Hypertext Preprocessor">PHP</acronym> language. The PHP configuration file contains many configuration settings that can be changed. The following are the minimum requirements needed to install and use ATutor.</p>
 
 		<dl>
-			<dt>PHP 5.0.2+</dt>
-			<dd>Version 5.2.0 or higher is recommended.</dd>
+			<dt>PHP 8.0+</dt>
+			<dd>PHP 8.3 is recommended. The old PHP 5.x/7.x <kbd>mysql</kbd> extension is no longer supported; <kbd>mysqli</kbd> is required.</dd>
 
 			<dt><kbd>zlib</kbd></dt>
 			<dd>Zlib support must be enabled in PHP; It is used for compressing and uncompressing ZIP files.</dd>
 
-			<dt><kbd>mysql</kbd></dt>
-			<dd>MySQL support must be enabled in PHP. </dd>
+			<dt><kbd>mysqli</kbd> (required)</dt>
+			<dd>MySQLi support must be enabled in PHP. The legacy <kbd>mysql</kbd> extension was removed in PHP 7 and is no longer supported.</dd>
 
-			<dt><kbd>mbstring</kbd></dt>
-			<dd>MBstring support must be compiled into PHP to support UTF-8 lamguage characters.</dd>
+			<dt><kbd>mbstring</kbd> (required)</dt>
+			<dd>MBstring support must be enabled in PHP to support UTF-8 language characters and upgrades.</dd>
 
 			<dt><kbd>curl</kbd> (optional)</dt>
-			<dd>Curl support must be compiled into PHP for ATutor Social (Networking) .</dd>
-
-			<dt><kbd>safe_mode = Off</kbd></dt>
-			<dd><kbd>safe_mode</kbd> must be disabled in PHP. ATutor cannot function with the restrictions enforced when <kbd>safe_mode</kbd> is enabled.</dd>
+			<dd>Curl support must be compiled into PHP for ATutor Social (Networking).</dd>
 
 			<dt><kbd>file_uploads = On</kbd></dt>
 			<dd>File uploads support must be enabled in PHP.</dd>
@@ -60,18 +57,15 @@
 		<p>Additionally, the following <kbd>php.ini</kbd> configuration settings are recommended:</p>
 		<pre>display_errors          = Off
 arg_separator.input     = ";&amp;"
-register_globals        = Off
-magic_quotes_gpc        = Off
-magic_quotes_runtime    = Off
 allow_url_fopen         = On
 allow_url_include       = Off
 register_argc_argv      = Off
 zlib.output_compression = On
 session.use_trans_sid   = 0
-</pre>
+		</pre>
 
-	<h3>MySQL</h3>
-		<p>Currently ATutor only supports the MySQL database. MySQL 4.1.10 or higher is required.</p>
+	<h3>MySQL / MariaDB</h3>
+		<p>ATutor supports MySQL 5.7+ and MariaDB 10.2+. MySQL strict mode is supported as of this release.</p>
 
 		<p>A database user account with database creation privileges is required if your database does not already exist. That same user will then need table creation privileges for the chosen database. See the MySQL chapter <a href="http://dev.mysql.com/doc/mysql/en/privileges.html" target="_new">How the Privilege System Works</a> for additional information.</p>
 
