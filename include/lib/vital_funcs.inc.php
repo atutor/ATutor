@@ -767,7 +767,7 @@ function is_mobile_theme($theme) {
 	$sql	= "SELECT dir_name FROM %sthemes WHERE type='%s'";
 	$rows = queryDB($sql, array(TABLE_PREFIX, MOBILE_DEVICE));	
 	
-	foreach ($rows as $row) {
+	if (is_array($rows)) foreach ($rows as $row) {
 		if ($row['dir_name'] == $theme && 
 		    (is_dir(AT_SYSTEM_THEME_DIR . $theme) ||
 		     is_dir(AT_SUBSITE_THEME_DIR . $theme))) {
@@ -941,7 +941,7 @@ function get_group_concat($table, $field, $where_clause = 1, $separator = ',') {
 		$sql = "SELECT GROUP_CONCAT(%s SEPARATOR '%s') AS list FROM %s%s WHERE %s";
 		$rows = queryDB($sql, array($field,$separator, TABLE_PREFIX, $table, $where_clause));
 		
-		foreach($rows as $row){
+		if (is_array($rows)) foreach($rows as $row){
             if (!$row['list']) {
                     return 0; // empty
             } else if ($row['list'] && strlen($row['list']) < $_config['mysql_group_concat_max_len']) {
@@ -954,7 +954,7 @@ function get_group_concat($table, $field, $where_clause = 1, $separator = ',') {
 	$sql = "SELECT %s AS id FROM %s%s WHERE %s";
 	$rows = queryDB($sql, array($field, TABLE_PREFIX, $table, $where_clause));
 	
-	foreach($rows as $row){
+	if (is_array($rows)) foreach($rows as $row){
 	    $list .= $row['id'] . ',';
 	}
 

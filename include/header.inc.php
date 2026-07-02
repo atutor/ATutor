@@ -351,7 +351,7 @@ if (isset($_SESSION['course_id']) && $_SESSION['course_id'] > -1) {
 		$rows_courses = queryDB($sql, array(TABLE_PREFIX, $_SESSION['member_id']));
 
 		$nav_courses = array(); /* the list of courses we're enrolled in or own */
-		foreach($rows_courses as $row){
+		if (is_array($rows_courses)) foreach($rows_courses as $row){
 			//Truncate course title if it's > 45.
 			$system_courses[$row['course_id']]['title'] = htmlentities($system_courses[$row['course_id']]['title'], ENT_QUOTES, 'UTF-8');
 			$nav_courses[$row['course_id']] = validate_length($system_courses[$row['course_id']]['title'], 45, VALIDATE_LENGTH_FOR_DISPLAY);
