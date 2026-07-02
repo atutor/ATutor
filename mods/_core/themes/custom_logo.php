@@ -250,7 +250,7 @@ function upload_custom_logo()
             $alt_text = $_config['custom_logo_alt_text'];
             ?>
             <label for="custom_logo_alt_text"><?php echo _AT('custom_logo_alt_text'); ?></label><br/>
-            <input type="text" id="custom_logo_alt_text" name="custom_logo_alt_text" value="<?php echo $alt_text; ?>" />
+            <input type="text" id="custom_logo_alt_text" name="custom_logo_alt_text" value="<?php echo htmlspecialchars($alt_text, ENT_QUOTES, 'UTF-8'); ?>" />
 		</div>
         
         <div class="row">
@@ -258,7 +258,7 @@ function upload_custom_logo()
             $logo_url = $_config['custom_logo_url'];
             ?>
             <label for="custom_logo_url"><?php echo _AT('custom_logo_url'); ?></label><br/>
-            <input type="text" id="custom_logo_url" name="custom_logo_url" value="<?php echo $logo_url; ?>" />
+            <input type="text" id="custom_logo_url" name="custom_logo_url" value="<?php echo htmlspecialchars($logo_url, ENT_QUOTES, 'UTF-8'); ?>" />
 		</div>
         
         <div class="row">

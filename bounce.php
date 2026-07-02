@@ -162,12 +162,15 @@ if (!empty($_REQUEST['pu'])) {
 	}
 } elseif (!empty($_REQUEST['p'])) {
 	//For search
-    //p is a relative path, check that.  #4773
-    if (strpos($_REQUEST['p'], 'http') !== false) {
-        //if not relative, reset it.
-        $_REQUEST['p'] = "";
-    }
+	//p is a relative path, check that.  #4773
+	if (preg_match('#^(\/\/|[a-zA-Z][a-zA-Z0-9+.-]*:)#', $_REQUEST['p'])) {
+		//if not relative, reset it.
+		$_REQUEST['p'] = "";
+	}
 	$page = urldecode($_REQUEST['p']);
+	if (preg_match('#^(\/\/|[a-zA-Z][a-zA-Z0-9+.-]*:)#', $page)) {
+		$page = "";
+	}
 } elseif (($_config['pretty_url'] > 0) && preg_match('/bounce.php\?course=([\d]+)$/', $_SERVER['REQUEST_URI'])==1) {
 	//for browse, and my start page url rewrite.	
 	$page = url_rewrite($_SERVER['REQUEST_URI'], AT_PRETTY_URL_NOT_HEADER, true).'/index.php';	//force overwrite
